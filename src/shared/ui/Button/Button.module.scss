@@ -1,0 +1,29 @@
+// Стили для кнопки
+.button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+// Основной вариант кнопки (синяя)
+.primary {
+  background-color: #0070f3;
+  color: white;
+}
+
+.primary:hover {
+  background-color: #0051cc;
+}
+
+// Второй вариант кнопки (серая)
+.secondary {
+  background-color: #f0f0f0;
+  color: #000;
+}
+
+.secondary:hover {
+  background-color: #e0e0e0;
+}
+
