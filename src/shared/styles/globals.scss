@@ -1,0 +1,28 @@
+// Глобальные стили для всего сайта
+
+// Сбрасываем отступы для всех элементов
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+// Настройки для html и body
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+// Стили для body
+body {
+  color: #000;
+  background: #fff;
+}
+
+// Стили для ссылок
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
