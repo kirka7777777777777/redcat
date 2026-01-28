@@ -1,0 +1,11 @@
+stages:
+  - build
+  - deploy
+
+include:
+  - project: "red-cat/students/redcat-cms/ci"
+    ref: main
+    file: "red-cat/students/redcat-cms/ci/ci-scripts/build-frontend/.gitlab-ci.yml"
+  - project: "red-cat/students/redcat-cms/ci"
+    ref: main
+    file: "red-cat/students/redcat-cms/ci/.gitlab-ci.yml"
