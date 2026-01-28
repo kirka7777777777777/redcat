@@ -8,4 +8,4 @@ include:
     file: "ci-scripts/build-frontend/.gitlab-ci.yml"
   - project: "red-cat/students/redcat-cms/ci"
     ref: main
-    file: ".gitlab-ci.yml"
+    file: "ci-scripts/deploy/trigger.gitlab-ci.yml"
