@@ -40,7 +40,40 @@ yarn dev
 - `yarn type-check` - проверить типы TypeScript
 - `yarn storybook` - запустить Storybook (инструмент для просмотра компонентов)
 
-## Структура проекта
+## Технологический стек
+
+### Runtime / Framework
+
+- **Next.js** (App Router)
+- **React**
+- **TypeScript**
+
+### Стили и UI
+
+- **Sass/SCSS**
+- **Storybook** (разработка и документация UI)
+
+### Состояние и работа с формами
+
+- **Zustand** (state management)
+- **React Hook Form** + **@hookform/resolvers** (формы)
+- **Zod** (валидация и схемы)
+
+### Сеть и инфраструктура
+
+- **Axios** (HTTP-клиент)
+- **js-cookie** (работа с cookies на клиенте)
+
+### Качество кода
+
+- **ESLint** + **@feature-sliced/eslint-config**
+- **Prettier**
+
+### Сборка / assets
+
+- **SVGR** (`@svgr/webpack`) для импорта SVG как React-компонентов
+
+## Структура проекта (FSD)
 
 Проект использует архитектуру Feature-Sliced Design (FSD). Основные папки:
 
@@ -54,9 +87,30 @@ yarn dev
   - `api/` - настройки для работы с API
   - `config/` - конфигурация проекта
 
+## Правила работы с FSD (импорты и границы)
+
+### Общие принципы
+
+- **Импорты только “вниз” по уровням**: `app -> widgets -> features -> entities -> shared`.
+- **Запрещены “обратные” импорты**: `shared` не импортирует `entities/features/widgets/app`, `entities` не импортирует `features/widgets/app`, и т.д.
+- **Слайсы не зависят друг от друга напрямую**: импорт из другого slice — только через его публичный API.
+
+### Публичный API
+
+- Импорт из другого слоя/слайса делаем через `index.ts`:
+  - `import { Button } from "@/shared/ui";`
+- Внутри slice можно импортировать приватные части напрямую (относительными путями), но наружу их **не экспортируем**.
+
+### Алиасы
+
+- Используем алиас `@/*` (см. `tsconfig.json`) для импортов из `src/`:
+  - `@/shared/...`, `@/entities/...` и т.д.
+
 ## Работа с SVG
 
-В проекте можно импортировать SVG файлы как React компоненты:
+В проекте поддерживаются оба варианта:
+
+- **Как React-компонент** (по умолчанию):
 
 ```tsx
 import Icon from "@/shared/assets/icons/icon.svg";
@@ -64,6 +118,12 @@ import Icon from "@/shared/assets/icons/icon.svg";
 function MyComponent() {
   return <Icon width={24} height={24} />;
 }
+```
+
+- **Как файл-URL** (если нужен url для `background-image`, `img src` и т.п.):
+
+```ts
+import iconUrl from "@/shared/assets/icons/icon.svg?url";
 ```
 
 ## Storybook
@@ -77,62 +137,8 @@ yarn storybook
 
 Storybook откроется по адресу: [http://localhost:6006](http://localhost:6006)
 
-## Технологии
-
-- **Next.js 16** - фреймворк для React
-- **React 19** - библиотека для создания интерфейсов
-- **TypeScript** - язык программирования с типами
-- **Sass** - препроцессор для стилей
-- **ESLint** - проверка качества кода
-- **Prettier** - форматирование кода
-
 ## Важные правила
 
-- Все функции должны иметь явные типы возвращаемых значений
 - Нельзя использовать `any` в коде
 - Соблюдайте структуру FSD при создании новых компонентов
 - Перед коммитом запускайте `yarn lint:fix` и `yarn format`
-=======
-# frontend
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/red-cat/students/redcat-cms/frontend.git
-git branch -M main
-git push -uf origin main
-```
-
-## Integrate with your tools
-
-* [Set up project integrations](https://gitlab.com/red-cat/students/redcat-cms/frontend/-/settings/integrations)
-
-## Collaborate with your team
-
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
-
-## Test and Deploy
-
-Use the built-in continuous integration in GitLab.
-
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)

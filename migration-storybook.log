@@ -1,0 +1,144 @@
+🔎 checking possible migrations..
+Unable to find .eslintrc config file, skipping
+
+🔎 found a 'autodocsTrue' migration:
+╭ Automigration detected ────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                    │
+│   We've changed the configuration of autodocs (previous docsPage), so now the value:               │
+│     - docs.autodocs: true -- means automatically create docs for every CSF file                    │
+│     - docs.autodocs: 'tag' -- means only create autodocs for CSF files with the 'autodocs' tag     │
+│     - docs.autodocs: false -- means never create autodocs                                          │
+│                                                                                                    │
+│   Based on your prior configuration,  we can set the `docs.autodocs` to keep your old behaviour:   │
+│                                                                                                    │
+│   docs: { autodocs: true }                                                                         │
+│                                                                                                    │
+│   More info: https://github.com/storybookjs/storybook/blob/next/MIGRATION.md#autodocs-changes      │
+│                                                                                                    │
+╰────────────────────────────────────────────────────────────────────────────────────────────────────╯
+? Do you want to run the 'autodocsTrue' migration on your project? » (Y/n)√ Do you want to run the 'autodocsTrue' migration on your project? ... yes
+✅ Setting 'docs.autodocs' to true in main.js
+✅ ran autodocsTrue migration
+
+🔎 found a 'webpack5-compiler-setup' migration:
+╭ Automigration detected ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                                  │
+│   Storybook's Webpack5 builder is now compiler agnostic, meaning you can choose a compiler addon that best fits your project:                                    │
+│                                                                                                                                                                  │
+│     - Babel: A vast ecosystem and is battle-tested. It's a robust choice if you have an extensive Babel setup or need specific Babel plugins for your project.   │
+│     - SWC:  Fast and easy to configure. Ideal if you want faster builds and have a straightforward configuration without the need for Babel's extensibility.     │
+│                                                                                                                                                                  │
+│   In the next step, Storybook will ask you to choose a compiler to automatically set it up for you.                                                              │
+│                                                                                                                                                                  │
+│   After the migration, you can switch Webpack5 compilers by swapping the addon in your project.                                                                  │
+│   You can find more information here: https://storybook.js.org/docs/builders/webpack#compiler-support                                                            │
+│                                                                                                                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+? Do you want to run the 'webpack5-compiler-setup' migration on your project? » (Y/n)√ Do you want to run the 'webpack5-compiler-setup' migration on your project? ... yes
+? Which compiler would you like to use? » - Use arrow-keys. Return to submit.
+>   Babel - Choose Babel for a vast ecosystem and battle-tested reliability.
+    SWC
+? Which compiler would you like to use? » - Use arrow-keys. Return to submit.
+    Babel
+>   SWC - Choose SWC for fast builds and simple configuration.
+? Which compiler would you like to use? » - Use arrow-keys. Return to submit.
+>   Babel - Choose Babel for a vast ecosystem and battle-tested reliability.
+    SWC
+√ Which compiler would you like to use? » Babel
+Verifying @storybook/addon-webpack5-compiler-babel
+Installing @storybook/addon-webpack5-compiler-babel@^3.0.0
+
+An error occurred while installing dependencies:
+YARN1 error: Couldn't find any versions for "@feature-sliced/eslint-config" that matches "^0.3.0"
+
+Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+❌ error when running webpack5-compiler-setup migration
+HandledError: Error: YARN1 error: Couldn't find any versions for "@feature-sliced/eslint-config" that matches "^0.3.0"
+
+Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+    at ei.addDependencies (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19090:72)
+    at async add (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:58:1154)
+    ... 4 lines matching cause stack trace ...
+    at async Command.<anonymous> (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892) {
+  handled: true,
+  cause: Error: YARN1 error: Couldn't find any versions for "@feature-sliced/eslint-config" that matches "^0.3.0"
+  
+  Please check the logfile generated at ./storybook.log for troubleshooting and try again.
+      at ei.runAddDeps (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19978:24)
+      at async ei.addDependencies (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19087:9)
+      at async add (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:58:1154)
+      at async Object.run (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:574:562)
+      at async runFixes (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:597:1801)
+      at async automigrate (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:595:1807)
+      at async doAutomigrate (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:595:453)
+      at async Command.<anonymous> (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892)
+}
+
+
+🔎 found a 'visual-tests-addon' migration:
+╭ Automigration detected ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                                                                                      │
+│   New to Storybook 8: Storybook's Visual Tests addon helps you catch unintentional changes/bugs in your stories. The addon is powered by Chromatic, a cloud-based testing tool developed by Storybook's core team.   │
+│                                                                                                                                                                                                                      │
+│   Learn more: https://storybook.js.org/docs/writing-tests/visual-testing                                                                                                                                             │
+│                                                                                                                                                                                                                      │
+│   Install Visual Tests addon in your project?                                                                                                                                                                        │
+│                                                                                                                                                                                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+? Do you want to run the 'visual-tests-addon' migration on your project? » (Y/n)√ Do you want to run the 'visual-tests-addon' migration on your project? ... yes
+
+An error occurred while installing dependencies:
+EPERM: operation not permitted, rename 'C:\Users\egori\AppData\Local\Temp\d423e0e14273288fd742b624d3bda917\storybook.log' -> 'C:\Users\egori\OneDrive\Рабочий стол\REDCAT1\frontend\storybook.log'
+❌ error when running visual-tests-addon migration
+HandledError: Error: EPERM: operation not permitted, rename 'C:\Users\egori\AppData\Local\Temp\d423e0e14273288fd742b624d3bda917\storybook.log' -> 'C:\Users\egori\OneDrive\Рабочий стол\REDCAT1\frontend\storybook.log'
+    at ei.addDependencies (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19090:72)
+    at async Object.run (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:543:141)
+    ... 3 lines matching cause stack trace ...
+    at async Command.<anonymous> (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892) {
+  handled: true,
+  cause: Error: EPERM: operation not permitted, rename 'C:\Users\egori\AppData\Local\Temp\d423e0e14273288fd742b624d3bda917\storybook.log' -> 'C:\Users\egori\OneDrive\Рабочий стол\REDCAT1\frontend\storybook.log'
+      at async rename (node:internal/fs/promises:787:10)
+      at async ei.runAddDeps (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19978:13)
+      at async ei.addDependencies (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\core\dist\common\index.cjs:19087:9)
+      at async Object.run (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:543:141)
+      at async runFixes (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:597:1801)
+      at async automigrate (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:595:1807)
+      at async doAutomigrate (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:595:453)
+      at async Command.<anonymous> (C:\Users\egori\AppData\Local\npm-cache\_npx\f2323b0177211a4a\node_modules\@storybook\cli\dist\bin\index.cjs:665:2892) {
+    errno: -4048,
+    code: 'EPERM',
+    syscall: 'rename',
+    path: 'C:\\Users\\egori\\AppData\\Local\\Temp\\d423e0e14273288fd742b624d3bda917\\storybook.log',
+    dest: 'C:\\Users\\egori\\OneDrive\\Рабочий стол\\REDCAT1\\frontend\\storybook.log'
+  }
+}
+
+
+╭ Migration check ran with failures ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│                                                                                                                                                                                                               │
+│   Successful migrations:                                                                                                                                                                                      │
+│                                                                                                                                                                                                               │
+│   autodocsTrue                                                                                                                                                                                                │
+│                                                                                                                                                                                                               │
+│   Failed migrations:                                                                                                                                                                                          │
+│                                                                                                                                                                                                               │
+│   webpack5-compiler-setup:                                                                                                                                                                                    │
+│   Error: YARN1 error: Couldn't find any versions for "@feature-sliced/eslint-config" that matches "^0.3.0"                                                                                                    │
+│                                                                                                                                                                                                               │
+│   Please check the logfile generated at ./storybook.log for troubleshooting and try again.                                                                                                                    │
+│   visual-tests-addon:                                                                                                                                                                                         │
+│   Error: EPERM: operation not permitted, rename 'C:\Users\egori\AppData\Local\Temp\d423e0e14273288fd742b624d3bda917\storybook.log' -> 'C:\Users\egori\OneDrive\Рабочий стол\REDCAT1\frontend\storybook.log'   │
+│                                                                                                                                                                                                               │
+│   You can find the full logs in C:\Users\egori\OneDrive\Рабочий стол\REDCAT1\frontend\migration-storybook.log                                                                                                 │
+│                                                                                                                                                                                                               │
+│   ─────────────────────────────────────────────────                                                                                                                                                           │
+│                                                                                                                                                                                                               │
+│   If you'd like to run the migrations again, you can do so by running 'npx storybook automigrate'                                                                                                             │
+│                                                                                                                                                                                                               │
+│   The automigrations try to migrate common patterns in your project, but might not contain everything needed to migrate to the latest version of Storybook.                                                   │
+│                                                                                                                                                                                                               │
+│   Please check the changelog and migration guide for manual migrations and more information: https://storybook.js.org/docs/migration-guide                                                                    │
+│   And reach out on Discord if you need help: https://discord.gg/storybook                                                                                                                                     │
+│                                                                                                                                                                                                               │
+╰───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+
