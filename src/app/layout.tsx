@@ -1,21 +1,27 @@
-// подключения шрифта
 import { Inter } from "next/font/google";
 import "@/shared/styles/globals.scss";
+import { ErrorNotifications } from "@/shared/ui/ErrorNotifications";
 
-// Настройка шрифта
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
-// Метаданные для страницы
 export const metadata = {
   title: "REDCAT - Корпоративный сайт",
   description: "Корпоративный сайт REDCAT",
 };
 
-// Главный layout для всего приложения
+/**
+ * Root layout. Содержит div-ы для порталов (modal, notifications)
+ * и ErrorNotifications для показа API ошибок.
+ */
 export default function RootLayout({ children }: any) {
   return (
     <html lang="ru">
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        {children}
+        <div id="modal-root" />
+        <div id="notifications-root" />
+        <ErrorNotifications />
+      </body>
     </html>
   );
 }

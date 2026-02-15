@@ -26,3 +26,29 @@ a {
   text-decoration: none;
 }
 
+// Контейнеры для порталов
+#modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+#modal-root > * {
+  pointer-events: auto;
+}
+
+#notifications-root {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#notifications-root > * {
+  pointer-events: auto;
+}
