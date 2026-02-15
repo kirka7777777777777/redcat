@@ -1,6 +1,12 @@
 import axios from "axios";
+import { handleApiError } from "@/shared/lib/handleApiError";
 
-// Настройка axios для запросов к API
+/**
+ * Инстанс axios для запросов к бэкенду.
+ * baseURL берётся из env, timeout 10 сек.
+ * При любой ошибке ответа interceptor вызывает handleApiError ->
+ * сообщение добавляется в errorStore и показывается тост через ErrorNotifications.
+ */
 export const apiInstance = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_URL || "/api",
   timeout: 10000,
@@ -9,14 +15,12 @@ export const apiInstance = axios.create({
   },
 });
 
-// Обработка ответов от сервера
+// Успешный ответ - прокидываем как есть
 apiInstance.interceptors.response.use(
-  (response) => {
-    // Если всё ок, просто возвращаем ответ
-    return response;
-  },
+  (response) => response,
   (error) => {
-    // Если ошибка, возвращаем её дальше
+    // Ловим ошибку, показываем в UI и пробрасываем дальше
+    handleApiError(error);
     return Promise.reject(error);
   }
 );
