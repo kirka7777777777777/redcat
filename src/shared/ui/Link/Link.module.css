@@ -1,0 +1,95 @@
+.link {
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Варианты */
+.default {
+    color: #767676;
+    border-bottom: 1px solid transparent;
+}
+
+
+.nav {
+    color: #767676;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.nav:hover {
+    background-color: #F5F5F5;
+    color: black;
+}
+
+.nav.active {
+    color: black;
+    background-color: #F5F5F5;
+}
+
+.footer {
+    color: #666;
+    font-size: 14px;
+}
+
+.footer:hover {
+    color: #333;
+}
+
+.button {
+    background-color: #0066cc;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.button:hover {
+    background-color: #004999;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,102,204,0.2);
+}
+
+/* Размеры */
+.sm {
+    font-size: 12px;
+}
+
+.md {
+    font-size: 14px;
+}
+
+.lg {
+    font-size: 16px;
+}
+
+/* Иконки */
+.iconLeft, .iconRight {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iconLeft {
+    margin-right: 4px;
+}
+
+.iconRight {
+    margin-left: 4px;
+}
+
+/* Активное состояние */
+.active {
+    font-weight: 600;
+}
+
+/* Отключенное состояние */
+.link[aria-disabled="true"] {
+    opacity: 0.5;
+    pointer-events: none;
+    cursor: not-allowed;
+}
