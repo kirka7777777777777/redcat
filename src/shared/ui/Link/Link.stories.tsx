@@ -1,35 +1,35 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Link } from './Link';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Link } from "./Link";
 
 const meta = {
-  title: 'UI/Link',
+  title: "UI/Link",
   component: Link,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['default', 'nav', 'footer', 'button'],
-      description: 'Вариант отображения',
+      control: "select",
+      options: ["default", "nav", "footer", "button"],
+      description: "Вариант отображения",
     },
     size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg'],
-      description: 'Размер ссылки',
+      control: "select",
+      options: ["sm", "md", "lg"],
+      description: "Размер ссылки",
     },
     active: {
-      control: 'boolean',
-      description: 'Активное состояние',
+      control: "boolean",
+      description: "Активное состояние",
     },
     href: {
-      control: 'text',
-      description: 'Адрес ссылки',
+      control: "text",
+      description: "Адрес ссылки",
     },
     children: {
-      control: 'text',
-      description: 'Текст ссылки',
+      control: "text",
+      description: "Текст ссылки",
     },
   },
 } satisfies Meta<typeof Link>;
@@ -40,13 +40,13 @@ type Story = StoryObj<typeof meta>;
 // Базовая ссылка
 export const Default: Story = {
   args: {
-    children: 'Обычная ссылка',
-    href: '#',
+    children: "Обычная ссылка",
+    href: "#",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Стандартная ссылка с подчеркиванием при наведении',
+        story: "Стандартная ссылка с подчеркиванием при наведении",
       },
     },
   },
@@ -55,14 +55,14 @@ export const Default: Story = {
 // Навигационная ссылка (для меню)
 export const Nav: Story = {
   args: {
-    variant: 'nav',
-    children: 'Главная',
-    href: '#',
+    variant: "nav",
+    children: "Главная",
+    href: "#",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Ссылка для навигационного меню',
+        story: "Ссылка для навигационного меню",
       },
     },
   },
@@ -71,15 +71,15 @@ export const Nav: Story = {
 // Активная навигационная ссылка
 export const NavActive: Story = {
   args: {
-    variant: 'nav',
+    variant: "nav",
     active: true,
-    children: 'Текущий раздел',
-    href: '#',
+    children: "Текущий раздел",
+    href: "#",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Активная ссылка в меню',
+        story: "Активная ссылка в меню",
       },
     },
   },
@@ -88,17 +88,15 @@ export const NavActive: Story = {
 // Ссылка для футера
 export const Footer: Story = {
   args: {
-    variant: 'footer',
-    children: 'Политика конфиденциальности',
-    href: '#',
+    variant: "footer",
+    children: "Политика конфиденциальности",
+    href: "#",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Ссылка для подвала сайта',
+        story: "Ссылка для подвала сайта",
       },
     },
   },
 };
-
-

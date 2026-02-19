@@ -1,0 +1,39 @@
+.item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #e0e0e0;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 16px;
+  color: #333;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  position: relative;
+  margin-left: 4px; // отрицательный отступ чтобы блоки заходили друг на друга
+
+  &:first-child {
+    margin-left: 0; // первый блок без отрицательного отступа
+  }
+
+  &:hover {
+    background-color: #dc2626;
+    color: white;
+    border-radius: 40px;
+    transform: scale(1.1);
+  }
+}
+
+// Сосед справа - плавная выемка слева
+.item:hover + .item {
+  mask-image: radial-gradient(circle 28px at 0% 50%, transparent 22px, black 24px);
+  -webkit-mask-image: radial-gradient(circle 28px at 0% 50%, transparent 22px, black 24px);
+  border-radius: 20px 8px 8px 20px; // закругляем левый край сильно, правый чуть-чуть
+}
+
+// Сосед слева - плавная выемка справа
+.item:has(+ .item:hover) {
+  mask-image: radial-gradient(circle 28px at 100% 50%, transparent 22px, black 24px);
+  -webkit-mask-image: radial-gradient(circle 28px at 100% 50%, transparent 22px, black 24px);
+  border-radius: 8px 20 px 20px 8px;
+}

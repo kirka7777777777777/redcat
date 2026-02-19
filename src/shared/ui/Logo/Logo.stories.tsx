@@ -1,32 +1,32 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Logo } from './Logo';
-import logoImg from '../../assets/images/logo.svg?url';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Logo } from "./Logo";
+import logoImg from "../../assets/images/logo.svg?url";
 
 const meta = {
-  title: 'UI/Logo',
+  title: "UI/Logo",
   component: Logo,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg'],
-      description: 'Размер логотипа',
+      control: "select",
+      options: ["sm", "md", "lg"],
+      description: "Размер логотипа",
     },
     variant: {
-      control: 'select',
-      options: ['horizontal', 'vertical', 'icon'],
-      description: 'Вариант расположения',
+      control: "select",
+      options: ["horizontal", "vertical", "icon"],
+      description: "Вариант расположения",
     },
     text: {
-      control: 'text',
-      description: 'Текст логотипа',
+      control: "text",
+      description: "Текст логотипа",
     },
     href: {
-      control: 'text',
-      description: 'Ссылка',
+      control: "text",
+      description: "Ссылка",
     },
   },
 } satisfies Meta<typeof Logo>;
@@ -37,18 +37,17 @@ type Story = StoryObj<typeof meta>;
 export const IconOnly: Story = {
   args: {
     src: logoImg,
-    size: 'lg',
-    variant: 'icon',
+    size: "lg",
+    variant: "icon",
   },
 };
-
 
 // Логотип со ссылкой
 export const WithLink: Story = {
   args: {
     src: logoImg,
-    href: '#',
-    size: 'lg',
-    variant: 'icon',
+    href: "#",
+    size: "lg",
+    variant: "icon",
   },
 };

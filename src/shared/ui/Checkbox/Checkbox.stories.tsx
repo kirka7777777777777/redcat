@@ -1,33 +1,33 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Checkbox } from './Checkbox';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Checkbox } from "./Checkbox";
 
 const meta = {
-  title: 'UI/Checkbox',
+  title: "UI/Checkbox",
   component: Checkbox,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     label: {
-      control: 'text',
-      description: 'Текст рядом с чекбоксом',
+      control: "text",
+      description: "Текст рядом с чекбоксом",
     },
     error: {
-      control: 'text',
-      description: 'Текст ошибки',
+      control: "text",
+      description: "Текст ошибки",
     },
     helperText: {
-      control: 'text',
-      description: 'Вспомогательный текст',
+      control: "text",
+      description: "Вспомогательный текст",
     },
     disabled: {
-      control: 'boolean',
-      description: 'Отключено',
+      control: "boolean",
+      description: "Отключено",
     },
     checked: {
-      control: 'boolean',
-      description: 'Состояние (для контролируемого режима)',
+      control: "boolean",
+      description: "Состояние (для контролируемого режима)",
     },
   },
 } satisfies Meta<typeof Checkbox>;
@@ -37,12 +37,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    label: 'Принимаю условия',
+    label: "Принимаю условия",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Базовый чекбокс',
+        story: "Базовый чекбокс",
       },
     },
   },
@@ -50,13 +50,13 @@ export const Default: Story = {
 
 export const Checked: Story = {
   args: {
-    label: 'Запомнить меня',
+    label: "Запомнить меня",
     checked: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Чекбокс в отмеченном состоянии',
+        story: "Чекбокс в отмеченном состоянии",
       },
     },
   },
@@ -64,13 +64,13 @@ export const Checked: Story = {
 
 export const WithError: Story = {
   args: {
-    label: 'Согласен на обработку данных',
-    error: 'Необходимо подтвердить согласие',
+    label: "Согласен на обработку данных",
+    error: "Необходимо подтвердить согласие",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Чекбокс с ошибкой',
+        story: "Чекбокс с ошибкой",
       },
     },
   },
@@ -78,13 +78,13 @@ export const WithError: Story = {
 
 export const WithHelperText: Story = {
   args: {
-    label: 'Получать уведомления',
-    helperText: 'Мы будем присылать важные новости',
+    label: "Получать уведомления",
+    helperText: "Мы будем присылать важные новости",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Чекбокс с вспомогательным текстом',
+        story: "Чекбокс с вспомогательным текстом",
       },
     },
   },
@@ -92,13 +92,13 @@ export const WithHelperText: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Недоступная опция',
+    label: "Недоступная опция",
     disabled: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Отключенный чекбокс',
+        story: "Отключенный чекбокс",
       },
     },
   },
@@ -106,14 +106,14 @@ export const Disabled: Story = {
 
 export const DisabledChecked: Story = {
   args: {
-    label: 'Недоступная отмеченная опция',
+    label: "Недоступная отмеченная опция",
     disabled: true,
     checked: true,
   },
   parameters: {
     docs: {
       description: {
-        story: 'Отключенный отмеченный чекбокс',
+        story: "Отключенный отмеченный чекбокс",
       },
     },
   },

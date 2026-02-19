@@ -1,4 +1,4 @@
-// Страница 404 
+// Страница 404
 export default function NotFound() {
   return (
     <div style={{ textAlign: "center", padding: "50px" }}>
@@ -7,4 +7,3 @@ export default function NotFound() {
     </div>
   );
 }
-

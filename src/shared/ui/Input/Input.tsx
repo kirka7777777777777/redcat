@@ -1,5 +1,5 @@
-import React from 'react';
-import styles from './Input.module.css';
+import React from "react";
+import styles from "./Input.module.scss";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -8,13 +8,13 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 }
 
 export const Input: React.FC<InputProps> = ({
-                                              label = 'Введите текст',
-                                              error,
-                                              placeholder = 'Введите значение...',
-                                              className = '',
-                                              id,
-                                              ...props
-                                            }) => {
+  label = "Введите текст",
+  error,
+  placeholder = "Введите значение...",
+  className = "",
+  id,
+  ...props
+}) => {
   const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
@@ -26,7 +26,7 @@ export const Input: React.FC<InputProps> = ({
       )}
       <input
         id={inputId}
-        className={`${styles.input} ${error ? styles.error : ''} ${className}`}
+        className={`${styles.input} ${error ? styles.error : ""} ${className}`}
         placeholder={placeholder}
         {...props}
       />

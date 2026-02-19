@@ -7,18 +7,17 @@
 }
 
 .primary {
-  background-color: #E92D0A;
-  color: #FFFFFF;
+  background-color: var(--accent-primary);
+  color: var(--text-primary-on-accent);
 }
 
 .primary:hover {
-  background-color: #18191A;
-
+  background-color: #18191a;
 }
 
 .secondary {
-  background-color: #18191A;
-  color: #FFFFFF;
+  background-color: #18191a;
+  color: #ffffff;
 }
 
 .secondary:hover {

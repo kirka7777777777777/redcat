@@ -1,30 +1,30 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Avatar } from './Avatar';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Avatar } from "./Avatar";
 
 const meta = {
-  title: 'UI/Avatar',
+  title: "UI/Avatar",
   component: Avatar,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     size: {
-      control: 'select',
-      options: ['xs', 'sm', 'md', 'lg', 'xl'],
-      description: 'Размер аватара',
+      control: "select",
+      options: ["xs", "sm", "md", "lg", "xl"],
+      description: "Размер аватара",
     },
     src: {
-      control: 'text',
-      description: 'URL изображения',
+      control: "text",
+      description: "URL изображения",
     },
     name: {
-      control: 'text',
-      description: 'Имя для инициалов',
+      control: "text",
+      description: "Имя для инициалов",
     },
     alt: {
-      control: 'text',
-      description: 'Альтернативный текст',
+      control: "text",
+      description: "Альтернативный текст",
     },
   },
 } satisfies Meta<typeof Avatar>;
@@ -34,14 +34,14 @@ type Story = StoryObj<typeof meta>;
 
 export const WithImage: Story = {
   args: {
-    src: 'https://i.pravatar.cc/300',
-    alt: 'пользователь',
-    size: 'md',
+    src: "https://i.pravatar.cc/300",
+    alt: "пользователь",
+    size: "md",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Аватар с фотографией',
+        story: "Аватар с фотографией",
       },
     },
   },
@@ -49,13 +49,13 @@ export const WithImage: Story = {
 
 export const WithInitials: Story = {
   args: {
-    name: 'Иван Петров',
-    size: 'md',
+    name: "Иван Петров",
+    size: "md",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Аватар с инициалами (если нет фото)',
+        story: "Аватар с инициалами (если нет фото)",
       },
     },
   },
@@ -63,12 +63,12 @@ export const WithInitials: Story = {
 
 export const Placeholder: Story = {
   args: {
-    size: 'md',
+    size: "md",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Аватар-заглушка',
+        story: "Аватар-заглушка",
       },
     },
   },
@@ -76,7 +76,7 @@ export const Placeholder: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
+    <div style={{ display: "flex", gap: "20px", alignItems: "center" }}>
       <Avatar size="xs" name="XS" />
       <Avatar size="sm" name="Small" />
       <Avatar size="md" name="Medium" />
@@ -87,7 +87,7 @@ export const Sizes: Story = {
   parameters: {
     docs: {
       description: {
-        story: 'Все доступные размеры аватаров',
+        story: "Все доступные размеры аватаров",
       },
     },
   },
@@ -95,13 +95,13 @@ export const Sizes: Story = {
 
 export const WithLongName: Story = {
   args: {
-    name: 'Александр Сергеевич Пушкин',
-    size: 'lg',
+    name: "Александр Сергеевич Пушкин",
+    size: "lg",
   },
   parameters: {
     docs: {
       description: {
-        story: 'Аватар с длинным именем (будут первые две буквы)',
+        story: "Аватар с длинным именем (будут первые две буквы)",
       },
     },
   },

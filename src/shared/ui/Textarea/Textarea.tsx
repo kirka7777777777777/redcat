@@ -1,5 +1,5 @@
-import React from 'react';
-import styles from './Textarea.module.css';
+import React from "react";
+import styles from "./Textarea.module.scss";
 
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -9,15 +9,15 @@ interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
 }
 
 export const Textarea: React.FC<TextareaProps> = ({
-                                                    label,
-                                                    error,
-                                                    placeholder = 'Введите текст...',
-                                                    helperText,
-                                                    className = '',
-                                                    id,
-                                                    rows = 4,
-                                                    ...props
-                                                  }) => {
+  label,
+  error,
+  placeholder = "Введите текст...",
+  helperText,
+  className = "",
+  id,
+  rows = 4,
+  ...props
+}) => {
   const textareaId = id || `textarea-${Math.random().toString(36).substr(2, 9)}`;
 
   return (
@@ -30,7 +30,7 @@ export const Textarea: React.FC<TextareaProps> = ({
       <textarea
         id={textareaId}
         rows={rows}
-        className={`${styles.textarea} ${error ? styles.error : ''} ${className}`}
+        className={`${styles.textarea} ${error ? styles.error : ""} ${className}`}
         placeholder={placeholder}
         {...props}
       />

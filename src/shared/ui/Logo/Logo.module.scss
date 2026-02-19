@@ -1,0 +1,69 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: opacity 0.2s;
+}
+
+.logo:hover {
+  opacity: 0.8;
+}
+
+/* Варианты */
+.horizontal {
+  flex-direction: row;
+  gap: 10px;
+}
+
+.vertical {
+  flex-direction: column;
+  gap: 5px;
+  text-align: center;
+}
+
+.icon {
+  flex-direction: row;
+  gap: 0;
+}
+
+/* Размеры */
+.sm .image {
+  width: 24px;
+  height: 24px;
+}
+
+.sm .text {
+  font-size: 16px;
+}
+
+.md .image {
+  width: 32px;
+  height: 32px;
+}
+
+.md .text {
+  font-size: 20px;
+}
+
+.lg .image {
+  width: 48px;
+  height: 48px;
+}
+
+.lg .text {
+  font-size: 24px;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.text {
+  font-weight: 600;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  white-space: nowrap;
+}
