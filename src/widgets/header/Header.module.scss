@@ -1,0 +1,100 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+}
+
+.inner {
+  width: 1920px;
+  max-width: 100%;
+  height: 79px;
+  padding: 16px 80px 8px 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 16px;
+}
+
+.logo {
+  flex-shrink: 0;
+  width: 121px;
+  height: 38px;
+  min-width: 121px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  text-decoration: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.header.full .logo {
+  visibility: visible;
+  opacity: 1;
+}
+
+.logo:hover .logo-animation {
+  opacity: 0.9;
+}
+
+.nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navLink {
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.navLink:hover {
+  background-color: var(--surface-card);
+}
+
+.cta {
+  flex-shrink: 0;
+  width: 220px;
+  height: 55px;
+  min-width: 220px;
+  min-height: 55px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  padding: 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  text-transform: lowercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cta:hover {
+  background-color: var(--accent-dark);
+}
+
+.header.full .cta {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ctaIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+}

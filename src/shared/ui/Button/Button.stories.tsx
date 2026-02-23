@@ -1,32 +1,44 @@
+import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./Button";
 
-// Настройки для Storybook
-export default {
-  title: "Shared/UI/Button",
+const meta = {
+  title: "UI/Button",
   component: Button,
-};
+  parameters: {
+    layout: "centered",
+  },
+  tags: ["autodocs"],
+  argTypes: {
+    variant: {
+      control: "select",
+      options: ["primary", "secondary", "outline"],
+    },
+    size: {
+      control: "select",
+      options: ["small", "medium", "large"],
+    },
+    disabled: {
+      control: "boolean",
+    },
+    children: {
+      control: "text",
+    },
+  },
+} satisfies Meta<typeof Button>;
 
-// Пример основной кнопки
-export const Primary = {
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
   args: {
-    children: "Кнопка",
     variant: "primary",
+    children: "Обсудить проект →",
   },
 };
 
-// Пример второй кнопки
-export const Secondary = {
+export const Disabled: Story = {
   args: {
-    children: "Кнопка",
-    variant: "secondary",
-  },
-};
-
-// Пример отключенной кнопки
-export const Disabled = {
-  args: {
-    children: "Отключена",
-    variant: "primary",
     disabled: true,
+    children: "Неработающая кнопка",
   },
 };

@@ -16,11 +16,7 @@ export function ErrorNotifications() {
   return (
     <NotificationsPortal>
       {notifications.map((n) => (
-        <Toast
-          key={n.id}
-          message={n.message}
-          onClose={() => removeError(n.id)}
-        />
+        <Toast key={n.id} message={n.message} onClose={() => removeError(n.id)} />
       ))}
     </NotificationsPortal>
   );

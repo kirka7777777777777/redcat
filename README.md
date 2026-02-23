@@ -131,6 +131,7 @@ import iconUrl from "@/shared/assets/icons/icon.svg?url";
 Storybook позволяет просматривать и тестировать компоненты отдельно от всего приложения.
 
 Запуск Storybook:
+
 ```bash
 yarn storybook
 ```

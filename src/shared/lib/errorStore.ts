@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { generateId } from "./generateId";
 
 /**
  * Глобальный store для ошибок и уведомлений (zustand).
@@ -21,7 +22,7 @@ interface ErrorState {
 export const useErrorStore = create<ErrorState>((set) => ({
   notifications: [],
   addError: (message, type = "error") => {
-    const id = `err-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const id = generateId("err");
     set((s) => ({
       notifications: [...s.notifications, { id, message, type }],
     }));

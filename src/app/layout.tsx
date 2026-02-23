@@ -5,8 +5,8 @@ import { ErrorNotifications } from "@/shared/ui/ErrorNotifications";
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
 export const metadata = {
-  title: "REDCAT - Корпоративный сайт",
-  description: "Корпоративный сайт REDCAT",
+  title: "Frontend Components",
+  description: "Frontend components library",
 };
 
 /**
@@ -25,4 +25,3 @@ export default function RootLayout({ children }: any) {
     </html>
   );
 }
-

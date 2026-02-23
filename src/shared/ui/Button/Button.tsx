@@ -1,17 +1,30 @@
+import React from "react";
+import classNames from "classnames";
 import styles from "./Button.module.scss";
 
-// Простой компонент кнопки
-export function Button({ children, variant = "primary", className, ...props }: any) {
-  // Объединяем классы для стилей
-  let buttonClass = styles.button + " " + styles[variant];
-  if (className) {
-    buttonClass = buttonClass + " " + className;
-  }
-
-  return (
-    <button className={buttonClass} {...props}>
-      {children}
-    </button>
-  );
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: "primary" | "secondary" | "outline";
+  size?: "small" | "medium" | "large";
+  children: React.ReactNode;
+  icon?: React.ReactNode;
+  iconPosition?: "left" | "right";
 }
 
+export const Button: React.FC<ButtonProps> = ({
+  variant = "primary",
+  size = "medium",
+  children,
+  icon,
+  iconPosition = "right",
+  className = "",
+  ...props
+}) => (
+  <button
+    className={classNames(styles.button, styles[variant], styles[size], className)}
+    {...props}
+  >
+    {icon && iconPosition === "left" && <span className={styles.icon}>{icon}</span>}
+    <span className={styles.text}>{children}</span>
+    {icon && iconPosition === "right" && <span className={styles.icon}>{icon}</span>}
+  </button>
+);

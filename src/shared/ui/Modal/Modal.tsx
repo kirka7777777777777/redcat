@@ -1,6 +1,7 @@
 "use client";
 
 import { ModalPortal } from "../ModalPortal";
+import { CloseIcon } from "../icons";
 import styles from "./Modal.module.scss";
 
 interface ModalProps {
@@ -20,7 +21,7 @@ export function Modal({ isOpen, onClose, title = "Модальное окно", 
           <div className={styles.header}>
             <h2 className={styles.title}>{title}</h2>
             <button type="button" className={styles.close} onClick={onClose} aria-label="Закрыть">
-              ×
+              <CloseIcon size={24} />
             </button>
           </div>
           <div className={styles.body}>{children}</div>
