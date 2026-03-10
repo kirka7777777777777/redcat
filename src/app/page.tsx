@@ -9,6 +9,7 @@ import { RunningLineRight } from "@/widgets/running-line-right";
 import { AboutCard } from "@/shared/ui";
 import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
 import { RunningLine } from "@/widgets/running-line/RunningLine";
+import { RunningLineText } from "@/widgets/running-line-text/RunningLineText";
 import styles from "./page.module.scss";
 
 export default function HomePage() {
@@ -35,6 +36,7 @@ export default function HomePage() {
         </section>
         <section className={styles.runningSection}>
           <RunningLine />
+          <RunningLineText />
         </section>
       </main>
       <RunningLineRight />
