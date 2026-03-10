@@ -32,7 +32,9 @@
   text-decoration: none;
   visibility: hidden;
   opacity: 0;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
 }
 
 .header.full .logo {
@@ -55,11 +57,15 @@
   padding: 10px 16px;
   border-radius: 6px;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  color: #767676;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .navLink:hover {
   background-color: var(--surface-card);
+  color: var(--accent-primary);
 }
 
 .cta {
@@ -80,9 +86,28 @@
   text-decoration: none;
   text-transform: lowercase;
   white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.3s ease;
   opacity: 0;
   visibility: hidden;
+  font-size: 18px;
+}
+
+.ctaClose {
+  background: var(--surface-card-dark) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.ctaClose span {
+  color: var(--accent-dark) !important;
+}
+
+.ctaClose svg {
+  color: var(--accent-dark) !important;
+}
+
+.ctaClose:hover {
+  background: var(--neutral-medium) !important;
 }
 
 .cta:hover {

@@ -15,7 +15,9 @@ export const RunningLine: React.FC<RunningLineProps> = ({ direction = "left", sp
     "создание маркетплейсов",
     "сайты под ключ",
     "разработка мобильных приложений",
-    "технческая поддержка",
+    "техническая поддержка",
+    "аутстаф: аренда IT-команды",
+    "разработка веб-сервисов",
   ];
 
   const duplicatedItems = [...items, ...items, ...items, ...items];

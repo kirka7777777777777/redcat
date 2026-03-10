@@ -399,6 +399,11 @@
   margin: 0;
 }
 
+// Плавный скролл для всей страницы
+html {
+  scroll-behavior: smooth;
+}
+
 // Контейнер Full HD (1920px) — на 2K мониторах по бокам полосы
 .page-container {
   max-width: 1920px;

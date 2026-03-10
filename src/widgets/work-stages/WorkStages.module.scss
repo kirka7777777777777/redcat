@@ -1,0 +1,332 @@
+// ============================================================================
+// WORK STAGES
+// ============================================================================
+// Контейнер: 1760px
+// ============================================================================
+
+$container-width: 1760px;
+$container-padding: 80px;
+
+.workStages {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 $container-padding 80px;
+}
+
+.content {
+  width: $container-width;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 876px 1fr;
+  gap: 95px;
+  align-items: start;
+}
+
+// Левый блок (CTA)
+$left-block-width: 876px;
+$left-block-height: 389px;
+$left-block-gap: 48px;
+$left-block-padding: 22px 127px;
+$decoration-width: 438px;
+$decoration-height: 389px;
+$decoration-radius: 999px;
+$button-width: 622px;
+$button-height: 120px;
+$button-radius: 16px;
+$button-border: 2px solid #ffb0a1;
+$button-bg: rgba(255, 255, 255, 0.15);
+
+.leftBlock {
+  width: $left-block-width;
+  height: $left-block-height;
+  background: var(--accent-primary);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.decorationLeft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: $decoration-width;
+  height: $decoration-height;
+  background: var(--accent-primary-dark);
+  border-radius: 0 $decoration-radius $decoration-radius 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.decorationRight {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: $decoration-width;
+  height: $decoration-height;
+  background: var(--accent-primary-dark);
+  border-radius: $decoration-radius 0 0 $decoration-radius;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.leftBlockInner {
+  position: relative;
+  z-index: 2;
+  padding: $left-block-padding;
+  display: flex;
+  flex-direction: column;
+  gap: $left-block-gap;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.textBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  text-align: center;
+  align-items: center;
+}
+
+.heading {
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  font-size: 52px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text-primary-on-accent);
+  margin: 0;
+}
+
+.subheading {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text-secondary-on-accent);
+  margin: 0;
+}
+
+.ctaButton {
+  width: $button-width;
+  height: $button-height;
+  border-radius: $button-radius;
+  padding: 32px 22px;
+  background: $button-bg;
+  border: $button-border;
+  backdrop-filter: blur(25px);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+  align-self: center;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+    border-color: var(--accent-primary);
+  }
+}
+
+.buttonText {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary-on-accent);
+}
+
+.buttonArrow {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--text-primary-on-accent);
+  margin-left: 10px;
+}
+
+// Правая часть — список карточек этапов
+.stagesList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+// Блок этапа
+.stageBlock {
+  background: var(--surface-card);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  max-height: none; // Всегда открыт
+}
+
+// Нумерация (справа сверху)
+.stageNumber {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 16px;
+  display: flex;
+  gap: 4px;
+}
+
+// Текущий номер карточки (оранжевый)
+.stageNumberCurrent {
+  color: var(--accent-primary);
+}
+
+// Остальная часть нумерации (серый)
+.stageNumberTotal {
+  color: var(--text-secondary-on-surface);
+}
+
+// Контент блока
+.stageContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: 80px; // место для нумерации
+}
+
+// Обёртка описания (для градиента)
+.stageDescriptionWrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+// Градиент снизу для следующей карточки
+.stageGradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 245, 245, 0) 0%,
+    #f5f5f5 100%
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+// Заголовок этапа
+.stageTitle {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+// Описание этапа
+.stageDescription {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+// ============================================================================
+// АДАПТИВНОСТЬ
+// ============================================================================
+
+@media (max-width: 1440px) {
+  .workStages {
+    padding: 0 40px 40px;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .leftBlock {
+    width: 100%;
+    height: auto;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+  .subheading {
+    font-size: 22px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    height: 80px;
+  }
+
+  .stageNumber {
+    position: static;
+    margin-bottom: 16px;
+  }
+
+  .stageContent {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .workStages {
+    padding: 0 20px 20px;
+  }
+
+  .leftBlockInner {
+    padding: 24px;
+  }
+
+  .decorationLeft,
+  .decorationRight {
+    height: 200px;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .subheading {
+    font-size: 18px;
+  }
+
+  .ctaButton {
+    height: 60px;
+    padding: 20px 16px;
+  }
+
+  .buttonText {
+    font-size: 18px;
+  }
+
+  .stageBlock {
+    padding: 24px;
+  }
+
+  .stageTitle {
+    font-size: 18px;
+  }
+
+  .stageDescription {
+    font-size: 16px;
+  }
+}

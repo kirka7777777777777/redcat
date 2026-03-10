@@ -5,5 +5,7 @@ export { ErrorBoundary } from "./ErrorBoundary";
 export { ModalPortal } from "./ModalPortal";
 export { NotificationsPortal } from "./NotificationsPortal";
 export { Modal } from "./Modal";
+export { DiscussModal } from "./DiscussModal/DiscussModal";
+export { AboutCard } from "./AboutCard";
 export { Toast } from "./Toast";
 export { ErrorNotifications } from "./ErrorNotifications";

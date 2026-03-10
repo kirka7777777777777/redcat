@@ -1,0 +1,322 @@
+.discussForm {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.content {
+  width: 100%;
+  max-width: 2200px;
+  min-height: 653px;
+  display: flex;
+  gap: 60px;
+  padding: 60px 80px;
+  background: var(--bg-primary);
+  margin: 0 auto;
+}
+
+// Левая часть с текстом
+.leftSection {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 689px;
+}
+
+.heading {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.subheading {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-secondary);
+}
+
+// Правая часть с формой
+.rightSection {
+  width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  width: 100%;
+  padding: 18px 24px;
+  border: 1px solid var(--surface-card);
+  border-radius: 12px;
+  font-family: var(--font-inter);
+  font-size: 18px;
+  color: var(--text-primary);
+  background: var(--surface-card);
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: var(--text-secondary);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(233, 45, 10, 0.1);
+  }
+
+  &:hover:not(:focus) {
+    border-color: var(--neutral-medium);
+  }
+}
+
+.textarea {
+  @extend .input;
+  min-height: 120px;
+  max-height: 200px;
+  overflow-y: auto;
+  resize: none;
+}
+
+// Бюджет
+.budgetSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.budgetLabel {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.budgetOptions {
+  display: flex;
+  gap: 12px;
+}
+
+.budgetOption {
+  flex: 1;
+  position: relative;
+
+  input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 16px;
+    border: 1px solid var(--surface-card);
+    border-radius: 12px;
+    font-family: var(--font-inter);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: center;
+    background: var(--surface-card);
+
+    &:hover {
+      border-color: var(--neutral-medium);
+      background: var(--neutral-medium);
+    }
+  }
+
+  input[type="radio"]:checked + label {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: var(--text-primary-on-accent);
+  }
+
+  input[type="radio"]:focus-visible + label {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+// Чекбокс согласия
+.consentWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.consentCheckbox {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+    background: var(--surface-card);
+  }
+
+  label {
+    font-family: var(--font-inter);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    cursor: pointer;
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.8;
+      }
+    }
+  }
+}
+
+// Кнопка отправки
+.submitButton {
+  width: 100%;
+  height: 120px;
+  border-radius: 16px;
+  padding: 22px;
+  background: var(--accent-primary);
+  border: none;
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary-on-accent);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: var(--accent-dark);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    background: var(--surface-card);
+    color: var(--text-secondary);
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+// Сообщения об ошибках
+.errorMessage {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--accent-primary);
+  margin-top: -8px;
+}
+
+// Адаптивность
+@media (max-width: 1440px) {
+  .discussForm {
+    padding: 0 40px 40px;
+  }
+
+  .content {
+    flex-direction: column;
+    gap: 48px;
+    padding: 40px;
+    max-width: 876px;
+    min-height: auto;
+  }
+
+  .leftSection {
+    max-width: none;
+    text-align: center;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+  .subheading {
+    font-size: 22px;
+  }
+
+  .rightSection {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .discussForm {
+    padding: 0 20px 20px;
+  }
+
+  .content {
+    padding: 24px;
+    border-radius: 12px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .subheading {
+    font-size: 18px;
+  }
+
+  .budgetOptions {
+    flex-direction: column;
+  }
+
+  .submitButton {
+    height: 80px;
+    font-size: 18px;
+  }
+
+  .input,
+  .textarea {
+    padding: 16px 20px;
+    font-size: 16px;
+  }
+}
