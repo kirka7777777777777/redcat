@@ -1,0 +1,142 @@
+.section {
+  width: 100%;
+  margin: 120px 0 0;
+}
+
+.title {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.track {
+  position: relative;
+  width: 100%;
+  padding: 0 80px;
+  box-sizing: border-box;
+  overflow-x: auto;
+  overflow-y: visible;
+  cursor: grab;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.inner {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.slide {
+  flex: 0 0 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preview {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: #111111;
+  aspect-ratio: 16 / 10;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.meta {
+  font-family: var(--font-inter);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6f7076;
+}
+
+.caption {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.dragCursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  backdrop-filter: invert(1);
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.dragCursorActive {
+  opacity: 1;
+}
+
+@media (max-width: 1200px) {
+  .section {
+    margin-top: 80px;
+  }
+
+  .track {
+    padding: 0 32px;
+  }
+
+  .slide {
+    flex-basis: 420px;
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 32px;
+  }
+
+  .track {
+    padding: 0 16px;
+  }
+
+  .slide {
+    flex-basis: 80vw;
+  }
+}
+

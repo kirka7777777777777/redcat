@@ -1,0 +1,142 @@
+.root {
+  width: 1760px;
+  max-width: calc(100% - 160px);
+  margin: 130px auto 0;
+  padding: 0 80px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.small {
+  grid-column: span 2;
+}
+
+.large {
+  grid-column: span 3;
+}
+
+.preview {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dfe3e6;
+}
+
+.previewSmall {
+  aspect-ratio: 4 / 3;
+}
+
+.previewLarge {
+  aspect-ratio: 16 / 10;
+}
+
+.previewImage {
+  object-fit: cover;
+}
+
+.previewPlaceholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #d7d9db 0%, #c9ced2 45%, #aeb6bc 100%);
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.badgeIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.85);
+}
+
+.badgeText {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.meta {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  text-align: center;
+  font-family: var(--font-inter);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.55);
+}
+
+.title {
+  text-align: center;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1200px) {
+  .root {
+    max-width: calc(100% - 64px);
+    padding: 0 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .small {
+    grid-column: span 1;
+  }
+
+  .large {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .root {
+    max-width: calc(100% - 32px);
+    padding: 0 16px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .small,
+  .large {
+    grid-column: span 1;
+  }
+}
+

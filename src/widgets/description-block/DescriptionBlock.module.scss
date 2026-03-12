@@ -1,0 +1,22 @@
+.section {
+  width: 100%;
+  padding: 80px 0;
+}
+
+.container {
+  max-width: 100%; // ограничиваем максимальную ширину, но можно убрать
+  margin: 0 auto; // центрируем контейнер
+}
+
+.title {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 40px; // немного уменьшили
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.line1 {
+  margin: 0 20px;
+}

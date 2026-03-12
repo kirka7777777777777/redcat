@@ -21,6 +21,7 @@
   "dependencies": {
     "@storybook/nextjs": "^10.2.1",
     "axios": "^1.7.9",
+    "classnames": "^2.5.1",
     "js-cookie": "^3.0.5",
     "next": "^16.1.6",
     "react": "^19.2.4",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@hookform/resolvers": "^3.9.1",
+    "@storybook/addon-docs": "^10.2.1",
     "@storybook/addon-links": "^10.2.1",
     "@storybook/blocks": "^8.6.15",
     "@storybook/react": "^10.2.1",
@@ -46,12 +48,11 @@
     "eslint-config-next": "^16.0.0",
     "eslint-import-resolver-typescript": "^3.6.3",
     "eslint-plugin-import": "^2.31.0",
+    "eslint-plugin-storybook": "10.2.1",
     "eslint-plugin-unused-imports": "^4.1.4",
     "prettier": "^3.4.2",
     "sass": "^1.83.0",
     "storybook": "^10.2.1",
-    "typescript": "^5.7.2",
-    "eslint-plugin-storybook": "10.2.1",
-    "@storybook/addon-docs": "^10.2.1"
+    "typescript": "^5.7.2"
   }
 }
