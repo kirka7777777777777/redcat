@@ -5,9 +5,8 @@ import classNames from "classnames";
 import styles from "./RunningLineText.module.scss";
 
 const mainText =
-  "ㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхаус.";
-const accentPhrases = ["Без технического муссора.", "С чистым кодом и живой документацией."];
-
+  "ㅤㅤㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации ㅤㅤв Минцифры и передачи в инхауз. ";
+const accentPhrases = ["Без технического мусора. С чистым \n кодом и живой документацией."];
 export const RunningLineText: React.FC = () => {
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
@@ -50,10 +49,15 @@ export const RunningLineText: React.FC = () => {
       <div className={styles.container}>
         <h1 className={classNames(styles.mainText, "heading-1")}>
           {mainText}
-          <br />
+
           <span className={styles.accentText}>
+            {/* Левая палочка (теперь внутри текста для обтекания) */}
+            <span className={classNames(styles.stick, styles.stickLeft)} />
+
             {displayedText}
-            <span className={styles.cursor}>|</span>
+
+            {/* Правая палочка */}
+            <span className={classNames(styles.stick, styles.stickRight)} />
           </span>
         </h1>
       </div>
