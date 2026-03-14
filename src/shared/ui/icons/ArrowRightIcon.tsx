@@ -5,10 +5,7 @@ interface ArrowRightIconProps {
   className?: string;
 }
 
-export const ArrowRightIcon: React.FC<ArrowRightIconProps> = ({
-  size = 24,
-  className = "",
-}) => (
+export const ArrowRightIcon: React.FC<ArrowRightIconProps> = ({ size = 24, className = "" }) => (
   <svg
     width={size}
     height={size}

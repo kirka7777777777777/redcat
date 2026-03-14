@@ -20,7 +20,6 @@ export const Logo: React.FC<LogoProps> = ({
   href,
   className = "",
 }) => {
-  // Используем надежный источник для тестового изображения
   const defaultSrc =
     "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%233b82f6'/%3E%3Ctext x='10' y='30' fill='white' font-size='20'%3ELogo%3C/text%3E%3C/svg%3E";
 
@@ -40,13 +39,7 @@ export const Logo: React.FC<LogoProps> = ({
           }}
         />
       ) : (
-        <Image
-          src={imageSrc}
-          alt={text}
-          width={sizePx}
-          height={sizePx}
-          className={styles.image}
-        />
+        <Image src={imageSrc} alt={text} width={sizePx} height={sizePx} className={styles.image} />
       )}
       {variant !== "icon" && text && <span className={styles.text}>{text}</span>}
     </>

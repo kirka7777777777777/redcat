@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import classNames from "classnames";
 import { ArrowRightIcon, CloseIcon, LogoAnimation } from "@/shared/ui";
 import { useRouter } from "next/navigation";
@@ -21,8 +21,7 @@ interface HeaderProps {
 }
 
 export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
-  const [isFull, setIsFull] = React.useState(true); // Всегда показывать лого на /discuss
-  const router = useRouter();
+  const [isFull, setIsFull] = React.useState(true);
 
   useEffect(() => {
     if (!isDiscussPage) {
@@ -35,6 +34,8 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
     }
     return () => {};
   }, [isDiscussPage]);
+
+  const router = useRouter();
 
   const handleClose = () => {
     router.push("/");
@@ -55,9 +56,9 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
         </a>
         <nav className={styles.nav}>
           {NAV_LINKS.map(({ label, href }) => (
-            <a 
-              key={label} 
-              href={href} 
+            <a
+              key={label}
+              href={href}
               className={classNames(styles.navLink, "text-nav")}
               onClick={(e) => handleNavClick(e, href)}
             >
@@ -74,10 +75,7 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
             <CloseIcon size={20} />
           </button>
         ) : (
-          <a
-            href="/discuss"
-            className={classNames(styles.cta, "text-button text-white bg-accent")}
-          >
+          <a href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
             обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />
           </a>
         )}

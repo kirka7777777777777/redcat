@@ -7,9 +7,5 @@ interface RunningItemProps {
 }
 
 export const RunningItem: React.FC<RunningItemProps> = ({ text }) => {
-  return (
-    <div className={classNames(styles.item, "text-body-large", "running-item")}>
-      {text}
-    </div>
-  );
+  return <div className={classNames(styles.item, "text-body-large", "running-item")}>{text}</div>;
 };

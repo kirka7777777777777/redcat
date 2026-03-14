@@ -1,3 +1,407 @@
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope/Manrope-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope/Manrope-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope/Manrope-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/Manrope/Manrope-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter/Inter-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter/Inter-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter/Inter-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/Inter/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+//ГЛОБАЛЬНЫЕ CSS ПЕРЕМЕННЫЕ
+
+:root {
+  --bg-primary: #ffffff;
+  --accent-primary: #e92d0a;
+  --accent-dark: #18191a;
+  --surface-card: #e8ecef;
+  --accent-primary-dark: #d32808;
+  --surface-card-dark: #dce1e5;
+  --neutral-dark: #272828;
+  --text-primary: #000000;
+  --text-primary-on-accent: #ffffff;
+  --text-secondary: #767676;
+  --text-secondary-on-surface: #6f7076;
+  --text-secondary-on-accent: #ffb0a1;
+  --surface-contrast: #ffeae6;
+  --neutral-medium: #63696d;
+  --text-secondary-dark: #939596;
+
+  --font-manrope: "Manrope", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  // Desktop/heading-hero
+  --heading-hero-font: var(--font-manrope);
+  --heading-hero-weight: 600; // SemiBold
+  --heading-hero-size: 52px;
+  --heading-hero-line-height: 1.35; // 135%
+  --heading-hero-letter-spacing: -0.02em; // -2%
+  --heading-hero-decoration: none;
+  --heading-hero-paragraph-spacing: 0px;
+  --heading-hero-case: none;
+
+  // Desktop/heading-1
+  --heading-1-font: var(--font-manrope);
+  --heading-1-weight: 500; // Medium
+  --heading-1-size: 52px;
+  --heading-1-line-height: 1.5; // 150%
+  --heading-1-letter-spacing: -0.02em; // -2%
+  --heading-1-decoration: none;
+  --heading-1-paragraph-spacing: 0px;
+  --heading-1-case: none;
+
+  // Desktop/heading-2
+  --heading-2-font: var(--font-manrope);
+  --heading-2-weight: 500; // Medium
+  --heading-2-size: 26px;
+  --heading-2-line-height: 1.5; // 150%
+  --heading-2-letter-spacing: 0em;
+  --heading-2-decoration: none;
+  --heading-2-paragraph-spacing: 0px;
+  --heading-2-case: none;
+
+  // Desktop/text-nav
+  --text-nav-font: var(--font-inter);
+  --text-nav-weight: 500; // Medium
+  --text-nav-size: 16px;
+  --text-nav-line-height: 1; // 100%
+  --text-nav-letter-spacing: -0.02em;
+  --text-nav-decoration: none;
+  --text-nav-paragraph-spacing: 0px;
+  --text-nav-case: uppercase;
+
+  // Desktop/text-button
+  --text-button-font: var(--font-inter);
+  --text-button-weight: 500; // Medium
+  --text-button-size: 22px;
+  --text-button-line-height: 1; // 100%
+  --text-button-letter-spacing: -0.02em; // -2%
+  --text-button-decoration: none;
+  --text-button-paragraph-spacing: 0px;
+  --text-button-case: uppercase;
+
+  // Desktop/text-body
+  --text-body-font: var(--font-inter);
+  --text-body-weight: 400; // Regular
+  --text-body-size: 22px;
+  --text-body-line-height: 1.5; // 150%
+  --text-body-letter-spacing: -0.02em; // -2%
+  --text-body-decoration: none;
+  --text-body-paragraph-spacing: 0px;
+  --text-body-case: none;
+
+  // Desktop/text-body-large
+  --text-body-large-font: var(--font-inter);
+  --text-body-large-weight: 500; // Medium
+  --text-body-large-size: 26px;
+  --text-body-large-line-height: 1.5; // 150%
+  --text-body-large-letter-spacing: 0em; // 0%
+  --text-body-large-decoration: none;
+  --text-body-large-paragraph-spacing: 0px;
+  --text-body-large-case: none;
+
+  // Desktop/text-card-title
+  --text-card-title-font: var(--font-inter);
+  --text-card-title-weight: 500; // Medium
+  --text-card-title-size: 22px;
+  --text-card-title-line-height: 1.5; // 150%
+  --text-card-title-letter-spacing: -0.02em; // -2%
+  --text-card-title-decoration: none;
+  --text-card-title-paragraph-spacing: 0px;
+  --text-card-title-case: uppercase;
+
+  // Tablet/heading-hero
+  --tablet-heading-hero-font: var(--font-manrope);
+  --tablet-heading-hero-weight: 600; // SemiBold
+  --tablet-heading-hero-size: 38px;
+  --tablet-heading-hero-line-height: 1.35; // 135%
+  --tablet-heading-hero-letter-spacing: -0.02em; // -2%
+  --tablet-heading-hero-decoration: none;
+  --tablet-heading-hero-paragraph-spacing: 0px;
+  --tablet-heading-hero-case: none;
+
+  // Tablet/heading-1
+  --tablet-heading-1-font: var(--font-manrope);
+  --tablet-heading-1-weight: 500; // Medium
+  --tablet-heading-1-size: 38px;
+  --tablet-heading-1-line-height: 1.5; // 150%
+  --tablet-heading-1-letter-spacing: -0.02em; // -2%
+  --tablet-heading-1-decoration: none;
+  --tablet-heading-1-paragraph-spacing: 0px;
+  --tablet-heading-1-case: none;
+
+  // Tablet/heading-2
+  --tablet-heading-2-font: var(--font-manrope);
+  --tablet-heading-2-weight: 500; // Medium
+  --tablet-heading-2-size: 26px;
+  --tablet-heading-2-line-height: 1.5; // 150%
+  --tablet-heading-2-letter-spacing: 0em; // 0%
+  --tablet-heading-2-decoration: none;
+  --tablet-heading-2-paragraph-spacing: 0px;
+  --tablet-heading-2-case: none;
+
+  // Tablet/text-body-large
+  --tablet-text-body-large-font: var(--font-inter);
+  --tablet-text-body-large-weight: 500; // Medium
+  --tablet-text-body-large-size: 18px;
+  --tablet-text-body-large-line-height: 1.5; // 150%
+  --tablet-text-body-large-letter-spacing: 0em; // 0%
+  --tablet-text-body-large-decoration: none;
+  --tablet-text-body-large-paragraph-spacing: 0px;
+  --tablet-text-body-large-case: none;
+
+  // Tablet/text-card-title
+  --tablet-text-card-title-font: var(--font-inter);
+  --tablet-text-card-title-weight: 500; // Medium
+  --tablet-text-card-title-size: 18px;
+  --tablet-text-card-title-line-height: 1.5; // 150%
+  --tablet-text-card-title-letter-spacing: -0.02em; // -2%
+  --tablet-text-card-title-decoration: none;
+  --tablet-text-card-title-paragraph-spacing: 0px;
+  --tablet-text-card-title-case: uppercase;
+}
+
+// Desktop классы
+.heading-hero {
+  font-family: var(--heading-hero-font);
+  font-weight: var(--heading-hero-weight);
+  font-size: var(--heading-hero-size);
+  line-height: var(--heading-hero-line-height);
+  letter-spacing: var(--heading-hero-letter-spacing);
+  text-decoration: var(--heading-hero-decoration);
+  text-transform: var(--heading-hero-case);
+  margin-bottom: var(--heading-hero-paragraph-spacing);
+}
+
+.heading-1 {
+  font-family: var(--heading-1-font);
+  font-weight: var(--heading-1-weight);
+  font-size: var(--heading-1-size);
+  line-height: var(--heading-1-line-height);
+  letter-spacing: var(--heading-1-letter-spacing);
+  text-decoration: var(--heading-1-decoration);
+  text-transform: var(--heading-1-case);
+  margin-bottom: var(--heading-1-paragraph-spacing);
+}
+
+.heading-2 {
+  font-family: var(--heading-2-font);
+  font-weight: var(--heading-2-weight);
+  font-size: var(--heading-2-size);
+  line-height: var(--heading-2-line-height);
+  letter-spacing: var(--heading-2-letter-spacing);
+  text-decoration: var(--heading-2-decoration);
+  text-transform: var(--heading-2-case);
+  margin-bottom: var(--heading-2-paragraph-spacing);
+}
+
+.text-nav {
+  font-family: var(--text-nav-font);
+  font-weight: var(--text-nav-weight);
+  font-size: var(--text-nav-size);
+  line-height: var(--text-nav-line-height);
+  letter-spacing: var(--text-nav-letter-spacing);
+  text-decoration: var(--text-nav-decoration);
+  text-transform: var(--text-nav-case);
+  margin-bottom: var(--text-nav-paragraph-spacing);
+}
+
+.text-button {
+  font-family: var(--text-button-font);
+  font-weight: var(--text-button-weight);
+  font-size: var(--text-button-size);
+  line-height: var(--text-button-line-height);
+  letter-spacing: var(--text-button-letter-spacing);
+  text-decoration: var(--text-button-decoration);
+  text-transform: var(--text-button-case);
+  margin-bottom: var(--text-button-paragraph-spacing);
+}
+
+.text-body {
+  font-family: var(--text-body-font);
+  font-weight: var(--text-body-weight);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line-height);
+  letter-spacing: var(--text-body-letter-spacing);
+  text-decoration: var(--text-body-decoration);
+  text-transform: var(--text-body-case);
+  margin-bottom: var(--text-body-paragraph-spacing);
+}
+
+.text-body-large {
+  font-family: var(--text-body-large-font);
+  font-weight: var(--text-body-large-weight);
+  font-size: var(--text-body-large-size);
+  line-height: var(--text-body-large-line-height);
+  letter-spacing: var(--text-body-large-letter-spacing);
+  text-decoration: var(--text-body-large-decoration);
+  text-transform: var(--text-body-large-case);
+  margin-bottom: var(--text-body-large-paragraph-spacing);
+}
+
+.text-card-title {
+  font-family: var(--text-card-title-font);
+  font-weight: var(--text-card-title-weight);
+  font-size: var(--text-card-title-size);
+  line-height: var(--text-card-title-line-height);
+  letter-spacing: var(--text-card-title-letter-spacing);
+  text-decoration: var(--text-card-title-decoration);
+  text-transform: var(--text-card-title-case);
+  margin-bottom: var(--text-card-title-paragraph-spacing);
+}
+
+// Tablet классы
+.tablet-heading-hero {
+  font-family: var(--tablet-heading-hero-font);
+  font-weight: var(--tablet-heading-hero-weight);
+  font-size: var(--tablet-heading-hero-size);
+  line-height: var(--tablet-heading-hero-line-height);
+  letter-spacing: var(--tablet-heading-hero-letter-spacing);
+  text-decoration: var(--tablet-heading-hero-decoration);
+  text-transform: var(--tablet-heading-hero-case);
+  margin-bottom: var(--tablet-heading-hero-paragraph-spacing);
+}
+
+.tablet-heading-1 {
+  font-family: var(--tablet-heading-1-font);
+  font-weight: var(--tablet-heading-1-weight);
+  font-size: var(--tablet-heading-1-size);
+  line-height: var(--tablet-heading-1-line-height);
+  letter-spacing: var(--tablet-heading-1-letter-spacing);
+  text-decoration: var(--tablet-heading-1-decoration);
+  text-transform: var(--tablet-heading-1-case);
+  margin-bottom: var(--tablet-heading-1-paragraph-spacing);
+}
+
+.tablet-heading-2 {
+  font-family: var(--tablet-heading-2-font);
+  font-weight: var(--tablet-heading-2-weight);
+  font-size: var(--tablet-heading-2-size);
+  line-height: var(--tablet-heading-2-line-height);
+  letter-spacing: var(--tablet-heading-2-letter-spacing);
+  text-decoration: var(--tablet-heading-2-decoration);
+  text-transform: var(--tablet-heading-2-case);
+  margin-bottom: var(--tablet-heading-2-paragraph-spacing);
+}
+
+.tablet-text-body-large {
+  font-family: var(--tablet-text-body-large-font);
+  font-weight: var(--tablet-text-body-large-weight);
+  font-size: var(--tablet-text-body-large-size);
+  line-height: var(--tablet-text-body-large-line-height);
+  letter-spacing: var(--tablet-text-body-large-letter-spacing);
+  text-decoration: var(--tablet-text-body-large-decoration);
+  text-transform: var(--tablet-text-body-large-case);
+  margin-bottom: var(--tablet-text-body-large-paragraph-spacing);
+}
+
+.tablet-text-card-title {
+  font-family: var(--tablet-text-card-title-font);
+  font-weight: var(--tablet-text-card-title-weight);
+  font-size: var(--tablet-text-card-title-size);
+  line-height: var(--tablet-text-card-title-line-height);
+  letter-spacing: var(--tablet-text-card-title-letter-spacing);
+  text-decoration: var(--tablet-text-card-title-decoration);
+  text-transform: var(--tablet-text-card-title-case);
+  margin-bottom: var(--tablet-text-card-title-paragraph-spacing);
+}
+
+.heading-hero {
+  font-size: clamp(28px, 5vw, 52px);
+}
+
+.heading-1 {
+  font-size: clamp(28px, 5vw, 52px);
+}
+
+.heading-2 {
+  font-size: clamp(22px, 3vw, 26px);
+}
+
+.text-body {
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.text-body-large {
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.text-card-title {
+  font-size: clamp(18px, 2.5vw, 22px);
+}
+
+.text-button {
+  font-size: clamp(16px, 2.5vw, 22px);
+}
+
+.running-item {
+  font-size: clamp(18px, 3vw, 26px);
+}
 @font-face {
   font-family: "Manrope";
   src: url("../assets/fonts/Manrope/Manrope-Regular.woff2") format("woff2");
@@ -418,10 +822,13 @@ body {
   max-width: 100vw;
   overflow-x: hidden;
   font-family: var(--font-inter);
+  font-family: var(--font-inter);
 }
 
 // Стили для body
 body {
+  color: var(--text-primary);
+  background: var(--bg-primary);
   color: var(--text-primary);
   background: var(--bg-primary);
 }
@@ -457,6 +864,67 @@ a {
 
 #notifications-root > * {
   pointer-events: auto;
+}
+
+// Цветовые утилиты
+.text-accent {
+  color: var(--accent-primary);
+}
+.text-secondary {
+  color: var(--text-secondary);
+}
+.text-white {
+  color: var(--text-primary-on-accent);
+}
+
+.bg-accent {
+  background-color: var(--accent-primary);
+}
+.bg-surface {
+  background-color: var(--surface-card);
+}
+.bg-contrast {
+  background-color: var(--surface-contrast);
+}
+
+// Отступы
+.mt-1 {
+  margin-top: 8px;
+}
+.mt-2 {
+  margin-top: 16px;
+}
+.mt-3 {
+  margin-top: 24px;
+}
+.mt-4 {
+  margin-top: 32px;
+}
+
+.mb-1 {
+  margin-bottom: 8px;
+}
+.mb-2 {
+  margin-bottom: 16px;
+}
+.mb-3 {
+  margin-bottom: 24px;
+}
+.mb-4 {
+  margin-bottom: 32px;
+}
+
+.p-1 {
+  padding: 8px;
+}
+.p-2 {
+  padding: 16px;
+}
+.p-3 {
+  padding: 24px;
+}
+.p-4 {
+  padding: 32px;
 }
 
 // Цветовые утилиты
