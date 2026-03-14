@@ -121,9 +121,12 @@
   background-color: #18191a;
   color: white;
 
-  .count,
-  .description {
+  .count {
     color: white;
+  }
+
+  .description {
+    color: var(--text-secondary-dark);
   }
 
   &::before {
@@ -168,9 +171,12 @@
   background-color: var(--accent-primary);
   color: white;
 
-  .count,
-  .description {
+  .count {
     color: white;
+  }
+
+  .description {
+    color: var(--text-secondary-on-accent);
   }
 
   &::before {
@@ -215,7 +221,7 @@
   color: var(--text-primary);
 
   .count {
-    color: var(--accent-primary);
+    color: var(--text-primary);
   }
 
   .description {

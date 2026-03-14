@@ -41,6 +41,7 @@ export default function HomePage() {
 
         <section className={styles.runningSection}>
           <RunningLine />
+          <RunningLineText />
           <StatsBlock />
           <Advantages />
         </section>
@@ -49,10 +50,6 @@ export default function HomePage() {
         <CasesGrid />
 
         {/* Вторая часть блоков (из версии коллеги) */}
-        <section className={styles.runningSection}>
-          <RunningLineText />
-        </section>
-
         <RunningLineRight />
         <WorkStages />
         <HeroImage />
