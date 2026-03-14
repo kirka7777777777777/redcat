@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import classNames from "classnames";
 import { ArrowRightIcon, CloseIcon, LogoAnimation } from "@/shared/ui";
 import { useRouter } from "next/navigation";

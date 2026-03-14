@@ -37,8 +37,8 @@ export const StatCard: React.FC<StatCardProps> = ({
       }}
     >
       <div className={styles.cardContent}>
-        <div className={styles.count}>{count}</div>
-        <div className={styles.description}>{description}</div>
+        <div className={`${styles.count} heading-hero`}>{count}</div>
+        <div className={`${styles.description} text-body-large`}>{description}</div>
       </div>
     </div>
   );
