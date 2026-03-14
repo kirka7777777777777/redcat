@@ -2,21 +2,20 @@
 
 import React from "react";
 import classNames from "classnames";
-import styles from "./RunningLineRight.module.scss";
+import styles from "./RunningLineCases.module.scss";
 import { RunningItem } from "@/shared/ui/RunningItem/RunningItem";
 
-interface RunningLineRightProps {
+interface RunningLineCasesProps {
   direction?: "left" | "right";
-  speed?: number; // скорость в секундах
+  speed?: number;
 }
 
-export const RunningLineRight: React.FC<RunningLineRightProps> = ({
+export const RunningLineCases: React.FC<RunningLineCasesProps> = ({
   direction = "right",
   speed = 60,
 }) => {
   const items = ["все кейсы →"];
 
-  // Больше дубликатов для бесшовной анимации
   const duplicatedItems = [
     ...items,
     ...items,
@@ -30,7 +29,6 @@ export const RunningLineRight: React.FC<RunningLineRightProps> = ({
 
   return (
     <section className={styles.section}>
-      {" "}
       <div className={styles.runningLineWrapper}>
         <div className={styles.runningLine}>
           <div

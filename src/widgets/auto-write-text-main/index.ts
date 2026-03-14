@@ -1,0 +1,1 @@
+export { AutoWriteTextMain } from "./AutoWriteTextMain";

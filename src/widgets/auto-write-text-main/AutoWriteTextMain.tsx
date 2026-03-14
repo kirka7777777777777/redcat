@@ -2,12 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import classNames from "classnames";
-import styles from "./RunningLineText.module.scss";
+import styles from "./AutoWriteTextMain.module.scss";
 
 const mainText =
   "ㅤㅤㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации ㅤㅤв Минцифры и передачи в инхауз. ";
 const accentPhrases = ["Без технического мусора. С чистым \n кодом и живой документацией."];
-export const RunningLineText: React.FC = () => {
+
+export const AutoWriteTextMain: React.FC = () => {
   const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
   const [isDeleting, setIsDeleting] = useState(false);
