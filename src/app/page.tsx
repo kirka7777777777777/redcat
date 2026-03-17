@@ -34,7 +34,7 @@ export default function HomePage() {
             <br />
             которые работают, когда мы уходим
           </p>
-          <a href="#обсудить-проект" className={classNames(styles.ctaButton, "text-button")}>
+          <a href="/discuss" className={classNames(styles.ctaButton, "text-button")}>
             обсудить проект <ArrowRightIcon size={22} className={styles.ctaIcon} />
           </a>
         </section>

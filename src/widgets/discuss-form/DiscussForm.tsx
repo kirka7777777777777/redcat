@@ -5,7 +5,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { discussFormSchema, type DiscussFormData } from "./schema";
 import styles from "./DiscussForm.module.scss";
 
-export const DiscussForm = () => {
+interface DiscussFormProps {
+  heading?: string;
+  submitButtonText?: string;
+}
+
+export const DiscussForm = ({ heading, submitButtonText }: DiscussFormProps) => {
   const {
     register,
     handleSubmit,
@@ -28,10 +33,18 @@ export const DiscussForm = () => {
         {/* Левая часть с текстом */}
         <div className={styles.leftSection}>
           <h2 className={styles.heading}>
-            Готовы создать продукт,<br />который останется?
+            {heading || (
+              <>
+                Готовы создать продукт,
+                <br />
+                который останется?
+              </>
+            )}
           </h2>
           <p className={styles.subheading}>
-            Расскажите о вашей задаче — даже если она кажется<br />нетипичной. Мы ответим в течение 24 часов.
+            Расскажите о вашей задаче — даже если она кажется
+            <br />
+            нетипичной. Мы ответим в течение 24 часов.
           </p>
         </div>
 
@@ -46,9 +59,7 @@ export const DiscussForm = () => {
                 placeholder="Ваше имя"
                 {...register("name")}
               />
-              {errors.name && (
-                <span className={styles.errorMessage}>{errors.name.message}</span>
-              )}
+              {errors.name && <span className={styles.errorMessage}>{errors.name.message}</span>}
             </div>
 
             <div className={styles.inputGroup}>
@@ -80,30 +91,15 @@ export const DiscussForm = () => {
               <span className={styles.budgetLabel}>Бюджет</span>
               <div className={styles.budgetOptions}>
                 <div className={styles.budgetOption}>
-                  <input
-                    type="radio"
-                    id="budget-1"
-                    value="до 5 млн"
-                    {...register("budget")}
-                  />
+                  <input type="radio" id="budget-1" value="до 5 млн" {...register("budget")} />
                   <label htmlFor="budget-1">До 5 млн</label>
                 </div>
                 <div className={styles.budgetOption}>
-                  <input
-                    type="radio"
-                    id="budget-2"
-                    value="5-10 млн"
-                    {...register("budget")}
-                  />
+                  <input type="radio" id="budget-2" value="5-10 млн" {...register("budget")} />
                   <label htmlFor="budget-2">5-10 млн</label>
                 </div>
                 <div className={styles.budgetOption}>
-                  <input
-                    type="radio"
-                    id="budget-3"
-                    value="10-25 млн"
-                    {...register("budget")}
-                  />
+                  <input type="radio" id="budget-3" value="10-25 млн" {...register("budget")} />
                   <label htmlFor="budget-3">10-25 млн</label>
                 </div>
               </div>
@@ -114,11 +110,7 @@ export const DiscussForm = () => {
 
             <div className={styles.consentWrapper}>
               <div className={styles.consentCheckbox}>
-                <input
-                  type="checkbox"
-                  id="consent"
-                  {...register("consent")}
-                />
+                <input type="checkbox" id="consent" {...register("consent")} />
                 <label htmlFor="consent">
                   Нажимая на кнопку "отправить", даю{" "}
                   <a href="/offer" target="_blank" rel="noopener noreferrer">
@@ -137,12 +129,8 @@ export const DiscussForm = () => {
               )}
             </div>
 
-            <button
-              type="submit"
-              className={styles.submitButton}
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? "Отправка..." : "Отправить запрос"}
+            <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
+              {isSubmitting ? "Отправка..." : submitButtonText || "Отправить запрос"}
             </button>
           </form>
         </div>

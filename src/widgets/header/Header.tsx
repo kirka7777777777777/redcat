@@ -9,7 +9,7 @@ import styles from "./Header.module.scss";
 const SCROLL_THRESHOLD = 920;
 
 const NAV_LINKS = [
-  { label: "услуги", href: "/#услуги" },
+  { label: "услуги", href: "/services" },
   { label: "кейсы", href: "/#кейсы" },
   { label: "подход", href: "/#подход" },
   { label: "о компании", href: "/#о-компании" },
@@ -18,13 +18,17 @@ const NAV_LINKS = [
 
 interface HeaderProps {
   isDiscussPage?: boolean;
+  isServicesPage?: boolean;
 }
 
-export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
-  const [isFull, setIsFull] = React.useState(true);
+export const Header: React.FC<HeaderProps> = ({
+  isDiscussPage = false,
+  isServicesPage = false,
+}) => {
+  const [isFull, setIsFull] = React.useState(false);
 
   useEffect(() => {
-    if (!isDiscussPage) {
+    if (!isDiscussPage && !isServicesPage) {
       const handleScroll = () => {
         setIsFull(window.scrollY >= SCROLL_THRESHOLD);
       };
@@ -33,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
       return () => window.removeEventListener("scroll", handleScroll);
     }
     return () => {};
-  }, [isDiscussPage]);
+  }, [isDiscussPage, isServicesPage]);
 
   const router = useRouter();
 
@@ -49,7 +53,13 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
   };
 
   return (
-    <header className={classNames(styles.header, { [styles.full]: isFull })}>
+    <header
+      className={classNames(styles.header, {
+        [styles.full]: isFull,
+        [styles.services]: isServicesPage,
+        [styles.discuss]: isDiscussPage,
+      })}
+    >
       <div className={styles.inner}>
         <a href="/" className={styles.logo} aria-label="REDCAT">
           <LogoAnimation animate={true} />
@@ -74,6 +84,10 @@ export const Header: React.FC<HeaderProps> = ({ isDiscussPage = false }) => {
             <span>закрыть</span>
             <CloseIcon size={20} />
           </button>
+        ) : isServicesPage ? (
+          <a href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
+            обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />
+          </a>
         ) : (
           <a href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
             обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />

@@ -12,7 +12,7 @@ interface RunningLineCasesProps {
 
 export const RunningLineCases: React.FC<RunningLineCasesProps> = ({
   direction = "right",
-  speed = 60,
+  speed = 70,
 }) => {
   const items = ["все кейсы →"];
 
