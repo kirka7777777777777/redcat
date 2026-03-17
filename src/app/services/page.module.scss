@@ -1,0 +1,15 @@
+.servicesMain {
+  min-height: 100vh;
+  padding-top: 100px;
+  margin-bottom: -330px;
+  background: var(--bg-primary);
+}
+
+.footerNoPadding {
+  // Стили для footer без отступов (если потребуется)
+}
+
+// Отступ снизу для discuss-form
+.discussForm {
+  margin-bottom: 50px;
+}

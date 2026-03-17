@@ -1,0 +1,188 @@
+.section {
+  width: 100%;
+  background-color: var(--bg-primary);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.sectionTitle {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 80px;
+  white-space: nowrap; // текст в одну строку
+
+  @media (max-width: 1200px) {
+    font-size: 46px;
+  }
+
+  @media (max-width: 1024px) {
+    font-size: 42px;
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+    margin-bottom: 40px;
+    white-space: normal; // на мобильных можно переносить
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.card {
+  width: 100%;
+  padding: 30px 45px 40px 45px;
+  border-radius: 16px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 300px;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 1024px) {
+    padding: 25px 35px 35px 35px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 20px 25px 30px 25px;
+  }
+}
+
+.cardTitle {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: auto;
+
+  .red & {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 20px;
+  }
+}
+
+.cardContent {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.cardMainText {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 0;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    font-size: 17px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+.cardSecondaryText {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  display: inline;
+  width: 100%;
+
+  @media (max-width: 1024px) {
+    font-size: 17px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 16px;
+  }
+}
+
+// Светлая карточка (серая)
+.light {
+  background-color: #f5f5f5;
+  color: var(--text-primary);
+
+  .cardSecondaryText {
+    color: #6f7076;
+  }
+}
+
+// Красная карточка
+.red {
+  background-color: #e92d0a;
+  color: white;
+
+  .cardTitle {
+    color: white;
+  }
+
+  .cardMainText {
+    color: white;
+  }
+
+  .cardSecondaryText {
+    color: #ffd6ce;
+  }
+}
+
+// Тёмная карточка
+.dark {
+  background-color: #18191a;
+  color: white;
+
+  .cardTitle {
+    color: white;
+  }
+
+  .cardMainText {
+    color: white;
+  }
+
+  .cardSecondaryText {
+    color: #939596;
+  }
+}

@@ -53,6 +53,12 @@
   transition: background-color 0.2s ease;
   color: var(--text-primary-on-accent);
   background-color: var(--accent-primary);
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .ctaButton:hover {

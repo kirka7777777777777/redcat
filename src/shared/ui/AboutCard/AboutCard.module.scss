@@ -1,0 +1,110 @@
+// Переменные
+$card-width: 1760px;
+$card-height: 788px;
+$card-radius: 16px;
+$card-padding: 80px;
+
+$title-font-size: 52px;
+$title-line-height: 1.35;
+$title-letter-spacing: -0.02em;
+
+$text-font-size: 26px;
+$text-line-height: 1.5;
+$text-letter-spacing: 0;
+
+$decoration-width: 880px;
+$decoration-height: 788px;
+$decoration-radius: 1026px;
+
+$flower-size: 180px;
+$flower-position: 80px;
+
+.aboutCard {
+  width: $card-width;
+  max-width: 100%;
+  height: $card-height;
+  background: var(--accent-primary);
+  border-radius: $card-radius;
+  position: relative;
+  overflow: hidden;
+  padding: $card-padding;
+  margin: 0 auto;
+}
+
+// Декоративный элемент Rectangle 45 (левый)
+.aboutCard__decorationLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: $decoration-width;
+  height: $decoration-height;
+  background: var(--accent-primary-dark);
+  border-radius: 0 0 0 $decoration-radius;
+  transform: rotate(180deg);
+  z-index: 1;
+}
+
+// Декоративный элемент Rectangle 46 (правый)
+.aboutCard__decorationRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: $decoration-width;
+  height: $decoration-height;
+  background: var(--accent-primary-dark);
+  border-radius: 0 0 0 $decoration-radius;
+  transform: rotate(180deg);
+  z-index: 1;
+}
+
+// Цветок-аватар (слева снизу)
+.flowerWrapper {
+  position: absolute;
+  bottom: $flower-position;
+  left: $flower-position;
+  z-index: 2;
+}
+
+// Второй цветок-аватар (чуть правее первого)
+.flowerWrapperSecond {
+  position: absolute;
+  bottom: $flower-position;
+  left: calc($flower-position + 130px);
+  z-index: 2;
+}
+
+// Заголовок (верхний левый угол)
+.aboutCard__title {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: $title-font-size;
+  line-height: $title-line-height;
+  letter-spacing: $title-letter-spacing;
+  color: var(--text-primary-on-accent);
+  margin: 0;
+  position: absolute;
+  top: $card-padding;
+  left: $card-padding;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+// Описание (нижний правый угол)
+.aboutCard__description {
+  position: absolute;
+  bottom: $card-padding;
+  right: $card-padding;
+  width: 1139px;
+  max-width: 100%;
+  z-index: 2;
+}
+
+.aboutCard__text {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: $text-font-size;
+  line-height: $text-line-height;
+  letter-spacing: $text-letter-spacing;
+  color: var(--text-secondary-on-accent);
+  margin: 0;
+}

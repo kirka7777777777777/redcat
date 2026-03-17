@@ -1,0 +1,49 @@
+.section {
+  background-color: var(--bg-primary);
+  padding: 100px 0;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 2000px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+
+  @media (max-width: 1200px) {
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 30px;
+  }
+}
+
+.cardItem {
+  transition: transform 0.2s ease-out;
+  width: 581px;
+
+  @media (max-width: 1200px) {
+    width: 480px;
+  }
+
+  @media (max-width: 1024px) {
+    width: 400px;
+  }
+
+  @media (max-width: 768px) {
+    width: 100%;
+  }
+}

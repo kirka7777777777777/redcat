@@ -1,0 +1,155 @@
+.heroImage {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.overlay {
+  width: 1760px;
+  max-width: 100%;
+  height: 870px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 80px;
+  margin-top: 150px;
+
+  /* Фон задаётся через inline-style из компонента */
+  background-color: #1a1a1a; /* Цвет по умолчанию если нет изображения */
+  background-size: cover;
+  background-position: center 0%;
+  background-repeat: no-repeat;
+}
+
+.content {
+  width: 100%;
+  padding: 0 80px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  position: relative;
+  z-index: 1;
+}
+
+// Левая часть с текстом
+.leftSection {
+  width: 985px;
+  max-width: 100%;
+}
+
+.heading {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 45px;
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  color: var(--text-primary-on-accent);
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+// Правая часть с кнопкой
+.rightSection {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 15px;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 517px;
+  height: 120px;
+  padding: 32px 22px;
+  background: var(--accent-primary);
+  border-radius: 16px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--accent-dark);
+  }
+}
+
+.buttonText {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary-on-accent);
+}
+
+.buttonIcon {
+  flex-shrink: 0;
+  color: var(--text-primary-on-accent);
+  transition: transform 0.2s ease;
+}
+
+.button:hover .buttonIcon {
+  transform: translateX(4px);
+}
+
+// Адаптивность
+@media (max-width: 1440px) {
+  .heroImage {
+    padding: 0 40px;
+  }
+
+  .overlay {
+    height: 600px;
+  }
+
+  .content {
+    padding: 40px;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+  }
+
+  .leftSection {
+    max-width: none;
+  }
+
+  .heading {
+    font-size: 38px;
+  }
+
+  .rightSection {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroImage {
+    padding: 0 20px;
+  }
+
+  .overlay {
+    height: 400px;
+    border-radius: 12px;
+  }
+
+  .content {
+    padding: 24px;
+  }
+
+  .heading {
+    font-size: 28px;
+    line-height: 1.4;
+  }
+
+  .button {
+    padding: 18px 24px;
+  }
+
+  .buttonText {
+    font-size: 18px;
+  }
+}

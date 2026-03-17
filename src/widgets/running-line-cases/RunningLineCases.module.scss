@@ -1,0 +1,44 @@
+.section {
+  width: 100%;
+  background: white;
+  padding: 0px 0;
+  transform: rotate(4deg);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.title {
+  font-size: 48px;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #1a1a1a;
+}
+
+.runningLine {
+  width: 100%;
+  overflow: hidden;
+  margin-top: 60px;
+  padding: 20px 0;
+}
+
+.track {
+  display: inline-flex;
+  gap: 0;
+  white-space: nowrap;
+  animation: scrollRight var(--speed, 180s) linear infinite;
+  padding: 20px 0;
+}
+
+@keyframes scrollRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}

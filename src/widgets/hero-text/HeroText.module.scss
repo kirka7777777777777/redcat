@@ -1,0 +1,96 @@
+// Настройки контейнера
+.hero {
+  position: relative;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 28px 48px;
+  background: #fff;
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+  &::before,
+  &::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, #8b3cff 0%, #b06bff 100%);
+    opacity: 0.9;
+    z-index: 0;
+  }
+
+  &::before { left: 6px; }
+  &::after { right: 6px; }
+}
+
+// Сетка: текст слева, подсветка справа
+.heroInner {
+  position: relative;
+  z-index: 1; /* чтобы перекрывать декоративные линии */
+  display: grid;
+  grid-template-columns: 1fr 460px; /* правая колонка фиксированной ширины */
+  gap: 24px;
+  align-items: start;
+}
+
+// Левая часть — большой заголовок
+.heroTitle {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.18;
+  font-weight: 600;
+  color: #111;
+}
+
+// Правая часть — подсветка
+.highlight {
+  background: #fff0ec; /* светло-персиковый фон */
+  color: #e33b2b;      /* красно-оранжевый текст */
+  padding: 18px 20px;
+  border-left: 6px solid #ff5a3b; /* левый яркий акцент */
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+  position: relative;
+  box-sizing: border-box;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: -6px; /* по линии границы */
+    bottom: -18px;
+    width: 3px;
+    height: 18px;
+    background: #ff5a3b;
+    border-radius: 1px;
+  }
+}
+
+// "Курсор" в конце текста
+.caret {
+  display: inline-block;
+  margin-left: 8px;
+  color: #ff5a3b;
+  font-weight: 700;
+}
+
+// Адаптивность
+@media (max-width: 880px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 20px;
+
+    .heroTitle {
+      font-size: 28px;
+    }
+
+    .highlight {
+      margin-top: 12px;
+      width: 100%;
+    }
+  }
+}

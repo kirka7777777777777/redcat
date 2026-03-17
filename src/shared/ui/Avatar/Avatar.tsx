@@ -6,7 +6,7 @@ interface AvatarProps {
   src?: string;
   alt?: string;
   size?: "xs" | "sm" | "md" | "lg" | "xl";
-  name?: string; // Имя для инициалов, если нет фото
+  name?: string;
   className?: string;
 }
 
@@ -17,7 +17,6 @@ export const Avatar: React.FC<AvatarProps> = ({
   name,
   className = "",
 }) => {
-  // Функция для получения инициалов из имени
   const getInitials = (name: string): string => {
     return name
       .split(" ")
@@ -27,7 +26,6 @@ export const Avatar: React.FC<AvatarProps> = ({
       .slice(0, 2);
   };
 
-  // Генерация цвета на основе имени
   const getColorFromName = (name: string): string => {
     const colors = [
       "#FF6B6B",
@@ -66,7 +64,6 @@ export const Avatar: React.FC<AvatarProps> = ({
     );
   }
 
-  // Placeholder по умолчанию
   return (
     <div className={classNames(styles.container, styles[size], styles.placeholder, className)}>
       <svg className={styles.icon} viewBox="0 0 24 24" fill="currentColor">
