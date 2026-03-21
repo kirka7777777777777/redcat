@@ -1,5 +1,6 @@
 "use client";
 import classNames from "classnames";
+import { useRouter } from "next/navigation";
 import { Header } from "@/widgets/header/Header";
 import { Footer } from "@/widgets/footer";
 import { DiscussForm } from "@/widgets/discuss-form";
@@ -17,6 +18,12 @@ import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
 import styles from "./page.module.scss";
 
 export default function HomePage() {
+  const router = useRouter();
+
+  const handleDiscussClick = () => {
+    router.push("/discuss");
+  };
+
   return (
     <>
       <Header />
@@ -34,9 +41,13 @@ export default function HomePage() {
             <br />
             которые работают, когда мы уходим
           </p>
-          <a href="/discuss" className={classNames(styles.ctaButton, "text-button")}>
+          <button
+            type="button"
+            className={classNames(styles.ctaButton, "text-button")}
+            onClick={handleDiscussClick}
+          >
             обсудить проект <ArrowRightIcon size={22} className={styles.ctaIcon} />
-          </a>
+          </button>
         </section>
 
         <section className={styles.runningSection}>

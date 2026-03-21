@@ -52,6 +52,10 @@ export const Header: React.FC<HeaderProps> = ({
     }
   };
 
+  const handleDiscussClick = () => {
+    router.push("/discuss");
+  };
+
   return (
     <header
       className={classNames(styles.header, {
@@ -84,14 +88,14 @@ export const Header: React.FC<HeaderProps> = ({
             <span>закрыть</span>
             <CloseIcon size={20} />
           </button>
-        ) : isServicesPage ? (
-          <a href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
-            обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />
-          </a>
         ) : (
-          <a href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
+          <button
+            type="button"
+            className={classNames(styles.cta, "text-button text-white bg-accent")}
+            onClick={handleDiscussClick}
+          >
             обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />
-          </a>
+          </button>
         )}
       </div>
     </header>
