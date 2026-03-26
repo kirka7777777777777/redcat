@@ -1,0 +1,240 @@
+.section {
+  width: 100%;
+  background-color: var(--bg-primary);
+  padding: 80px 0;
+}
+
+.container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  @media (max-width: 1024px) {
+    padding: 0 30px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0 20px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  border-radius: 16px;
+  padding: 30px 28px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 768px) {
+    padding: 25px 20px;
+  }
+}
+
+.largeCard {
+  min-height: 450px;
+
+  @media (max-width: 1024px) {
+    min-height: auto;
+  }
+}
+
+/* Основной текст */
+.cardMainText {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin-bottom: 0;
+  width: 100%;
+  word-break: break-word;
+}
+
+/* Вторичный текст */
+.cardSecondaryText {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin-top: 0;
+  width: 100%;
+  word-break: break-word;
+}
+
+.cardList {
+  margin: 12px 0 12px 20px;
+  padding: 0;
+  list-style-type: disc;
+  width: 100%;
+
+  li {
+    font-family: var(--font-inter);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+}
+
+/* Прижимаем контент в красной карточке к нижнему краю */
+.red .cardContent {
+  margin-top: auto;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+  .cardMainText,
+  .cardSecondaryText,
+  .cardList li {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardMainText,
+  .cardSecondaryText,
+  .cardList li {
+    font-size: 16px;
+  }
+}
+
+/* ---------- Заголовок с иконкой ---------- */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 70px;
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.cardTitle {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Для красной карточки увеличенный отступ */
+.red .cardHeader {
+  margin-bottom: 370px;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .cardHeader {
+    margin-bottom: 40px;
+  }
+
+  .red .cardHeader {
+    margin-bottom: 140px;
+  }
+
+  .cardIcon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---------- Варианты цветов ---------- */
+
+.light {
+  background-color: #f5f5f5;
+  color: var(--text-primary);
+
+  .cardTitle {
+    color: var(--accent-primary);
+  }
+
+  .cardMainText {
+    color: var(--text-primary);
+  }
+
+  .cardSecondaryText {
+    color: var(--text-secondary-on-surface);
+  }
+
+  .cardList li {
+    color: var(--text-secondary);
+  }
+}
+
+.dark {
+  background-color: #18191a;
+  color: white;
+
+  .cardTitle {
+    color: white;
+  }
+
+  .cardMainText {
+    color: white;
+  }
+
+  .cardSecondaryText {
+    color: #939596;
+  }
+
+  .cardList li {
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.red {
+  background-color: #e92d0a;
+  color: white;
+
+  .cardTitle {
+    color: white;
+  }
+
+  .cardMainText {
+    color: white;
+  }
+
+  .cardSecondaryText {
+    color: #ffd6ce;
+  }
+
+  .cardList li {
+    color: white;
+  }
+}

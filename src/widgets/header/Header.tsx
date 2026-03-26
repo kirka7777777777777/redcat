@@ -10,8 +10,8 @@ const SCROLL_THRESHOLD = 920;
 
 const NAV_LINKS = [
   { label: "услуги", href: "/services" },
-  { label: "кейсы", href: "/#кейсы" },
-  { label: "подход", href: "/#подход" },
+  { label: "кейсы", href: "/cases" },
+  { label: "подход", href: "/approach" },
   { label: "о компании", href: "/#о-компании" },
   { label: "контакты", href: "/#контакты" },
 ] as const;

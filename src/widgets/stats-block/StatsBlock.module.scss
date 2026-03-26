@@ -31,8 +31,8 @@
   }
 }
 
-.cardItem {
-  transition: transform 0.2s ease-out;
+.cardWrapper {
+  position: relative;
   width: 581px;
 
   @media (max-width: 1200px) {
@@ -46,4 +46,41 @@
   @media (max-width: 768px) {
     width: 100%;
   }
+}
+
+// 🔴 Контейнер для фонового паттерна
+.patternBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.4; // 🔴 Прозрачность паттерна (настройте по вкусу)
+}
+
+// 🔴 SVG паттерн
+.patternSvg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+  // Для красного паттерна
+  .hasPattern &:first-of-type {
+    color: rgba(211, 40, 8, 0.6); // 🔴 Красный с прозрачностью
+  }
+  
+  // Для серого паттерна
+  .hasPattern &:last-of-type {
+    color: rgba(255, 255, 255, 0.5); // ⚪ Белый с прозрачностью
+  }
+}
+
+.cardItem {
+  position: relative;
+  z-index: 1; // Карточка поверх паттерна
+  transition: transform 0.2s ease-out;
+  width: 100%;
 }
