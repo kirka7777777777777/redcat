@@ -132,7 +132,7 @@
   resize: none;
 }
 
-// Бюджет
+
 .budgetSection {
   display: flex;
   flex-direction: column;
@@ -200,7 +200,7 @@
   }
 }
 
-// Чекбокс согласия
+
 .consentWrapper {
   display: flex;
   flex-direction: column;
@@ -319,7 +319,7 @@
   }
 }
 
-// Адаптивность для мобильных
+
 @media (max-width: 768px) {
   .overlay {
     padding: 20px;

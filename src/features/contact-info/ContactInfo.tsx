@@ -10,7 +10,7 @@ export const ContactInfo: React.FC = () => {
         <h2 className={styles.heading}>Способы связи</h2>
 
         <div className={styles.cards}>
-          {/* Email карточка */}
+          {}
           <div className={styles.card}>
             <div className={styles.cardHeader}>
               <svg
@@ -37,7 +37,7 @@ export const ContactInfo: React.FC = () => {
             <p className={styles.cardResponseTime}>Время ответа: до 12 часов</p>
           </div>
 
-          {/* Telegram карточка */}
+          {}
           <div className={styles.card}>
             <div className={styles.cardHeader}>
               <svg

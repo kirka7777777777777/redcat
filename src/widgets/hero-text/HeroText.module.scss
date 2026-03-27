@@ -1,4 +1,4 @@
-// Настройки контейнера
+
 .hero {
   position: relative;
   max-width: 1200px;
@@ -43,7 +43,7 @@
   color: #111;
 }
 
-// Правая часть — подсветка
+
 .highlight {
   background: #fff0ec; /* светло-персиковый фон */
   color: #e33b2b;      /* красно-оранжевый текст */
@@ -67,7 +67,7 @@
   }
 }
 
-// "Курсор" в конце текста
+
 .caret {
   display: inline-block;
   margin-left: 8px;
@@ -75,7 +75,7 @@
   font-weight: 700;
 }
 
-// Адаптивность
+
 @media (max-width: 880px) {
   .heroInner {
     grid-template-columns: 1fr;

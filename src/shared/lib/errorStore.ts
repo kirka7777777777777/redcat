@@ -1,12 +1,7 @@
 import { create } from "zustand";
 import { generateId } from "./generateId";
 
-/**
- * Глобальный store для ошибок и уведомлений (zustand).
- * API при ошибке вызывает addError -> сюда попадает запись.
- * ErrorNotifications в layout подписан на store и рендерит Toast для каждой записи.
- * removeError вызывается при закрытии тоста.
- */
+
 export interface ErrorNotification {
   id: string;
   message: string;

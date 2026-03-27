@@ -8,7 +8,7 @@ export default {
   component: NotificationsPortal,
 };
 
-// показывает тосты в портале
+
 export const WithToasts = () => (
   <div>
     <p>Тосты рендерятся в notifications-root (правый верхний угол)</p>

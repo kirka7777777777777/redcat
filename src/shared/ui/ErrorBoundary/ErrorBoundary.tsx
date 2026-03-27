@@ -5,7 +5,7 @@ import { useErrorStore } from "@/shared/lib/errorStore";
 
 interface Props {
   children: ReactNode;
-  /** что показывать вместо children при ошибке */
+  
   fallback?: ReactNode;
 }
 
@@ -13,10 +13,7 @@ interface State {
   hasError: boolean;
 }
 
-/**
- * Ловит ошибки в дочерних компонентах при рендере.
- * При ошибке показывает fallback и добавляет сообщение в errorStore (тост).
- */
+
 export class ErrorBoundary extends Component<Props, State> {
   state: State = { hasError: false };
 

@@ -6,7 +6,7 @@ body {
 }
 
 // Ограничение максимальной ширины Full HD (1920px)
-// На мониторах с разрешением выше контент центрируется, по бокам — пустота
+
 body {
   max-width: 1920px;
   margin: 0 auto;
@@ -81,7 +81,7 @@ body {
   font-display: swap;
 }
 
-//ГЛОБАЛЬНЫЕ CSS ПЕРЕМЕННЫЕ
+
 
 :root {
   --bg-primary: #ffffff;
@@ -323,7 +323,7 @@ body {
   margin-bottom: var(--text-card-title-paragraph-spacing);
 }
 
-// Tablet классы
+
 .tablet-heading-hero {
   font-family: var(--tablet-heading-hero-font);
   font-weight: var(--tablet-heading-hero-weight);
@@ -474,7 +474,7 @@ body {
   font-display: swap;
 }
 
-//ГЛОБАЛЬНЫЕ CSS ПЕРЕМЕННЫЕ
+
 
 :root {
   --bg-primary: #ffffff;
@@ -956,7 +956,7 @@ a {
   background-color: var(--surface-contrast);
 }
 
-// Отступы
+
 .mt-1 {
   margin-top: 8px;
 }

@@ -11,7 +11,7 @@ export const HeroImage = () => {
         style={{ backgroundImage: "url('/images/cat_in_heand.png')" }}
       >
         <div className={styles.content}>
-          {/* Левая часть с текстом */}
+          {}
           <div className={styles.leftSection}>
             <h1 className={styles.heading}>
               Берём на себя весь цикл — от идеи до
@@ -20,7 +20,7 @@ export const HeroImage = () => {
             </h1>
           </div>
 
-          {/* Правая часть с кнопкой */}
+          {}
           <div className={styles.rightSection}>
             <a href="#как-это-работает" className={styles.button}>
               <span className={styles.buttonText}>как это работает в REDCAT</span>

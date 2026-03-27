@@ -106,7 +106,7 @@
   resize: none;
 }
 
-// Бюджет
+
 .budgetSection {
   display: flex;
   flex-direction: column;
@@ -155,7 +155,7 @@
     transition: all 0.2s ease;
     text-align: center;
     background: var(--surface-card);
-    white-space: nowrap; // Чтобы текст кнопки не переносился внутри
+    white-space: nowrap; 
 
     &:hover {
       border-color: var(--neutral-medium);
@@ -170,7 +170,7 @@
   }
 }
 
-// Чекбокс согласия
+
 .consentWrapper {
   display: flex;
   flex-direction: column;
@@ -295,7 +295,7 @@
   }
 
   .budgetOptions {
-    flex-direction: column; // На маленьких экранах в колонку
+    flex-direction: column; 
   }
 
   .submitButton {

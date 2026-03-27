@@ -48,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({
     return () => {};
   }, [isDiscussPage, isServicesPage]);
 
-  // Блокируем скролл страницы при открытом бургер-меню
+  
   useEffect(() => {
     if (isBurgerOpen) {
       document.body.style.overflow = "hidden";
@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      {/* Затемнение фона при открытом бургер-меню */}
+      {}
       <div
         className={classNames(styles.burgerMenuOverlay, {
           [styles.burgerMenuOverlayOpen]: isBurgerOpen,
@@ -146,14 +146,14 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
 
-      {/* Бургер-меню */}
+      {}
       <div
         className={classNames(styles.burgerMenu, {
           [styles.burgerMenuOpen]: isBurgerOpen,
         })}
       >
         <div className={styles.burgerMenuContent}>
-          {/* Левая часть: контакты и соцсети */}
+          {}
           <div className={styles.burgerLeft}>
             <div className={styles.burgerContacts}>
               <a href="tel:+79539120552" className={styles.burgerContactLink}>
@@ -172,7 +172,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {/* Правая часть: навигация */}
+          {}
           <div className={styles.burgerRight}>
             <nav className={styles.burgerNav}>
               {NAV_LINKS.map(({ label, href }) => (

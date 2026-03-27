@@ -6,7 +6,7 @@ export default {
   title: "Shared/Hooks/useResize",
 };
 
-// компонент чтобы показать хук в деле
+
 function ResizeDemo() {
   const { width, height } = useResize();
   return (

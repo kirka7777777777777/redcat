@@ -7,7 +7,7 @@ export default {
   title: "Shared/Hooks/useClickOutside",
 };
 
-// дропдаун который закрывается по клику снаружи
+
 function ClickOutsideDemo() {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);

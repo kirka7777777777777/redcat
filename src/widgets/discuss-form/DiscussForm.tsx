@@ -31,7 +31,7 @@ export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFo
   return (
     <section className={styles.discussForm}>
       <div className={styles.content}>
-        {/* Левая часть с текстом */}
+        {}
         <div className={styles.leftSection}>
           <h2 className={styles.heading}>
             {heading || (
@@ -53,7 +53,7 @@ export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFo
           </p>
         </div>
 
-        {/* Правая часть с формой */}
+        {}
         <div className={styles.rightSection}>
           <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
             <div className={styles.inputGroup}>

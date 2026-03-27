@@ -12,7 +12,7 @@ const heritageData = [
     secondaryText:
       "Архитектура, выбор стека, структура репозитория — всё продумывается так, чтобы инженер клиента, когда будет готов, мог разобраться без нас.",
     variant: "dark",
-    icon: plateIcon, // например, circles.svg
+    icon: plateIcon, 
   },
   {
     title: "ЧЕСТНОСТЬ ВМЕСТО ОБЕЩАНИЙ",
@@ -20,7 +20,7 @@ const heritageData = [
       "Если задача рискованна — мы скажем. Если срок нереалистичен — мы предложим альтернативу. Если что-то выходит за наш профиль — мы честно об этом предупредим.",
     secondaryText: "Но если мы взялись — гарантируем результат, а не просто «сдачу проекта».",
     variant: "light",
-    icon: flowerIcon, // flash-icon.svg
+    icon: flowerIcon, 
   },
   {
     title: "ЖИВАЯ ДОКУМЕНТАЦИЯ",
@@ -28,7 +28,7 @@ const heritageData = [
       "Документация — не PDF в архиве, а часть кодовой базы. Мы ведём её в согласованном формате и обновляем при каждом изменении.",
     secondaryText: "Это не «отчёт для заказчика» — это инструмент поддержки.",
     variant: "light",
-    icon: flashIcon, // flower-icon.svg
+    icon: flashIcon, 
   },
   {
     title: "ОТВЕТСТВЕННОСТЬ ЗА ЦЕЛОЕ",
@@ -36,7 +36,7 @@ const heritageData = [
       "Мы не передаём «готовый фронтенд» аналитику и «бэкенд» дизайнеру. У нас — единый поток ответственности: от бизнес-аналитика до девопса.",
     secondaryText: "Это исключает разрывы, дублирование и «а кто за это отвечает?».",
     variant: "light",
-    icon: circlesIcon, // plate.svg
+    icon: circlesIcon, 
   },
   {
     title: "АНАЛИЗ ДО ПЕРВОЙ СТРОЧКИ КОДА",
@@ -48,7 +48,7 @@ const heritageData = [
     ],
     secondaryText: "Только после этого — архитектура, дизайн, код.",
     variant: "red",
-    icon: squaresIcon, // squares.svg
+    icon: squaresIcon, 
   },
 ];
 
@@ -61,7 +61,7 @@ export const HeritageGrid = () => {
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.grid}>
-          {/* Левая колонка */}
+          {}
           <div className={styles.column}>
             {leftCards.map((card, idx) => (
               <div key={idx} className={`${styles.card} ${styles[card.variant]}`}>
@@ -79,7 +79,7 @@ export const HeritageGrid = () => {
             ))}
           </div>
 
-          {/* Центральная колонка (светлые) */}
+          {}
           <div className={styles.column}>
             {centerCards.map((card, idx) => (
               <div key={idx} className={`${styles.card} ${styles.light}`}>
@@ -97,7 +97,7 @@ export const HeritageGrid = () => {
             ))}
           </div>
 
-          {/* Правая колонка (красная, большая) */}
+          {}
           <div className={styles.column}>
             {rightCard && (
               <div className={`${styles.card} ${styles.red} ${styles.largeCard}`}>

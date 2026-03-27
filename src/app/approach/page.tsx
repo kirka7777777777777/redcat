@@ -17,7 +17,7 @@ export default function ApproachPage() {
         <HeritageGrid />
         <WorkStages />
         <WorkflowBlock />
-        {/* Форма обсуждения с якорем для удобной навигации */}
+        {}
         <div id="discuss-form" style={{ scrollMarginTop: "120px" }}>
           <DiscussForm />
         </div>

@@ -14,7 +14,7 @@ const advantages = [
     mainText: "Продукт, который ваша команда сможет поддерживать через 3 года –",
     secondaryText: "даже если вы забудете, как он работает.",
     variant: "light",
-    icon: redIcon,        // для светлых карточек
+    icon: redIcon,        
   },
   {
     id: 2,
@@ -22,7 +22,7 @@ const advantages = [
     mainText: "От рекомендательных систем до управления оборудованием –",
     secondaryText: "берёмся за сложное, где другие отказываются.",
     variant: "red",
-    icon: whiteIcon2,          // для красной карточки
+    icon: whiteIcon2,          
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const advantages = [
     mainText: "Даже если задачи нет в нашем списке – всё равно спросите.",
     secondaryText: "Мы найдём путь.",
     variant: "dark",
-    icon: whiteIcon,       // для тёмной карточки
+    icon: whiteIcon,       
   },
   {
     id: 4,
@@ -53,7 +53,7 @@ export const Advantages: React.FC = () => {
     };
 
     const handleScroll = () => {
-      // Если планшет/мобилка, не тратим ресурсы на расчеты
+      
       if (!sectionRef.current || window.innerWidth <= 1200) return;
 
       const rect = sectionRef.current.getBoundingClientRect();
@@ -65,7 +65,7 @@ export const Advantages: React.FC = () => {
       setScrollProgress(progress);
     };
 
-    // Инициализация при монтировании
+    
     handleResize();
     handleScroll();
 

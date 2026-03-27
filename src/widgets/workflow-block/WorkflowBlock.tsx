@@ -25,13 +25,13 @@ const tabletPositions: Record<string, number> = {
   transfer: 79,
 };
 
-// 🔴 Сдвинул все блоки чуть-чуть вправо (кроме последнего)
+
 const glowPositions: Record<string, { left: string; bottom: string }> = {
-  analytics: { left: '5%', bottom: '22%' },      // 🔽 Было 3%, стало 5%
-  architecture: { left: '22%', bottom: '25%' },  // 🔽 Было 20%, стало 22%
-  documentation: { left: '39%', bottom: '23%' }, // 🔽 Было 37%, стало 39%
-  development: { left: '56%', bottom: '25%' },   // 🔽 Было 54%, стало 56%
-  transfer: { left: '80%', bottom: '22%' },      // ✅ Без изменений
+  analytics: { left: '5%', bottom: '22%' },      
+  architecture: { left: '22%', bottom: '25%' },  
+  documentation: { left: '39%', bottom: '23%' }, 
+  development: { left: '56%', bottom: '25%' },   
+  transfer: { left: '80%', bottom: '22%' },      
 };
 
 const stageOrder = ['analytics', 'architecture', 'documentation', 'development', 'transfer'];
@@ -55,7 +55,7 @@ export const WorkflowBlock = () => {
       <div className={styles.container}>
         <h2 className={styles.title}>Цикл работы в REDCAT</h2>
 
-        {/* Этапы со стрелками */}
+        {}
         <div className={styles.stages}>
           {stages.map((stage, index) => (
             <>
@@ -78,11 +78,11 @@ export const WorkflowBlock = () => {
           ))}
         </div>
 
-        {/* Конвейер */}
+        {}
         <div className={styles.conveyor}>
           <img src={conveyorImage} alt="Конвейер" className={styles.conveyorImage} />
 
-          {/* Свечение под блоками */}
+          {}
           {stageOrder.map((stageId) => (
             <div
               key={`glow-${stageId}`}
@@ -94,7 +94,7 @@ export const WorkflowBlock = () => {
             />
           ))}
 
-          {/* Планшеты на конвейере */}
+          {}
           {stageOrder.map((stageId) => {
             const stage = stages.find(s => s.id === stageId);
             if (!stage) return null;
@@ -111,7 +111,7 @@ export const WorkflowBlock = () => {
           })}
         </div>
 
-        {/* Информационный блок в стиле bubble со стрелкой СВЕРХУ */}
+        {}
         {activeStage && (
           <div
             className={styles.infoBox}

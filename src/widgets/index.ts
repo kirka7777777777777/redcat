@@ -1,4 +1,4 @@
-// Экспорт виджетов
+
 export { Footer } from "./footer/Footer";
 export { Header } from "./header/Header";
 export { RunningLine } from "./running-line/RunningLine";

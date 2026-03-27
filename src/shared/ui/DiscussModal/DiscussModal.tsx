@@ -25,7 +25,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
   });
 
   const onSubmit = async (data: DiscussFormData) => {
-    // TODO: Здесь будет отправка данных на сервер
+    
     console.log("Form submitted:", data);
     await new Promise((resolve) => setTimeout(resolve, 1000));
     reset();
@@ -47,7 +47,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
             <CloseIcon size={24} />
           </button>
 
-          {/* Левая часть с текстом */}
+          {}
           <div className={styles.leftSection}>
             <h2 className={classNames(styles.heading, "heading-1")}>
               Готовы создать продукт, который останется?
@@ -58,10 +58,10 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
             </p>
           </div>
 
-          {/* Правая часть с формой */}
+          {}
           <div className={styles.rightSection}>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
-              {/* Поле имени */}
+              {}
               <div className={styles.inputGroup}>
                 <input
                   id="name"
@@ -75,7 +75,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {/* Поле контакта */}
+              {}
               <div className={styles.inputGroup}>
                 <input
                   id="contact"
@@ -89,7 +89,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {/* Описание задачи */}
+              {}
               <div className={styles.inputGroup}>
                 <textarea
                   id="description"
@@ -102,7 +102,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {/* Бюджет */}
+              {}
               <div className={styles.budgetSection}>
                 <span className={styles.budgetLabel}>Бюджет</span>
                 <div className={styles.budgetOptions}>
@@ -139,7 +139,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {/* Чекбокс согласия */}
+              {}
               <div className={styles.consentWrapper}>
                 <div className={styles.consentCheckbox}>
                   <input
@@ -165,7 +165,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {/* Кнопка отправки */}
+              {}
               <button
                 type="submit"
                 className={styles.submitButton}

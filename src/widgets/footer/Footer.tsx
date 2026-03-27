@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
   return (
     <footer className={classNames(styles.footer, className)}>
       <div className={styles.topSection}>
-        {/* Левая часть */}
+        {}
         <div className={styles.leftColumn}>
           <div className={styles.logoWrapper}>
             <div className={styles.logo}>
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
           </nav>
         </div>
 
-        {/* Правая часть */}
+        {}
         <div className={styles.rightColumn}>
           <div className={styles.contacts}>
             <a href="tel:+79539120552" className={styles.contactLink}>
@@ -62,7 +62,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
         </div>
       </div>
 
-      {/* Средняя секция с соцсетями */}
+      {}
       <div className={styles.socialSection}>
         <div className={styles.socialLinks}>
           {SOCIAL_LINKS.map(({ label, href }) => (
@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
         </div>
       </div>
 
-      {/* Нижняя секция */}
+      {}
       <div className={styles.bottomSection}>
         <div className={styles.legalLinks}>
           <a href="/privacy-policy" className={styles.legalLink}>

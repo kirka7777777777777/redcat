@@ -6,7 +6,7 @@ import styles from "./ContactFooterText.module.scss";
 export const ContactFooterText: React.FC = () => {
   return (
     <section className={styles.contactFooterText}>
-      {/* Аватар Ирины - выше всего */}
+      {}
       <div className={styles.avatarSection}>
         <div className={styles.avatarCircle}>
           <div className={styles.avatarImage}>
@@ -17,9 +17,9 @@ export const ContactFooterText: React.FC = () => {
         <p className={styles.avatarTitle}>Основатель REDCAT</p>
       </div>
 
-      {/* Блок с текстом и декоративными элементами */}
+      {}
       <div className={styles.textBlock}>
-        {/* Декоративные элементы в начале текста (сверху) */}
+        {}
         <div className={styles.decorationTop}>
           <svg
             className={styles.comma}
@@ -54,7 +54,7 @@ export const ContactFooterText: React.FC = () => {
           возьмёмся, либо честно скажем «нет» и посоветуем, куда обратиться.
         </p>
 
-        {/* Декоративные элементы в конце текста (снизу) */}
+        {}
         <div className={styles.decorationBottom}>
           <svg
             className={styles.comma}

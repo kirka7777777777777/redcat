@@ -52,12 +52,12 @@ export const AutoWriteTextMain: React.FC = () => {
           {mainText}
 
           <span className={styles.accentText}>
-            {/* Левая палочка (теперь внутри текста для обтекания) */}
+            {}
             <span className={classNames(styles.stick, styles.stickLeft)} />
 
             {displayedText}
 
-            {/* Правая палочка */}
+            {}
             <span className={classNames(styles.stick, styles.stickRight)} />
           </span>
         </h1>

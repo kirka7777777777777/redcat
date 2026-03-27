@@ -20,7 +20,7 @@ export const StatCard: React.FC<StatCardProps> = ({
   className,
   style,
 }) => {
-  // Определяем URL узора в зависимости от варианта
+  
   const patternUrl = variant === 'red' ? redPattern : variant === 'gray' ? grayPattern : undefined;
 
   return (
@@ -28,7 +28,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       className={`${styles.card} ${styles[variant]} ${className || ''}`}
       style={{
         ...(bgImage ? { backgroundImage: `url(${bgImage})` } : {}),
-        // Передаём URL узора через CSS-переменную
+        
         ...(patternUrl ? { '--pattern-url': `url(${patternUrl})` } : {}),
         ...style,
       } as React.CSSProperties}

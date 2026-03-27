@@ -9,10 +9,7 @@ export const metadata = {
   description: "Frontend components library",
 };
 
-/**
- * Root layout. Содержит div-ы для порталов (modal, notifications)
- * и ErrorNotifications для показа API ошибок.
- */
+
 export default function RootLayout({ children }: any) {
   return (
     <html lang="ru">

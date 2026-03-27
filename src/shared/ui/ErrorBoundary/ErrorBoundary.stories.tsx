@@ -7,7 +7,7 @@ export default {
   component: ErrorBoundary,
 };
 
-// компонент который падает
+
 function BuggyComponent() {
   throw new Error("Тестовая ошибка");
 }

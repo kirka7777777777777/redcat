@@ -8,7 +8,7 @@ export default {
   component: ModalPortal,
 };
 
-// обёртка чтобы показать как портал рендерит контент
+
 function ModalPortalDemo() {
   const [open, setOpen] = useState(false);
   return (
