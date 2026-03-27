@@ -1,0 +1,104 @@
+// ============================================================================
+// API Response Types (как приходит с бэкенда)
+// ============================================================================
+
+export interface ApiCaseService {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  pivot?: {
+    case_id: number;
+    service_id: number;
+    created_at: string;
+    updated_at: string;
+  };
+}
+
+export interface ApiCaseTag {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+  pivot?: {
+    case_id: number;
+    tag_id: number;
+    created_at: string;
+    updated_at: string;
+  };
+}
+
+export interface ApiCaseBusinessStatus {
+  id: number;
+  name: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ApiCase {
+  id: number;
+  meta_title: string | null;
+  meta_description: string | null;
+  name: string;
+  short_description: string;
+  slug: string;
+  business_status_id: number;
+  status_published: "published" | "draft" | "archived";
+  content: string;
+  implementation_date: string | null;
+  video_url: string | null;
+  podcast_url: string | null; // Исправлено: было podcat_url
+  video_preview: string | null;
+  created_at: string;
+  updated_at: string;
+  business_status: ApiCaseBusinessStatus;
+  services: ApiCaseService[];
+  tags: ApiCaseTag[];
+}
+
+export interface ApiCasesResponse {
+  cases: ApiCase[];
+}
+
+// ============================================================================
+// Normalized Types (как используем на фронте)
+// ============================================================================
+
+export interface CaseService {
+  id: number;
+  name: string;
+}
+
+export interface CaseTag {
+  id: number;
+  name: string;
+}
+
+export interface CaseBusinessStatus {
+  id: number;
+  name: string;
+}
+
+export interface Case {
+  id: number;
+  slug: string;
+  name: string;
+  shortDescription: string;
+  content: string;
+  metaTitle: string | null;
+  metaDescription: string | null;
+  status: "published" | "draft" | "archived";
+  implementationDate: string | null;
+  videoUrl: string | null;
+  podcastUrl: string | null;
+  videoPreview: string | null;
+  businessStatus: CaseBusinessStatus;
+  services: CaseService[];
+  tags: CaseTag[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CasesListResponse {
+  cases: Case[];
+}

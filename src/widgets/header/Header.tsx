@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { label: "кейсы", href: "/cases" },
   { label: "подход", href: "/approach" },
   { label: "о компании", href: "/#о-компании" },
-  { label: "контакты", href: "/#контакты" },
+  { label: "контакты", href: "/contacts" },
 ] as const;
 
 const SOCIAL_LINKS = [

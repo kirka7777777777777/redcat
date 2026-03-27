@@ -3,83 +3,84 @@
 import { useEffect, useState } from "react";
 import classNames from "classnames";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./CasesGrid.module.scss";
 
-// Описываем структуру данных, которая приходит из твоего Swagger
-type ApiCase = {
-  id: number;
-  name: string;
-  short_description: string;
-  video_preview: string | null;
-  services: { name: string }[];
-};
+import { getCases } from "@/entities/cases";
+import type { Case } from "@/entities/cases";
+import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
 
-type CaseItem = {
+type CaseCardSize = "small" | "large";
+
+interface CaseCard {
   id: string;
+  slug: string;
   badge: string;
-  meta: string;
+  badgeIcon: string | null;
+  services: string;
   title: string;
-  size: "small" | "large";
+  size: CaseCardSize;
   imageSrc: string;
-};
+}
 
-function BadgeIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-      <path
-        d="M7 1.6c.2 0 .4.1.6.2l1.2 1c.2.2.6.3.9.2l1.4-.3c.5-.1.9.2 1 .7l.1 1.4c0 .3.2.6.5.8l1.1.9c.4.3.4.9 0 1.2l-1.1.9c-.2.2-.4.5-.5.8l-.1 1.4c0 .5-.5.8-1 .7l-1.4-.3c-.3-.1-.6 0-.9.2l-1.2 1c-.4.3-.8.3-1.2 0l-1.2-1c-.2-.2-.6-.3-.9-.2l-1.4.3c-.5.1-.9-.2-1-.7l-.1-1.4c0-.3-.2-.6-.5-.8l-1.1-.9c-.4-.3-.4-.9 0-1.2l1.1-.9c.2-.2.4-.5.5-.8l.1-1.4c0-.5.5-.8 1-.7l1.4.3c.3.1.6 0 .9-.2l1.2-1c.2-.2.4-.2.6-.2Z"
-        fill="currentColor"
-        opacity="0.9"
-      />
-    </svg>
-  );
+/**
+ * Получить изображение кейса
+ */
+function getCaseImage(caseItem: Case): string {
+  const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+
+  if (caseItem.videoPreview) {
+    const cleanPath = caseItem.videoPreview.startsWith("/")
+      ? caseItem.videoPreview
+      : `/${caseItem.videoPreview}`;
+    return `${API_HOST}/storage${cleanPath}`;
+  }
+
+  return "/cases/placeholder.png";
+}
+
+/**
+ * Получить услуги кейса в виде строки
+ */
+function getCaseServices(caseItem: Case): string {
+  if (!caseItem.services || caseItem.services.length === 0) {
+    return "РАЗРАБОТКА";
+  }
+  return caseItem.services.map((s) => s.name.toUpperCase()).join(" • ");
 }
 
 export function CasesGrid({ className }: { className?: string }) {
-  const [items, setItems] = useState<CaseItem[]>([]);
+  const [items, setItems] = useState<CaseCard[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const API_HOST = "https://api-redcat-cms.dev.redcat.one";
+        setLoading(true);
+        setError(null);
 
-        const response = await fetch(`${API_HOST}/api/cmsCases`, {
-          headers: { accept: "application/json" },
-        });
+        const cases = await getCases({ status: "published" });
 
-        if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+        // Берём только последние 5 кейсов
+        const limitedCases = cases.slice(0, 5);
 
-        const data = await response.json();
-
-        // Превращаем данные из API в формат твоего UI
-        const transformed: CaseItem[] = data.cases.map((item: ApiCase, index: number) => {
-          const API_HOST = "https://api-redcat-cms.dev.redcat.one";
-          let finalImg = "/cases/placeholder.png";
-
-          if (item.video_preview) {
-            // 1. Убираем лишние слэши в начале пути, если они есть
-            const cleanPath = item.video_preview.startsWith("/")
-              ? item.video_preview
-              : `/${item.video_preview}`;
-
-            // 2. Добавляем /storage перед путем, так как Laravel хранит файлы там
-            finalImg = `${API_HOST}/storage${cleanPath}`;
-          }
-
-          return {
-            id: String(item.id),
-            badge: "Кейс",
-            meta: item.services?.map((s) => s.name.toUpperCase()).join(" • ") || "РАЗРАБОТКА",
-            title: item.name,
-            size: index < 3 ? "small" : "large",
-            imageSrc: finalImg,
-          };
-        });
+        const transformed: CaseCard[] = limitedCases.map((caseItem, index) => ({
+          id: String(caseItem.id),
+          slug: caseItem.slug,
+          badge: caseItem.businessStatus?.name || "Кейс",
+          badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
+          services: getCaseServices(caseItem),
+          title: caseItem.name,
+          size: index < 3 ? "small" : "large",
+          imageSrc: getCaseImage(caseItem),
+        }));
 
         setItems(transformed);
-      } catch (error) {
-        console.error("Ошибка при загрузке кейсов:", error);
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : "Ошибка при загрузке кейсов";
+        setError(errorMessage);
+        console.error(errorMessage, err);
       } finally {
         setLoading(false);
       }
@@ -94,12 +95,17 @@ export function CasesGrid({ className }: { className?: string }) {
     );
   }
 
+  if (error) {
+    return <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>{error}</div>;
+  }
+
   return (
     <section className={classNames(styles.root, className)}>
       <div className={styles.grid}>
         {items.map((item) => (
-          <article
+          <Link
             key={item.id}
+            href={`/cases/${item.slug}`}
             className={classNames(styles.card, item.size === "small" ? styles.small : styles.large)}
           >
             <div
@@ -113,23 +119,21 @@ export function CasesGrid({ className }: { className?: string }) {
                 alt={item.title}
                 fill
                 className={styles.previewImage}
-                unoptimized // Важно для работы с внешними URL в режиме export
+                unoptimized
               />
 
               <div className={styles.badge}>
-                <span className={styles.badgeIcon}>
-                  <BadgeIcon />
-                </span>
+                {item.badgeIcon && <img src={item.badgeIcon} alt="" className={styles.badgeIcon} />}
                 <span className={styles.badgeText}>{item.badge}</span>
               </div>
 
               <div className={styles.meta} aria-hidden="true">
-                {item.meta}
+                {item.services}
               </div>
             </div>
 
             <div className={classNames(styles.title, "text-body")}>{item.title}</div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

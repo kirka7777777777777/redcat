@@ -19,8 +19,9 @@
   padding: 0 80px;
   box-sizing: border-box;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden; // Скрываем вертикальный скролл
   cursor: grab;
+  white-space: nowrap; // Предотвращаем перенос содержимого
 }
 
 .track::-webkit-scrollbar {
@@ -30,7 +31,7 @@
 .inner {
   display: flex;
   gap: 24px;
-  padding-bottom: 32px;
+  padding-bottom: 0;
 }
 
 .slide {
@@ -64,6 +65,21 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .badgeIcon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    /* Конвертируем иконку в accent-primary (#e92d0a) */
+    filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
+  }
+
+  .badgeText {
+    white-space: nowrap;
+  }
 }
 
 .meta {
@@ -80,6 +96,15 @@
   font-weight: 500;
   font-size: 20px;
   line-height: 1.5;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  display: inline-block;
+
+  &:hover {
+    color: #ff0000;
+  }
 }
 
 .dragCursor {
@@ -139,4 +164,3 @@
     flex-basis: 80vw;
   }
 }
-

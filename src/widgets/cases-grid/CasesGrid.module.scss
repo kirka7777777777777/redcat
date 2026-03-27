@@ -57,7 +57,7 @@
   left: 16px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
@@ -67,14 +67,11 @@
 }
 
 .badgeIcon {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.08);
-  color: rgba(0, 0, 0, 0.85);
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  /* Конвертируем иконку в accent-primary (#e92d0a) */
+  filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
 }
 
 .badgeText {
@@ -139,4 +136,3 @@
     grid-column: span 1;
   }
 }
-

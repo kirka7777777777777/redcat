@@ -7,3 +7,4 @@ export { CasesGrid } from "./cases-grid/CasesGrid";
 export { CasesSlider } from "./cases-slider/CasesSlider";
 export { default as HeroText } from "./hero-text/HeroText";
 export { StatsBlock } from "./stats-block/StatsBlock";
+export { DiscussForm } from "./discuss-form/DiscussForm";

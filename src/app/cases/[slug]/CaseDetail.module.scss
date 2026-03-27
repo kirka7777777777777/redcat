@@ -1,0 +1,307 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  color: #1a1a1a; // Чёрный текст вместо белого
+}
+
+.header {
+  margin-bottom: 40px;
+
+  // 1. УСЛУГИ (сверху)
+  .meta {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333; // Тёмно-серый для услуг
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+
+  // 2. НАЗВАНИЕ
+  h1 {
+    font-size: clamp(32px, 5vw, 56px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    font-weight: 700;
+    color: #000; // Чёрный заголовок
+  }
+
+  // 3. БИЗНЕС-СТАТУС (снизу под названием)
+  .statusBadge {
+    display: inline-block;
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 100px;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #333;
+  }
+}
+
+.hero {
+  margin-bottom: 60px;
+
+  .image {
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.content {
+  max-width: 800px;
+
+  p {
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #1a1a1a; // Чёрный текст
+  }
+
+  h2 {
+    font-size: 2rem;
+    margin: 3rem 0 1.5rem;
+    color: #000;
+  }
+
+  ul {
+    padding-left: 20px;
+    margin-bottom: 1.5rem;
+    li {
+      margin-bottom: 0.8rem;
+      color: #1a1a1a;
+    }
+  }
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 32px;
+  color: #666;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #000;
+  }
+}
+
+.footer {
+  margin-top: 60px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+
+  .description {
+    margin-bottom: 1.5rem;
+
+    .label {
+      display: block;
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #1a1a1a;
+      margin: 0;
+    }
+  }
+
+  .infoRow {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: #1a1a1a;
+
+    .label {
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.9rem;
+    }
+  }
+
+  .tags {
+    margin-top: 1.5rem;
+
+    .label {
+      display: block;
+      font-size: 0.9rem;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tagList {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      color: #333;
+      transition: all 0.2s;
+
+      &:hover {
+        background: rgba(0, 0, 0, 0.1);
+        border-color: rgba(0, 0, 0, 0.2);
+      }
+    }
+  }
+}
+
+// Секции медиа (видео, подкаст)
+.mediaSection {
+  margin-top: 60px;
+
+  .sectionTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #fff;
+  }
+}
+
+// Видео контейнер
+.videoContainer {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.3);
+
+  .videoFrame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+// Подкаст контейнер (стиль Telegram voice message / Яндекс.Музыка)
+.podcastContainer {
+  width: 100%;
+  max-width: 500px;
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+
+  .audioPlayer {
+    width: 100%;
+    height: 40px;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+
+    // Кастомизация для Webkit
+    &::-webkit-media-controls-panel {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+      border-radius: 8px;
+    }
+
+    &::-webkit-media-controls-play-button {
+      background: #333;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+    }
+
+    &::-webkit-media-controls-current-time-display,
+    &::-webkit-media-controls-time-remaining-display {
+      color: #333;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    &::-webkit-media-controls-timeline {
+      margin: 0 12px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 2px;
+    }
+
+    &::-webkit-media-controls-timeline-container {
+      margin: 0 12px;
+    }
+
+    &::-webkit-media-controls-volume-slider {
+      display: none;
+    }
+
+    &::-webkit-media-controls-mute-button {
+      display: none;
+    }
+  }
+
+  // Яндекс.Музыка iframe
+  .yandexMusicFrame {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+
+  // SoundCloud iframe
+  .soundcloudFrame {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+
+  // Spotify iframe
+  .spotifyFrame {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+  }
+}
+
+.loader,
+.error {
+  padding: 100px;
+  text-align: center;
+  color: #1a1a1a;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #d32f2f;
+
+  .backButton {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 12px 24px;
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 8px;
+    color: #1a1a1a;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.1);
+      border-color: rgba(0, 0, 0, 0.25);
+    }
+  }
+}

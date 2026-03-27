@@ -7,10 +7,11 @@ import styles from "./DiscussForm.module.scss";
 
 interface DiscussFormProps {
   heading?: string;
+  subheading?: string;
   submitButtonText?: string;
 }
 
-export const DiscussForm = ({ heading, submitButtonText }: DiscussFormProps) => {
+export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFormProps) => {
   const {
     register,
     handleSubmit,
@@ -42,9 +43,13 @@ export const DiscussForm = ({ heading, submitButtonText }: DiscussFormProps) => 
             )}
           </h2>
           <p className={styles.subheading}>
-            Расскажите о вашей задаче — даже если она кажется
-            <br />
-            нетипичной. Мы ответим в течение 24 часов.
+            {subheading || (
+              <>
+                Расскажите о вашей задаче — даже если она кажется
+                <br />
+                нетипичной. Мы ответим в течение 24 часов.
+              </>
+            )}
           </p>
         </div>
 

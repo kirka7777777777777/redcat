@@ -1,0 +1,205 @@
+.contactQuestions {
+  width: 1761px;
+  max-width: 100%;
+  height: 603px;
+  margin: 0 auto;
+  padding: 0 20px 700px;
+  background: var(--bg-primary);
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  font-family: var(--heading-1-font);
+  font-weight: var(--heading-1-weight);
+  font-size: 48px;
+  line-height: var(--heading-1-line-height);
+  letter-spacing: var(--heading-1-letter-spacing);
+  text-decoration: var(--heading-1-decoration);
+  text-transform: var(--heading-1-case);
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+}
+
+.description {
+  font-family: Inter, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 26px;
+  line-height: 150%;
+  letter-spacing: 0%;
+  text-align: center;
+  color: var(--text-primary);
+  margin: 20px 0 60px;
+}
+
+.cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+.card {
+  width: 582px;
+  height: 400px;
+  border-radius: 16px;
+  background-color: var(--surface-card);
+  padding: 120px 32px 32px 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.7s ease;
+  cursor: pointer;
+}
+
+.card:hover {
+  background-color: #e92d0a;
+
+  .cardDecorationLeft,
+  .cardDecorationRight,
+  .cardDecorationLeftFlipped,
+  .cardDecorationRightFlipped,
+  .cardDecorationLeftReverse,
+  .cardDecorationRightReverse {
+    background-color: var(--accent-primary-dark);
+  }
+
+  .cardText {
+    color: #ffffff;
+  }
+}
+
+.cardDecorationLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 291px;
+  height: 400px;
+  background-color: var(--surface-card-dark);
+  border-radius: 0 0 0 1026px;
+  transform: rotate(180deg);
+  z-index: 1;
+}
+
+.cardDecorationLeftFlipped {
+  transform: rotate(180deg);
+  border-radius: 0 0 1026px 0;
+}
+
+.cardDecorationRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 291px;
+  height: 400px;
+  background-color: var(--surface-card-dark);
+  border-radius: 0 0 1026px 0px;
+  transform: rotate(180deg);
+  z-index: 1;
+}
+
+.cardDecorationRightFlipped {
+  transform: rotate(180deg);
+  border-radius: 0 0 1026px 0;
+}
+
+.cardDecorationLeftReverse {
+  transform: rotate(180deg);
+  border-radius: 0 0 0 1026px;
+}
+
+.cardDecorationRightReverse {
+  transform: rotate(180deg);
+  border-radius: 0 0 0 1026px;
+}
+
+.cardText {
+  font-family: Manrope, sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 38px;
+  line-height: 150%;
+  letter-spacing: 0%;
+  color: var(--text-primary);
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+// Адаптивность для tablet (640-1200px)
+@media (max-width: 1200px) {
+  .contactQuestions {
+    width: 100%;
+    height: auto;
+    padding: 0 48px;
+  }
+
+  .container {
+    padding: 60px 0;
+  }
+
+  .heading {
+    font-size: var(--tablet-heading-1-size);
+    line-height: var(--tablet-heading-1-line-height);
+  }
+
+  .description {
+    font-size: 22px;
+    margin: 16px 0 40px;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 582px;
+    height: auto;
+    min-height: 200px;
+    padding: 40px 32px 32px 32px;
+  }
+
+  .cardText {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactQuestions {
+    padding: 0 20px;
+  }
+
+  .container {
+    padding: 40px 0;
+  }
+
+  .heading {
+    font-size: clamp(24px, 4vw, 38px);
+  }
+
+  .description {
+    font-size: 18px;
+    margin: 12px 0 30px;
+  }
+
+  .card {
+    padding: 30px 24px 24px 24px;
+  }
+
+  .cardText {
+    font-size: 24px;
+  }
+}

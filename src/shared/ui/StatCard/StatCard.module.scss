@@ -3,7 +3,9 @@
   background-color: var(--surface-card);
   border-radius: 32px;
   padding: 50px 40px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   cursor: default;
   width: 581px;
   height: 560px;
@@ -119,10 +121,26 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(45deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.9) 23%, transparent 23.1%, transparent 100%),
-      linear-gradient(225deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.9) 23%, transparent 23.1%, transparent 100%);
-    background-size: 50% 50%, 50% 50%;
-    background-position: 0 100%, 100% 0;
+      linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.9) 23%,
+        transparent 23.1%,
+        transparent 100%
+      ),
+      linear-gradient(
+        225deg,
+        rgba(0, 0, 0, 0.9) 0%,
+        rgba(0, 0, 0, 0.9) 23%,
+        transparent 23.1%,
+        transparent 100%
+      );
+    background-size:
+      50% 50%,
+      50% 50%;
+    background-position:
+      0 100%,
+      100% 0;
     background-repeat: repeat;
     opacity: 0.9;
     z-index: 0;
@@ -164,7 +182,7 @@
   color: var(--text-primary);
 
   .count {
-    color: var(--accent-primary);
+    color: var(--text-primary);
   }
 
   .description {
