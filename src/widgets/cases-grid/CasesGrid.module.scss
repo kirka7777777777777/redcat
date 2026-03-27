@@ -35,14 +35,42 @@
 
 .previewSmall {
   aspect-ratio: 4 / 3;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 4 / 3) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 75%; // 3/4 = 0.75
+    }
+  }
 }
 
 .previewLarge {
   aspect-ratio: 16 / 10;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 16 / 10) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 62.5%; // 10/16 = 0.625
+    }
+  }
 }
 
 .previewImage {
   object-fit: cover;
+
+  // Фолбэк для браузеров без поддержки object-fit
+  @supports not (object-fit: cover) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
 }
 
 .previewPlaceholder {

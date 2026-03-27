@@ -50,8 +50,10 @@ const nextConfig = {
     });
     return config;
   },
-  // Отключаем Turbopack, так как используем webpack для SVG
-  turbopack: undefined,
+  // Настройка Turbopack (для Next.js 16+)
+  turbopack: {
+    resolveAlias: {},
+  },
 };
 
 module.exports = nextConfig;

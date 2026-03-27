@@ -1,13 +1,20 @@
 "use client";
 
+import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { ModalPortal } from "./ModalPortal";
 
-export default {
+const meta = {
   title: "Shared/UI/ModalPortal",
   component: ModalPortal,
-};
+  parameters: {
+    layout: "fullscreen",
+  },
+  tags: ["autodocs"],
+} satisfies Meta<typeof ModalPortal>;
 
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 function ModalPortalDemo() {
   const [open, setOpen] = useState(false);
@@ -51,4 +58,13 @@ function ModalPortalDemo() {
   );
 }
 
-export const Default = () => <ModalPortalDemo />;
+export const Default: Story = {
+  render: () => <ModalPortalDemo />,
+  parameters: {
+    docs: {
+      description: {
+        story: "Модальное окно рендерится в портале (modal-root)",
+      },
+    },
+  },
+};

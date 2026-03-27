@@ -1,16 +1,29 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { RunningLineText } from "./RunningLineText";
+import { AutoWriteTextMain } from "./AutoWriteTextMain";
 
 const meta = {
-  title: "Widgets/RunningLineText",
-  component: RunningLineText,
+  title: "Widgets/AutoWriteTextMain",
+  component: AutoWriteTextMain,
   parameters: {
     layout: "fullscreen",
+    docs: {
+      description: {
+        component: "Компонент с анимацией печатания текста",
+      },
+    },
   },
   tags: ["autodocs"],
-} satisfies Meta<typeof RunningLineText>;
+} satisfies Meta<typeof AutoWriteTextMain>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
+export const Default: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: "Анимация печатания акцентного текста",
+      },
+    },
+  },
+};

@@ -91,6 +91,16 @@
   height: 100%;
   object-fit: cover;
 
+  // Фолбэк для браузеров без поддержки object-fit
+  @supports not (object-fit: cover) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
+
   .hasPattern &:first-of-type {
     color: rgba(211, 40, 8, 0.6);
   }

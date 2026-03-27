@@ -6,12 +6,25 @@ const meta: Meta<typeof CasesSlider> = {
   component: CasesSlider,
   parameters: {
     layout: "fullscreen",
+    docs: {
+      description: {
+        component: "Слайдер кейсов с горизонтальной прокруткой",
+      },
+    },
   },
-};
+  tags: ["autodocs"],
+} satisfies Meta<typeof CasesSlider>;
 
 export default meta;
 
-type Story = StoryObj<typeof CasesSlider>;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-
+export const Default: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: "Слайдер кейсов с горизонтальной прокруткой",
+      },
+    },
+  },
+};

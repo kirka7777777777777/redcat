@@ -19,9 +19,11 @@
   padding: 0 80px;
   box-sizing: border-box;
   overflow-x: auto;
-  overflow-y: hidden; // Скрываем вертикальный скролл
+  overflow-y: hidden;
   cursor: grab;
-  white-space: nowrap; // Предотвращаем перенос содержимого
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .track::-webkit-scrollbar {
@@ -47,10 +49,29 @@
   overflow: hidden;
   background-color: #111111;
   aspect-ratio: 16 / 10;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 16 / 10) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 62.5%; // 10/16 = 0.625
+    }
+  }
 }
 
 .image {
   object-fit: cover;
+
+  // Фолбэк для браузеров без поддержки object-fit
+  @supports not (object-fit: cover) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
 }
 
 .badge {
@@ -128,6 +149,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   mix-blend-mode: difference;
+  -webkit-backdrop-filter: invert(1);
   backdrop-filter: invert(1);
   opacity: 0;
   transition: opacity 0.15s ease-out;

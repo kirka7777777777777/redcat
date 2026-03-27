@@ -2,6 +2,7 @@
   position: fixed;
   inset: 0;
   background: rgba(24, 25, 26, 0.8);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -132,7 +133,6 @@
   resize: none;
 }
 
-
 .budgetSection {
   display: flex;
   flex-direction: column;
@@ -199,7 +199,6 @@
     outline-offset: 2px;
   }
 }
-
 
 .consentWrapper {
   display: flex;
@@ -318,7 +317,6 @@
     width: 100%;
   }
 }
-
 
 @media (max-width: 768px) {
   .overlay {

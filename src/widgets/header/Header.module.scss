@@ -198,6 +198,7 @@
   transition:
     opacity 0.3s ease,
     visibility 0.3s ease;
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
 
@@ -425,7 +426,6 @@
     display: block;
   }
 }
-
 
 @media (min-width: 641px) and (max-width: 1200px) {
   .burgerSocialLink {

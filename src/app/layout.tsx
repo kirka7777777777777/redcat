@@ -9,10 +9,9 @@ export const metadata = {
   description: "Frontend components library",
 };
 
-
 export default function RootLayout({ children }: any) {
   return (
-    <html lang="ru">
+    <html lang="ru" data-scroll-behavior="smooth">
       <body className={inter.className}>
         {children}
         <div id="modal-root" />

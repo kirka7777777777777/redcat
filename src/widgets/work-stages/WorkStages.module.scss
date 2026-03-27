@@ -116,6 +116,7 @@ $button-bg: rgba(255, 255, 255, 0.15);
   padding: 32px 22px;
   background: $button-bg;
   border: $button-border;
+  -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   cursor: pointer;
   display: flex;
@@ -219,7 +220,6 @@ $button-bg: rgba(255, 255, 255, 0.15);
 
 // ============================================================================
 // АДАПТИВНОСТЬ
-
 
 @media (max-width: 1440px) {
   .workStages {

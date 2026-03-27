@@ -49,6 +49,16 @@
     border-radius: 24px;
     object-fit: cover;
     display: block;
+
+    // Фолбэк для браузеров без поддержки object-fit
+    @supports not (object-fit: cover) {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 100%;
+      min-height: 100%;
+    }
   }
 }
 
@@ -214,43 +224,45 @@
     background: transparent;
     cursor: pointer;
 
-    // Кастомизация для Webkit
-    &::-webkit-media-controls-panel {
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
-      border-radius: 8px;
-    }
+    // Кастомизация для Webkit (Chrome, Safari, Edge)
+    @supports (-webkit-appearance: none) {
+      &::-webkit-media-controls-panel {
+        background: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+        border-radius: 8px;
+      }
 
-    &::-webkit-media-controls-play-button {
-      background: #333;
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
-    }
+      &::-webkit-media-controls-play-button {
+        background: #333;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+      }
 
-    &::-webkit-media-controls-current-time-display,
-    &::-webkit-media-controls-time-remaining-display {
-      color: #333;
-      font-size: 12px;
-      font-weight: 500;
-    }
+      &::-webkit-media-controls-current-time-display,
+      &::-webkit-media-controls-time-remaining-display {
+        color: #333;
+        font-size: 12px;
+        font-weight: 500;
+      }
 
-    &::-webkit-media-controls-timeline {
-      margin: 0 12px;
-      height: 4px;
-      background: rgba(0, 0, 0, 0.2);
-      border-radius: 2px;
-    }
+      &::-webkit-media-controls-timeline {
+        margin: 0 12px;
+        height: 4px;
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 2px;
+      }
 
-    &::-webkit-media-controls-timeline-container {
-      margin: 0 12px;
-    }
+      &::-webkit-media-controls-timeline-container {
+        margin: 0 12px;
+      }
 
-    &::-webkit-media-controls-volume-slider {
-      display: none;
-    }
+      &::-webkit-media-controls-volume-slider {
+        display: none;
+      }
 
-    &::-webkit-media-controls-mute-button {
-      display: none;
+      &::-webkit-media-controls-mute-button {
+        display: none;
+      }
     }
   }
 
