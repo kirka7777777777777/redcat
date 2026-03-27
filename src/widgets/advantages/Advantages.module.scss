@@ -24,7 +24,7 @@
   color: var(--text-primary);
   text-align: center;
   margin-bottom: 80px;
-  white-space: nowrap; // текст в одну строку
+  white-space: nowrap;
 
   // Планшеты 1025-1200px
   @media (max-width: 1200px) {
@@ -41,7 +41,7 @@
   @media (max-width: 768px) {
     font-size: 32px;
     margin-bottom: 40px;
-    white-space: normal; // на мобильных можно переносить
+    white-space: normal;
   }
 
   // Маленькие планшеты 640-768px
@@ -84,9 +84,7 @@
   width: 100%;
   padding: 30px 45px 40px 45px;
   border-radius: 16px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: default;
   display: flex;
   flex-direction: column;
@@ -112,6 +110,21 @@
   }
 }
 
+/* ---------- Заголовок с иконкой ---------- */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: block;
+}
+
 .cardTitle {
   font-family: var(--font-inter);
   font-weight: 500;
@@ -119,7 +132,7 @@
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: uppercase;
-  margin-bottom: auto;
+  margin: 0;
 
   .red & {
     text-decoration: underline;
@@ -132,9 +145,11 @@
   }
 }
 
+/* ---------- Контент карточки (прижат к низу) ---------- */
 .cardContent {
   width: 100%;
-  margin-top: 20px;
+  margin-top: auto;          /* прижимает контент к низу */
+  padding-top: 20px;
 }
 
 .cardMainText {
@@ -173,7 +188,7 @@
   }
 }
 
-// Светлая карточка (серая)
+/* ---------- Варианты цветов ---------- */
 .light {
   background-color: #f5f5f5;
   color: var(--text-primary);
@@ -181,9 +196,12 @@
   .cardSecondaryText {
     color: #6f7076;
   }
+
+  .cardIcon {
+    filter: none;
+  }
 }
 
-// Красная карточка
 .red {
   background-color: #e92d0a;
   color: white;
@@ -199,9 +217,12 @@
   .cardSecondaryText {
     color: #ffd6ce;
   }
+
+  .cardIcon {
+    filter: brightness(0) invert(1);
+  }
 }
 
-// Тёмная карточка
 .dark {
   background-color: #18191a;
   color: white;
@@ -216,5 +237,21 @@
 
   .cardSecondaryText {
     color: #939596;
+  }
+
+  .cardIcon {
+    filter: brightness(0) invert(1);
+  }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .cardHeader {
+    margin-bottom: 16px;
+  }
+  
+  .cardIcon {
+    width: 36px;
+    height: 36px;
   }
 }
