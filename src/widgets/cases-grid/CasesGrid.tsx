@@ -1,62 +1,27 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import classNames from "classnames";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import styles from "./CasesGrid.module.scss";
 
-type CaseSize = "small" | "large";
+// Описываем структуру данных, которая приходит из твоего Swagger
+type ApiCase = {
+  id: number;
+  name: string;
+  short_description: string;
+  video_preview: string | null;
+  services: { name: string }[];
+};
 
 type CaseItem = {
   id: string;
   badge: string;
   meta: string;
   title: string;
-  size: CaseSize;
-  imageSrc?: string | StaticImageData;
+  size: "small" | "large";
+  imageSrc: string;
 };
-
-const CASES: CaseItem[] = [
-  {
-    id: "lab",
-    badge: "Гражданин науки",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Система управления лабораторным оборудованием",
-    size: "small",
-    imageSrc: "/cases/case-1.png",
-  },
-  {
-    id: "lms",
-    badge: "Зарегистрируем в Минцифры",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "LMS для регистрации образцов",
-    size: "small",
-    imageSrc: "/cases/case-2.png",
-  },
-  {
-    id: "portal",
-    badge: "Сложная разработка",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Портал заявок на лабораторные услуги",
-    size: "small",
-    imageSrc: "/cases/case-3.png",
-  },
-  {
-    id: "lab2",
-    badge: "Сложная разработка",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Система управления лабораторным оборудованием",
-    size: "large",
-    imageSrc: "/cases/case-4.png",
-  },
-  {
-    id: "service",
-    badge: "Проверки и наказы",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Сервис калибровки и поверки приборов",
-    size: "large",
-    imageSrc: "/cases/case-5.png",
-  },
-];
 
 function BadgeIcon() {
   return (
@@ -70,12 +35,65 @@ function BadgeIcon() {
   );
 }
 
-type CasesGridProps = {
-  className?: string;
-  items?: CaseItem[];
-};
+export function CasesGrid({ className }: { className?: string }) {
+  const [items, setItems] = useState<CaseItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
-export function CasesGrid({ className, items = CASES }: CasesGridProps) {
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const API_HOST = "https://api-redcat-cms.dev.redcat.one";
+
+        const response = await fetch(`${API_HOST}/api/cmsCases`, {
+          headers: { accept: "application/json" },
+        });
+
+        if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+
+        const data = await response.json();
+
+        // Превращаем данные из API в формат твоего UI
+        const transformed: CaseItem[] = data.cases.map((item: ApiCase, index: number) => {
+          const API_HOST = "https://api-redcat-cms.dev.redcat.one";
+          let finalImg = "/cases/placeholder.png";
+
+          if (item.video_preview) {
+            // 1. Убираем лишние слэши в начале пути, если они есть
+            const cleanPath = item.video_preview.startsWith("/")
+              ? item.video_preview
+              : `/${item.video_preview}`;
+
+            // 2. Добавляем /storage перед путем, так как Laravel хранит файлы там
+            finalImg = `${API_HOST}/storage${cleanPath}`;
+          }
+
+          return {
+            id: String(item.id),
+            badge: "Кейс",
+            meta: item.services?.map((s) => s.name.toUpperCase()).join(" • ") || "РАЗРАБОТКА",
+            title: item.name,
+            size: index < 3 ? "small" : "large",
+            imageSrc: finalImg,
+          };
+        });
+
+        setItems(transformed);
+      } catch (error) {
+        console.error("Ошибка при загрузке кейсов:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
+
+  if (loading) {
+    return (
+      <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>Загрузка кейсов...</div>
+    );
+  }
+
   return (
     <section className={classNames(styles.root, className)}>
       <div className={styles.grid}>
@@ -84,19 +102,19 @@ export function CasesGrid({ className, items = CASES }: CasesGridProps) {
             key={item.id}
             className={classNames(styles.card, item.size === "small" ? styles.small : styles.large)}
           >
-            <div className={classNames(styles.preview, item.size === "small" ? styles.previewSmall : styles.previewLarge)}>
-              {item.imageSrc ? (
-                <Image
-                  src={item.imageSrc}
-                  alt=""
-                  fill
-                  sizes={item.size === "small" ? "(max-width: 900px) 100vw, 560px" : "(max-width: 900px) 100vw, 900px"}
-                  className={styles.previewImage}
-                  priority={false}
-                />
-              ) : (
-                <div className={styles.previewPlaceholder} />
+            <div
+              className={classNames(
+                styles.preview,
+                item.size === "small" ? styles.previewSmall : styles.previewLarge
               )}
+            >
+              <Image
+                src={item.imageSrc}
+                alt={item.title}
+                fill
+                className={styles.previewImage}
+                unoptimized // Важно для работы с внешними URL в режиме export
+              />
 
               <div className={styles.badge}>
                 <span className={styles.badgeIcon}>
@@ -117,4 +135,3 @@ export function CasesGrid({ className, items = CASES }: CasesGridProps) {
     </section>
   );
 }
-

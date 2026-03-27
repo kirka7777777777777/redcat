@@ -6,22 +6,28 @@
 }
 
 .overlay {
-  width: 1760px;
-  max-width: 100%;
+  width: 100%;
   height: 870px;
   position: relative;
   display: flex;
   align-items: flex-end;
   border-radius: 16px;
-  overflow: hidden;
+  overflow: hidden; // Важно: обрезает края блюра
   margin-bottom: 80px;
   margin-top: 150px;
-
-  /* Фон задаётся через inline-style из компонента */
-  background-color: #1a1a1a; /* Цвет по умолчанию если нет изображения */
+  background-color: #1a1a1a;
   background-size: cover;
-  background-position: center 0%;
+
   background-repeat: no-repeat;
+
+  // 1. Слой для затемнения фона
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.5) 100%);
+    z-index: 1;
+  }
 }
 
 .content {
@@ -31,10 +37,9 @@
   justify-content: space-between;
   align-items: flex-end;
   position: relative;
-  z-index: 1;
+  z-index: 2; // Текст должен быть выше всех слоев
 }
 
-// Левая часть с текстом
 .leftSection {
   width: 985px;
   max-width: 100%;
@@ -46,12 +51,11 @@
   font-size: 45px;
   line-height: 1.5;
   letter-spacing: -0.02em;
-  color: var(--text-primary-on-accent);
+  color: var(--text-primary-on-accent, #ffffff);
   margin: 0;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
 }
 
-// Правая часть с кнопкой
 .rightSection {
   display: flex;
   align-items: flex-end;
@@ -66,13 +70,18 @@
   width: 517px;
   height: 120px;
   padding: 32px 22px;
-  background: var(--accent-primary);
+  background: var(--accent-primary, #ff3b30);
   border-radius: 16px;
   text-decoration: none;
   transition: all 0.2s ease;
+  position: relative;
+  z-index: 3;
 
   &:hover {
-    background: var(--accent-dark);
+    background: var(--accent-dark, #cc2f26);
+    .buttonIcon {
+      transform: translateX(4px);
+    }
   }
 }
 
@@ -83,73 +92,87 @@
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--text-primary-on-accent);
+  color: var(--text-primary-on-accent, #ffffff);
 }
 
 .buttonIcon {
   flex-shrink: 0;
-  color: var(--text-primary-on-accent);
+  color: var(--text-primary-on-accent, #ffffff);
   transition: transform 0.2s ease;
 }
 
-.button:hover .buttonIcon {
-  transform: translateX(4px);
-}
-
-// Адаптивность
-@media (max-width: 1440px) {
+/* --- АДАПТИВ (640-1200px) --- */
+@media (max-width: 1200px) {
   .heroImage {
     padding: 0 40px;
   }
 
   .overlay {
     height: 600px;
+    margin-top: 100px;
+
+    &::after {
+      height: 45%; // Увеличиваем зону блюра на планшете
+    }
   }
 
   .content {
-    padding: 40px;
     flex-direction: column;
-    gap: 32px;
     align-items: flex-start;
+    padding: 40px;
+    gap: 40px;
   }
 
   .leftSection {
-    max-width: none;
+    width: 100%;
+    br {
+      display: none;
+    }
   }
 
   .heading {
-    font-size: 38px;
+    font-size: 34px;
+    line-height: 1.3;
   }
 
   .rightSection {
-    align-items: flex-start;
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .button {
+    width: 100%;
+    max-width: none;
+    height: 100px;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .heroImage {
     padding: 0 20px;
   }
 
   .overlay {
-    height: 400px;
-    border-radius: 12px;
+    height: 500px;
+    margin-top: 80px;
   }
 
   .content {
     padding: 24px;
+    gap: 24px;
   }
 
   .heading {
-    font-size: 28px;
-    line-height: 1.4;
+    font-size: 26px;
   }
 
   .button {
-    padding: 18px 24px;
+    height: 64px;
+    padding: 0 20px;
+    border-radius: 12px;
   }
 
   .buttonText {
-    font-size: 18px;
+    font-size: 16px;
   }
 }

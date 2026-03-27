@@ -108,3 +108,145 @@ $flower-position: 80px;
   color: var(--text-secondary-on-accent);
   margin: 0;
 }
+
+// Адаптив для десктопов 1200-1920px
+@media (max-width: 1920px) and (min-width: 1201px) {
+  .aboutCard {
+    width: 1760px;
+    max-width: 100%;
+    height: 788px;
+    padding: 80px;
+  }
+
+  .aboutCard__decorationLeft {
+    width: 880px;
+    height: 788px;
+    border-radius: 0 0 0 1026px;
+  }
+
+  .aboutCard__decorationRight {
+    width: 880px;
+    height: 788px;
+    border-radius: 0 0 0 1026px;
+  }
+
+  .aboutCard__title {
+    font-size: 46px;
+  }
+
+  .aboutCard__description {
+    width: 1139px;
+  }
+
+  .aboutCard__text {
+    font-size: 24px;
+  }
+
+  .flowerWrapper {
+    bottom: 80px;
+    left: 80px;
+  }
+
+  .flowerWrapperSecond {
+    bottom: 80px;
+    left: calc(80px + 130px);
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 640px) {
+  .aboutCard {
+    // 1. Внешние отступы, чтобы карточка не липла к краям экрана
+    width: calc(100% - 40px);
+    margin: 20px auto;
+
+    height: auto;
+    min-height: 850px;
+
+    // 2. Внутренний отступ СЛЕВА (делаем его больше, чтобы текст не прилипал)
+    padding: 80px 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; // Все элементы начинаются сверху
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  // --- ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ (Фон сверху вниз) ---
+  .aboutCard__decorationLeft,
+  .aboutCard__decorationRight {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 450px;
+    z-index: 1;
+    transform: none;
+    border-radius: 0;
+  }
+  .aboutCard__decorationLeft {
+    top: 50%;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .aboutCard__decorationRight {
+    top: 0;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  // --- НАЗВАНИЕ (Слева) ---
+  .aboutCard__title {
+    position: relative;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    font-size: 38px;
+    text-align: left;
+    margin-bottom: 60px; // Отступ от заголовка до основного текста
+    white-space: normal;
+    max-width: 90%;
+  }
+
+  // --- ТЕКСТ ПО ЦЕНТРУ (Слева с отступом) ---
+  .aboutCard__description {
+    position: relative;
+    z-index: 2;
+    left: 0;
+
+    // Центрируем блок описания по вертикали внутри свободного места
+    margin: auto 0;
+
+    // Выравниваем по левому краю внутри карточки
+    align-self: flex-start;
+
+    width: 100%;
+    max-width: 650px; // Ограничиваем ширину, чтобы текст был компактным блоком
+  }
+
+  .aboutCard__text {
+    text-align: left; // Выравнивание текста по левому краю
+    font-size: 22px;
+    line-height: 1.55;
+  }
+
+  // --- КАРТИНКИ (Снизу слева) ---
+  .flowerWrapper,
+  .flowerWrapperSecond {
+    position: absolute;
+    bottom: 40px;
+    z-index: 3;
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+
+  .flowerWrapper {
+    left: 60px; // Совпадает с padding карточки
+  }
+
+  .flowerWrapperSecond {
+    left: 180px; // Нахлест
+  }
+}

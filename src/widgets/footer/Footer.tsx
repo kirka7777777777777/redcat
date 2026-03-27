@@ -37,7 +37,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
             </div>
             <span className={styles.dash}></span>
             <div className={styles.tagline}>
-              <span className={styles.taglineText}>Продукты, которые живут<br />после нас</span>
+              <span className={styles.taglineText}>Продукты, которые живут после нас</span>
             </div>
           </div>
           <nav className={styles.nav}>

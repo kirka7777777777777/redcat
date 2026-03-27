@@ -5,6 +5,14 @@ body {
   scroll-behavior: smooth;
 }
 
+// Ограничение максимальной ширины Full HD (1920px)
+// На мониторах с разрешением выше контент центрируется, по бокам — пустота
+body {
+  max-width: 1920px;
+  margin: 0 auto;
+  background-color: var(--bg-primary, #ffffff);
+}
+
 * {
   box-sizing: border-box;
 }

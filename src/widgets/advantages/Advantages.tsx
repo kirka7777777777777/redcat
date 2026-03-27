@@ -37,10 +37,17 @@ const advantages = [
 export const Advantages: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [isTabletOrMobile, setIsTabletOrMobile] = useState(false);
 
   useEffect(() => {
+    const handleResize = () => {
+      setIsTabletOrMobile(window.innerWidth <= 1200);
+    };
+
     const handleScroll = () => {
-      if (!sectionRef.current) return;
+      // Если планшет/мобилка, не тратим ресурсы на расчеты
+      if (!sectionRef.current || window.innerWidth <= 1200) return;
+
       const rect = sectionRef.current.getBoundingClientRect();
       const windowHeight = window.innerHeight;
       const blockTop = rect.top;
@@ -50,9 +57,17 @@ export const Advantages: React.FC = () => {
       setScrollProgress(progress);
     };
 
-    window.addEventListener("scroll", handleScroll);
+    // Инициализация при монтировании
+    handleResize();
     handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   const initialOffsets = [200, -200, 100, -80];
@@ -72,9 +87,11 @@ export const Advantages: React.FC = () => {
             <div
               key={item.id}
               className={`${styles.card} ${styles[item.variant]}`}
-              style={{
-                transform: `translateY(${currentOffsets[index]}px)`,
-              }}
+              style={
+                !isTabletOrMobile
+                  ? { transform: `translateY(${currentOffsets[index]}px)` }
+                  : undefined
+              }
             >
               <h3 className={styles.cardTitle}>{item.title}</h3>
               <div className={styles.cardContent}>

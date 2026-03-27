@@ -1,6 +1,10 @@
 .discussMain {
   min-height: 100vh;
   padding-top: 100px;
-  margin-bottom: -330px;
+  margin-bottom: 0;
   background: var(--bg-primary);
+}
+
+.footerNoPadding {
+  // Стили для footer без отступов (если потребуется)
 }

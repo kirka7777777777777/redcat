@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./ServiceText.module.scss";
 
-const staticText = "ㅤㅤㅤㅤㅤМы не продаем отдельные этапы.  ";
+const staticText = "ㅤㅤㅤㅤㅤМы не продаем отдельные этапы.";
 const accentText =
   "Мы берём на себя полный цикл — потому что знаем: разрывы между аналитикой, дизайном и разработкой убивают продукт.";
 const remainingText =
