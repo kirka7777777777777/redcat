@@ -33,6 +33,10 @@ const nextConfig = {
         /\.svg$/i,
       ];
     }
+    const nextConfig = {
+      trailingSlash: false, // or false
+    };
+    module.exports = nextConfig;
 
     // 2) *.svg?url -> файл (asset/resource)
     config.module.rules.push({

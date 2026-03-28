@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "услуги", href: "/services" },
   { label: "кейсы", href: "/cases" },
   { label: "подход", href: "/approach" },
-  { label: "о компании", href: "/#о-компании" },
+  { label: "о компании", href: "/about" },
   { label: "контакты", href: "/contacts" },
 ] as const;
 
