@@ -7,7 +7,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 22px;
   align-items: start;
 }
@@ -19,11 +19,11 @@
 }
 
 .small {
-  grid-column: span 2;
+  grid-column: span 4; // 3 маленьких = 12 колонок (4*3)
 }
 
 .large {
-  grid-column: span 3;
+  grid-column: span 6; // 2 больших = 12 колонок (6*2)
 }
 
 .preview {

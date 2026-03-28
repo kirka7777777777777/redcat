@@ -3,6 +3,8 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { discussFormSchema, type DiscussFormData } from "./schema";
+import { submitDiscussForm } from "@/features/discuss-form/api";
+import { useToast } from "@/shared/ui/Toast/useToast";
 import styles from "./DiscussForm.module.scss";
 
 interface DiscussFormProps {
@@ -12,6 +14,8 @@ interface DiscussFormProps {
 }
 
 export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFormProps) => {
+  const toast = useToast();
+
   const {
     register,
     handleSubmit,
@@ -23,9 +27,22 @@ export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFo
   });
 
   const onSubmit = async (data: DiscussFormData) => {
-    console.log("Form submitted:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    reset();
+    try {
+      await submitDiscussForm({
+        name: data.name,
+        contact: data.contact,
+        description: data.description,
+        budget: data.budget,
+        consent: data.consent,
+      });
+
+      // Успешная отправка
+      reset();
+      toast.success("Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.");
+    } catch (error) {
+      console.error("Ошибка при отправке заявки:", error);
+      toast.error("Произошла ошибка при отправке заявки. Пожалуйста, попробуйте позже.");
+    }
   };
 
   return (
@@ -72,7 +89,7 @@ export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFo
                 id="contact"
                 type="text"
                 className={styles.input}
-                placeholder="Email/Telegram"
+                placeholder="Email / Telegram"
                 {...register("contact")}
               />
               {errors.contact && (
@@ -106,6 +123,10 @@ export const DiscussForm = ({ heading, subheading, submitButtonText }: DiscussFo
                 <div className={styles.budgetOption}>
                   <input type="radio" id="budget-3" value="10-25 млн" {...register("budget")} />
                   <label htmlFor="budget-3">10-25 млн</label>
+                </div>
+                <div className={styles.budgetOption}>
+                  <input type="radio" id="budget-4" value="более 25 млн" {...register("budget")} />
+                  <label htmlFor="budget-4">Более 25 млн</label>
                 </div>
               </div>
               {errors.budget && (

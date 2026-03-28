@@ -30,7 +30,7 @@ export async function generateStaticParams() {
       slug: item.slug,
     }));
   } catch (error) {
-    console.error("❌ Ошибка при генерации путей:", error);
+    console.error(" Ошибка при генерации путей:", error);
     // Возвращаем пустой массив, чтобы билд не падал
     return [];
   }

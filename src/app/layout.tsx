@@ -1,6 +1,7 @@
 import { Inter } from "next/font/google";
 import "@/shared/styles/globals.scss";
 import { ErrorNotifications } from "@/shared/ui/ErrorNotifications";
+import { ToastContainer } from "@/shared/ui/Toast/ToastContainer";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
 
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: any) {
         <div id="modal-root" />
         <div id="notifications-root" />
         <ErrorNotifications />
+        <ToastContainer />
       </body>
     </html>
   );

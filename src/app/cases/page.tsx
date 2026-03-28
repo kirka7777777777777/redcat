@@ -1,27 +1,33 @@
 "use client";
+import { useState } from "react";
 import { Header } from "@/widgets/header/Header";
 import { Footer } from "@/widgets/footer";
-import { AutoWriteTextMain } from "@/widgets/auto-write-text-main/AutoWriteTextMain";
-import { CasesSlider } from "@/widgets/cases-slider/CasesSlider";
+import { CasesText } from "@/features/cases-text";
+import { CasesFilter } from "@/features/cases-filter";
 import { CasesGrid } from "@/widgets/cases-grid/CasesGrid";
 import { DiscussForm } from "@/widgets/discuss-form/DiscussForm";
+import styles from "./page.module.scss";
 
 export default function CasesPage() {
+  const [filters, setFilters] = useState<{
+    tags?: number[];
+    businessStatus?: number;
+    sortBy?: "new" | null;
+  }>({});
+
   return (
     <>
-      <Header />
-      <main className="page-container">
-        {/* Можно добавить заголовок страницы, если нужно */}
-
-        <AutoWriteTextMain />
-        <CasesSlider />
-        <CasesGrid />
+      <Header isCasesPage={true} />
+      <main className={styles.casesMain}>
+        <CasesText />
+        <CasesFilter onFilterChange={setFilters} />
+        <CasesGrid filters={filters} />
 
         <div id="discuss-form" style={{ scrollMarginTop: "120px" }}>
           <DiscussForm />
         </div>
       </main>
-      <Footer />
+      <Footer className={styles.footerNoPadding} />
     </>
   );
 }

@@ -1,0 +1,111 @@
+.aboutMain {
+  min-height: 100vh;
+  padding-top: 100px;
+  margin-bottom: -330px;
+  background: var(--bg-primary);
+  display: flex;
+  justify-content: center;
+
+  // Адаптив для планшетов 640-1200px
+  @media (max-width: 1200px) and (min-width: 640px) {
+    margin-bottom: -200px;
+    padding: 100px 20px;
+  }
+}
+
+.aboutBlock {
+  width: 2348px;
+  height: 776px;
+  max-width: 100%;
+  position: relative;
+  border-radius: 16px;
+  padding: 80px;
+  overflow: hidden;
+
+  @media (max-width: 1200px) and (min-width: 640px) {
+    width: 100%;
+    height: auto;
+    min-height: 776px;
+    padding: 60px 40px;
+  }
+}
+
+.aboutBlock__title {
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  font-size: 69.33px;
+  line-height: 135%;
+  letter-spacing: -2%;
+  color: var(--accent-primary);
+  margin: 0;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 1200px) and (min-width: 640px) {
+    font-size: 48px;
+  }
+}
+
+.aboutBlock__subtitle {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 34.67px;
+  line-height: 150%;
+  letter-spacing: -2%;
+  color: var(--text-body);
+  margin: 0;
+  margin-top: 20px;
+  max-width: 900px;
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 1200px) and (min-width: 640px) {
+    font-size: 24px;
+    margin-top: 16px;
+  }
+}
+
+.footerNoPadding {
+  // Стили для footer без отступов (если потребуется)
+}
+
+.flowerWrapper {
+  position: absolute;
+  bottom: 80px;
+  left: 80px;
+  z-index: 2;
+}
+
+.flowerWrapperSecond {
+  position: absolute;
+  bottom: 80px;
+  left: calc(80px + 130px);
+  z-index: 2;
+}
+
+.aboutBlock__text {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 34.67px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #000000;
+  margin: 0;
+  position: absolute;
+  top: 400px;
+  left: 785.33px;
+  width: 1561.33px;
+  height: 156px;
+  z-index: 2;
+
+  @media (max-width: 1200px) and (min-width: 640px) {
+    font-size: 24px;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: auto;
+    margin-top: 40px;
+    max-width: 100%;
+  }
+}

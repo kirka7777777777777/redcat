@@ -49,7 +49,16 @@ function getCaseServices(caseItem: Case): string {
   return caseItem.services.map((s) => s.name.toUpperCase()).join(" • ");
 }
 
-export function CasesGrid({ className }: { className?: string }) {
+interface CasesGridProps {
+  className?: string;
+  filters?: {
+    tags?: number[];
+    businessStatus?: number;
+    sortBy?: "new" | null;
+  };
+}
+
+export function CasesGrid({ className, filters }: CasesGridProps) {
   const [items, setItems] = useState<CaseCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -60,21 +69,41 @@ export function CasesGrid({ className }: { className?: string }) {
         setLoading(true);
         setError(null);
 
-        const cases = await getCases({ status: "published" });
+        const cases = await getCases({
+          status: "published",
+          tags: filters?.tags,
+          businessStatus: filters?.businessStatus,
+        });
 
-        // Берём только последние 5 кейсов
-        const limitedCases = cases.slice(0, 5);
+        // Сортировка: новые кейсы (по умолчанию последние)
+        let sortedCases = [...cases];
+        if (filters?.sortBy === "new") {
+          // Сортируем по дате создания (новые сверху)
+          sortedCases.sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        }
 
-        const transformed: CaseCard[] = limitedCases.map((caseItem, index) => ({
-          id: String(caseItem.id),
-          slug: caseItem.slug,
-          badge: caseItem.businessStatus?.name || "Кейс",
-          badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
-          services: getCaseServices(caseItem),
-          title: caseItem.name,
-          size: index < 3 ? "small" : "large",
-          imageSrc: getCaseImage(caseItem),
-        }));
+        // Берём только первые 10 кейсов (для страницы /cases)
+        const limitedCases = sortedCases.slice(0, 10);
+
+        const transformed: CaseCard[] = limitedCases.map((caseItem, index) => {
+          // Паттерн: 2 больших, 3 маленьких, 2 больших, 3 маленьких...
+          // Индексы 0,1 - большие, 2,3,4 - маленькие, 5,6 - большие, 7,8,9 - маленькие
+          const positionInPattern = index % 5;
+          const size: CaseCardSize = positionInPattern < 2 ? "large" : "small";
+
+          return {
+            id: String(caseItem.id),
+            slug: caseItem.slug,
+            badge: caseItem.businessStatus?.name || "Кейс",
+            badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
+            services: getCaseServices(caseItem),
+            title: caseItem.name,
+            size,
+            imageSrc: getCaseImage(caseItem),
+          };
+        });
 
         setItems(transformed);
       } catch (err) {
@@ -87,7 +116,7 @@ export function CasesGrid({ className }: { className?: string }) {
     };
 
     fetchData();
-  }, []);
+  }, [filters]);
 
   if (loading) {
     return (

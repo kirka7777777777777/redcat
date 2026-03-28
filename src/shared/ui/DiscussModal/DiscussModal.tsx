@@ -6,6 +6,8 @@ import classNames from "classnames";
 import { ModalPortal } from "../ModalPortal";
 import { CloseIcon } from "../icons";
 import { discussFormSchema, type DiscussFormData } from "./schema";
+import { submitDiscussForm } from "@/features/discuss-form/api";
+import { useToast } from "@/shared/ui/Toast/useToast";
 import styles from "./DiscussModal.module.scss";
 
 interface DiscussModalProps {
@@ -14,6 +16,8 @@ interface DiscussModalProps {
 }
 
 export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
+  const toast = useToast();
+
   const {
     register,
     handleSubmit,
@@ -25,11 +29,23 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
   });
 
   const onSubmit = async (data: DiscussFormData) => {
-    
-    console.log("Form submitted:", data);
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    reset();
-    onClose();
+    try {
+      await submitDiscussForm({
+        name: data.name,
+        contact: data.contact,
+        description: data.description,
+        budget: data.budget,
+        consent: data.consent,
+      });
+
+      // Успешная отправка
+      reset();
+      onClose();
+      toast.success("Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.");
+    } catch (error) {
+      console.error("Ошибка при отправке заявки:", error);
+      toast.error("Произошла ошибка при отправке заявки. Пожалуйста, попробуйте позже.");
+    }
   };
 
   if (!isOpen) return null;
@@ -53,8 +69,8 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
               Готовы создать продукт, который останется?
             </h2>
             <p className={styles.subheading}>
-              Расскажите о вашей задаче — даже если она кажется нетипичной.
-              Мы ответим в течение 24 часов.
+              Расскажите о вашей задаче — даже если она кажется нетипичной. Мы ответим в течение 24
+              часов.
             </p>
           </div>
 
@@ -70,9 +86,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                   placeholder="Ваше имя"
                   {...register("name")}
                 />
-                {errors.name && (
-                  <span className={styles.errorMessage}>{errors.name.message}</span>
-                )}
+                {errors.name && <span className={styles.errorMessage}>{errors.name.message}</span>}
               </div>
 
               {}
@@ -81,7 +95,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                   id="contact"
                   type="text"
                   className={classNames(styles.input, { [styles.error]: errors.contact })}
-                  placeholder="Email/Telegram"
+                  placeholder="Email / Telegram"
                   {...register("contact")}
                 />
                 {errors.contact && (
@@ -107,31 +121,25 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 <span className={styles.budgetLabel}>Бюджет</span>
                 <div className={styles.budgetOptions}>
                   <div className={styles.budgetOption}>
-                    <input
-                      type="radio"
-                      id="budget-1"
-                      value="до 5 млн"
-                      {...register("budget")}
-                    />
+                    <input type="radio" id="budget-1" value="до 5 млн" {...register("budget")} />
                     <label htmlFor="budget-1">До 5 млн</label>
                   </div>
                   <div className={styles.budgetOption}>
-                    <input
-                      type="radio"
-                      id="budget-2"
-                      value="5-10 млн"
-                      {...register("budget")}
-                    />
+                    <input type="radio" id="budget-2" value="5-10 млн" {...register("budget")} />
                     <label htmlFor="budget-2">5-10 млн</label>
+                  </div>
+                  <div className={styles.budgetOption}>
+                    <input type="radio" id="budget-3" value="10-25 млн" {...register("budget")} />
+                    <label htmlFor="budget-3">10-25 млн</label>
                   </div>
                   <div className={styles.budgetOption}>
                     <input
                       type="radio"
-                      id="budget-3"
-                      value="10-25 млн"
+                      id="budget-4"
+                      value="более 25 млн"
                       {...register("budget")}
                     />
-                    <label htmlFor="budget-3">10-25 млн</label>
+                    <label htmlFor="budget-4">Более 25 млн</label>
                   </div>
                 </div>
                 {errors.budget && (
@@ -142,11 +150,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
               {}
               <div className={styles.consentWrapper}>
                 <div className={styles.consentCheckbox}>
-                  <input
-                    type="checkbox"
-                    id="consent"
-                    {...register("consent")}
-                  />
+                  <input type="checkbox" id="consent" {...register("consent")} />
                   <label htmlFor="consent">
                     Нажимая на кнопку "отправить", даю{" "}
                     <a href="/offer" target="_blank" rel="noopener noreferrer">
@@ -166,11 +170,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
               </div>
 
               {}
-              <button
-                type="submit"
-                className={styles.submitButton}
-                disabled={isSubmitting}
-              >
+              <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
                 {isSubmitting ? "Отправка..." : "Отправить запрос"}
               </button>
             </form>

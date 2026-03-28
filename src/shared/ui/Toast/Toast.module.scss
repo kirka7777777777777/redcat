@@ -1,31 +1,97 @@
 .toast {
-  background: #333;
-  color: #fff;
-  padding: 12px 16px;
-  border-radius: 8px;
-  font-size: 14px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--surface-card);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-left: 4px solid;
+  max-width: 400px;
+  animation: slideIn 0.3s ease-out;
+
+  &.success {
+    border-left-color: #10b981;
+    background: #ecfdf5;
+
+    .iconWrapper {
+      color: #10b981;
+    }
+  }
+
+  &.error {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+
+    .iconWrapper {
+      color: #ef4444;
+    }
+  }
+
+  &.info {
+    border-left-color: #3b82f6;
+    background: #eff6ff;
+
+    .iconWrapper {
+      color: #3b82f6;
+    }
+  }
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-width: 280px;
+  justify-content: center;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
 }
 
 .message {
+  flex: 1;
   margin: 0;
+  font-family: var(--font-inter);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
 }
 
-.close {
-  background: none;
+.closeButton {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: none;
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 18px;
+  background: transparent;
   cursor: pointer;
-  line-height: 1;
-  padding: 0 2px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    color: var(--text-primary);
+  }
 }
 
-.close:hover {
-  color: #fff;
+.closeIcon {
+  width: 18px;
+  height: 18px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }

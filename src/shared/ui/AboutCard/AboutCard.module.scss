@@ -1,4 +1,3 @@
-// Переменные
 $card-width: 1760px;
 $card-height: 788px;
 $card-radius: 16px;
@@ -31,7 +30,6 @@ $flower-position: 80px;
   margin: 0 auto;
 }
 
-// Декоративный элемент Rectangle 45 (левый)
 .aboutCard__decorationLeft {
   position: absolute;
   top: 0;
@@ -44,7 +42,6 @@ $flower-position: 80px;
   z-index: 1;
 }
 
-// Декоративный элемент Rectangle 46 (правый)
 .aboutCard__decorationRight {
   position: absolute;
   top: 0;
@@ -57,7 +54,6 @@ $flower-position: 80px;
   z-index: 1;
 }
 
-// Цветок-аватар (слева снизу)
 .flowerWrapper {
   position: absolute;
   bottom: $flower-position;
@@ -65,7 +61,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Второй цветок-аватар (чуть правее первого)
 .flowerWrapperSecond {
   position: absolute;
   bottom: $flower-position;
@@ -73,7 +68,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Заголовок (верхний левый угол)
 .aboutCard__title {
   font-family: var(--font-manrope);
   font-weight: 500;
@@ -89,7 +83,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Описание (нижний правый угол)
 .aboutCard__description {
   position: absolute;
   bottom: $card-padding;
@@ -109,7 +102,6 @@ $flower-position: 80px;
   margin: 0;
 }
 
-// Адаптив для десктопов 1200-1920px
 @media (max-width: 1920px) and (min-width: 1201px) {
   .aboutCard {
     width: 1760px;
@@ -155,25 +147,22 @@ $flower-position: 80px;
 
 @media (max-width: 1200px) and (min-width: 640px) {
   .aboutCard {
-    // 1. Внешние отступы, чтобы карточка не липла к краям экрана
     width: calc(100% - 40px);
     margin: 20px auto;
 
     height: auto;
     min-height: 850px;
 
-    // 2. Внутренний отступ СЛЕВА (делаем его больше, чтобы текст не прилипал)
     padding: 80px 60px;
 
     display: flex;
     flex-direction: column;
-    justify-content: flex-start; // Все элементы начинаются сверху
+    justify-content: flex-start;
     position: relative;
     overflow: hidden;
     box-sizing: border-box;
   }
 
-  // --- ДЕКОРАТИВНЫЕ ЭЛЕМЕНТЫ (Фон сверху вниз) ---
   .aboutCard__decorationLeft,
   .aboutCard__decorationRight {
     position: absolute;
@@ -197,7 +186,6 @@ $flower-position: 80px;
     border-bottom-left-radius: 0;
   }
 
-  // --- НАЗВАНИЕ (Слева) ---
   .aboutCard__title {
     position: relative;
     z-index: 2;
@@ -205,34 +193,30 @@ $flower-position: 80px;
     left: 0;
     font-size: 38px;
     text-align: left;
-    margin-bottom: 60px; // Отступ от заголовка до основного текста
+    margin-bottom: 60px;
     white-space: normal;
     max-width: 90%;
   }
 
-  // --- ТЕКСТ ПО ЦЕНТРУ (Слева с отступом) ---
   .aboutCard__description {
     position: relative;
     z-index: 2;
     left: 0;
 
-    // Центрируем блок описания по вертикали внутри свободного места
     margin: auto 0;
 
-    // Выравниваем по левому краю внутри карточки
     align-self: flex-start;
 
     width: 100%;
-    max-width: 650px; // Ограничиваем ширину, чтобы текст был компактным блоком
+    max-width: 650px;
   }
 
   .aboutCard__text {
-    text-align: left; // Выравнивание текста по левому краю
+    text-align: left;
     font-size: 22px;
     line-height: 1.55;
   }
 
-  // --- КАРТИНКИ (Снизу слева) ---
   .flowerWrapper,
   .flowerWrapperSecond {
     position: absolute;
@@ -243,10 +227,10 @@ $flower-position: 80px;
   }
 
   .flowerWrapper {
-    left: 60px; // Совпадает с padding карточки
+    left: 60px;
   }
 
   .flowerWrapperSecond {
-    left: 180px; 
+    left: 180px;
   }
 }

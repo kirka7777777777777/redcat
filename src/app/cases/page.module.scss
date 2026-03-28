@@ -1,16 +1,7 @@
-.hero {
-  padding: 60px 0 20px;
-  text-align: center;
+.casesMain {
+  min-height: 100vh;
 }
 
-.title {
-  font-family: var(--font-manrope);
-  font-weight: 600;
-  font-size: 52px;
-  line-height: 1.2;
-  color: var(--text-primary);
-
-  @media (max-width: 768px) {
-    font-size: 36px;
-  }
+.footerNoPadding {
+  padding: 0 !important;
 }

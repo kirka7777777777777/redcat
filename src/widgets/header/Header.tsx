@@ -27,17 +27,19 @@ const SOCIAL_LINKS = [
 interface HeaderProps {
   isDiscussPage?: boolean;
   isServicesPage?: boolean;
+  isCasesPage?: boolean;
 }
 
 export const Header: React.FC<HeaderProps> = ({
   isDiscussPage = false,
   isServicesPage = false,
+  isCasesPage = false,
 }) => {
   const [isFull, setIsFull] = React.useState(false);
   const [isBurgerOpen, setIsBurgerOpen] = useState(false);
 
   useEffect(() => {
-    if (!isDiscussPage && !isServicesPage) {
+    if (!isDiscussPage && !isServicesPage && !isCasesPage) {
       const handleScroll = () => {
         setIsFull(window.scrollY >= SCROLL_THRESHOLD);
       };
@@ -46,9 +48,8 @@ export const Header: React.FC<HeaderProps> = ({
       return () => window.removeEventListener("scroll", handleScroll);
     }
     return () => {};
-  }, [isDiscussPage, isServicesPage]);
+  }, [isDiscussPage, isServicesPage, isCasesPage]);
 
-  
   useEffect(() => {
     if (isBurgerOpen) {
       document.body.style.overflow = "hidden";
@@ -98,6 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
           [styles.full]: isFull,
           [styles.services]: isServicesPage,
           [styles.discuss]: isDiscussPage,
+          [styles.cases]: isCasesPage,
           [styles.burgerOpen]: isBurgerOpen,
         })}
       >

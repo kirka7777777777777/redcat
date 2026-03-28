@@ -43,7 +43,8 @@
 }
 
 .header.services .logo,
-.header.discuss .logo {
+.header.discuss .logo,
+.header.cases .logo {
   visibility: visible;
   opacity: 1;
 }
@@ -125,7 +126,8 @@
   visibility: visible;
 }
 
-.header.services .cta {
+.header.services .cta,
+.header.cases .cta {
   opacity: 1;
   visibility: visible;
 }
