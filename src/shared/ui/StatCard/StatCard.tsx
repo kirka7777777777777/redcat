@@ -1,44 +1,41 @@
-import React from "react";
-import styles from "./StatCard.module.scss";
+import React from 'react';
+import styles from './StatCard.module.scss';
+import redPattern from '@/shared/assets/images/pattern-1.svg?url';
+import grayPattern from '@/shared/assets/images/pattern-2.svg?url';
 
 interface StatCardProps {
   count: string;
   description: string;
-  variant?: "black" | "red" | "gray"; // цветовой вариант
+  variant?: 'black' | 'red' | 'gray';
   bgImage?: string;
   className?: string;
   style?: React.CSSProperties;
-  patternType?: "geometric" | "stripes" | "dots" | "svg"; // тип узора
 }
 
 export const StatCard: React.FC<StatCardProps> = ({
   count,
   description,
-  variant = "gray",
+  variant = 'gray',
   bgImage,
   className,
   style,
-  patternType = "geometric",
 }) => {
-  // Добавляем класс для узора в зависимости от типа
-  const getPatternClass = () => {
-    if (variant === "black" && patternType === "svg") {
-      return styles.patternBlackSVG;
-    }
-    return "";
-  };
+  
+  const patternUrl = variant === 'red' ? redPattern : variant === 'gray' ? grayPattern : undefined;
 
   return (
     <div
-      className={`${styles.card} ${styles[variant]} ${getPatternClass()} ${className || ""}`}
+      className={`${styles.card} ${styles[variant]} ${className || ''}`}
       style={{
         ...(bgImage ? { backgroundImage: `url(${bgImage})` } : {}),
+        
+        ...(patternUrl ? { '--pattern-url': `url(${patternUrl})` } : {}),
         ...style,
-      }}
+      } as React.CSSProperties}
     >
       <div className={styles.cardContent}>
-        <div className={`${styles.count} heading-hero`}>{count}</div>
-        <div className={`${styles.description} text-body-large`}>{description}</div>
+        <div className={styles.count}>{count}</div>
+        <div className={styles.description}>{description}</div>
       </div>
     </div>
   );

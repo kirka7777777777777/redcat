@@ -19,8 +19,11 @@
   padding: 0 80px;
   box-sizing: border-box;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
   cursor: grab;
+  white-space: nowrap;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 .track::-webkit-scrollbar {
@@ -30,7 +33,7 @@
 .inner {
   display: flex;
   gap: 24px;
-  padding-bottom: 32px;
+  padding-bottom: 0;
 }
 
 .slide {
@@ -46,10 +49,29 @@
   overflow: hidden;
   background-color: #111111;
   aspect-ratio: 16 / 10;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 16 / 10) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 62.5%; // 10/16 = 0.625
+    }
+  }
 }
 
 .image {
   object-fit: cover;
+
+  // Фолбэк для браузеров без поддержки object-fit
+  @supports not (object-fit: cover) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
 }
 
 .badge {
@@ -64,6 +86,21 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .badgeIcon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    /* Конвертируем иконку в accent-primary (#e92d0a) */
+    filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
+  }
+
+  .badgeText {
+    white-space: nowrap;
+  }
 }
 
 .meta {
@@ -80,6 +117,15 @@
   font-weight: 500;
   font-size: 20px;
   line-height: 1.5;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  cursor: pointer;
+  display: inline-block;
+
+  &:hover {
+    color: #ff0000;
+  }
 }
 
 .dragCursor {
@@ -103,6 +149,7 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   mix-blend-mode: difference;
+  -webkit-backdrop-filter: invert(1);
   backdrop-filter: invert(1);
   opacity: 0;
   transition: opacity 0.15s ease-out;
@@ -139,4 +186,3 @@
     flex-basis: 80vw;
   }
 }
-

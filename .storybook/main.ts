@@ -2,7 +2,7 @@ import type { StorybookConfig } from "@storybook/nextjs";
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
-  addons: ["@storybook/addon-links", "@storybook/addon-docs"],
+  addons: ["@storybook/addon-links", "@storybook/addon-docs", "@storybook/addon-essentials"],
   framework: {
     name: "@storybook/nextjs",
     options: {
@@ -10,8 +10,10 @@ const config: StorybookConfig = {
     },
   },
   typescript: {
+    reactDocgen: "react-docgen-typescript",
     check: false,
   },
+  staticDirs: ["../public"],
   webpackFinal: async (config) => {
     if (!config.module) return config;
 

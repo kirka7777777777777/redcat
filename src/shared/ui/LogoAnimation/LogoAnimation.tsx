@@ -13,11 +13,11 @@ export const LogoAnimation: React.FC<LogoAnimationProps> = ({ className = "", an
   return (
     <div
       className={classNames("logo-animation", { "logo-animation--animate": animate }, className)}
-      style={{ display: "block", width: "100%", height: "100%", minWidth: 0, minHeight: 0 }}
+      style={{ display: "block", width: "100%", minWidth: 0 }}
     >
       <svg
         width="100%"
-        height="100%"
+        height="auto"
         viewBox="0 0 794 250"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"

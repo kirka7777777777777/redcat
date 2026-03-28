@@ -1,4 +1,3 @@
-// Переменные
 $card-width: 1760px;
 $card-height: 788px;
 $card-radius: 16px;
@@ -31,7 +30,6 @@ $flower-position: 80px;
   margin: 0 auto;
 }
 
-// Декоративный элемент Rectangle 45 (левый)
 .aboutCard__decorationLeft {
   position: absolute;
   top: 0;
@@ -44,7 +42,6 @@ $flower-position: 80px;
   z-index: 1;
 }
 
-// Декоративный элемент Rectangle 46 (правый)
 .aboutCard__decorationRight {
   position: absolute;
   top: 0;
@@ -57,7 +54,6 @@ $flower-position: 80px;
   z-index: 1;
 }
 
-// Цветок-аватар (слева снизу)
 .flowerWrapper {
   position: absolute;
   bottom: $flower-position;
@@ -65,7 +61,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Второй цветок-аватар (чуть правее первого)
 .flowerWrapperSecond {
   position: absolute;
   bottom: $flower-position;
@@ -73,7 +68,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Заголовок (верхний левый угол)
 .aboutCard__title {
   font-family: var(--font-manrope);
   font-weight: 500;
@@ -89,7 +83,6 @@ $flower-position: 80px;
   z-index: 2;
 }
 
-// Описание (нижний правый угол)
 .aboutCard__description {
   position: absolute;
   bottom: $card-padding;
@@ -107,4 +100,137 @@ $flower-position: 80px;
   letter-spacing: $text-letter-spacing;
   color: var(--text-secondary-on-accent);
   margin: 0;
+}
+
+@media (max-width: 1920px) and (min-width: 1201px) {
+  .aboutCard {
+    width: 1760px;
+    max-width: 100%;
+    height: 788px;
+    padding: 80px;
+  }
+
+  .aboutCard__decorationLeft {
+    width: 880px;
+    height: 788px;
+    border-radius: 0 0 0 1026px;
+  }
+
+  .aboutCard__decorationRight {
+    width: 880px;
+    height: 788px;
+    border-radius: 0 0 0 1026px;
+  }
+
+  .aboutCard__title {
+    font-size: 46px;
+  }
+
+  .aboutCard__description {
+    width: 1139px;
+  }
+
+  .aboutCard__text {
+    font-size: 24px;
+  }
+
+  .flowerWrapper {
+    bottom: 80px;
+    left: 80px;
+  }
+
+  .flowerWrapperSecond {
+    bottom: 80px;
+    left: calc(80px + 130px);
+  }
+}
+
+@media (max-width: 1200px) and (min-width: 640px) {
+  .aboutCard {
+    width: calc(100% - 40px);
+    margin: 20px auto;
+
+    height: auto;
+    min-height: 850px;
+
+    padding: 80px 60px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .aboutCard__decorationLeft,
+  .aboutCard__decorationRight {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 450px;
+    z-index: 1;
+    transform: none;
+    border-radius: 0;
+  }
+  .aboutCard__decorationLeft {
+    top: 50%;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .aboutCard__decorationRight {
+    top: 0;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  .aboutCard__title {
+    position: relative;
+    z-index: 2;
+    top: 0;
+    left: 0;
+    font-size: 38px;
+    text-align: left;
+    margin-bottom: 60px;
+    white-space: normal;
+    max-width: 90%;
+  }
+
+  .aboutCard__description {
+    position: relative;
+    z-index: 2;
+    left: 0;
+
+    margin: auto 0;
+
+    align-self: flex-start;
+
+    width: 100%;
+    max-width: 650px;
+  }
+
+  .aboutCard__text {
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.55;
+  }
+
+  .flowerWrapper,
+  .flowerWrapperSecond {
+    position: absolute;
+    bottom: 40px;
+    z-index: 3;
+    transform: scale(0.8);
+    transform-origin: bottom left;
+  }
+
+  .flowerWrapper {
+    left: 60px;
+  }
+
+  .flowerWrapperSecond {
+    left: 180px;
+  }
 }

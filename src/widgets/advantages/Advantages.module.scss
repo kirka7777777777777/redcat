@@ -24,21 +24,30 @@
   color: var(--text-primary);
   text-align: center;
   margin-bottom: 80px;
-  white-space: nowrap; // текст в одну строку
+  white-space: nowrap;
 
+  // Планшеты 1025-1200px
   @media (max-width: 1200px) {
     font-size: 46px;
   }
 
+  // Планшеты 640-1024px
   @media (max-width: 1024px) {
-    font-size: 42px;
+    font-size: 38px;
     margin-bottom: 60px;
+    white-space: normal; // разрешаем перенос на планшетах
   }
 
   @media (max-width: 768px) {
     font-size: 32px;
     margin-bottom: 40px;
-    white-space: normal; // на мобильных можно переносить
+    white-space: normal;
+  }
+
+  // Маленькие планшеты 640-768px
+  @media (max-width: 640px) {
+    font-size: 28px;
+    margin-bottom: 40px;
   }
 }
 
@@ -47,9 +56,27 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
 
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    gap: 30px;
+  @media (max-width: 1200px) {
+    grid-template-columns: 1fr; // В одну колонку
+    display: flex; // Переключаем на flex для работы order
+    flex-direction: column;
+    gap: 20px;
+
+    // Меняем местами 3-ю и 4-ю карточки
+    .card:nth-child(3) {
+      order: 2; // Предпоследняя станет последней
+    }
+    .card:nth-child(4) {
+      order: 1; // Последняя станет предпоследней
+    }
+
+    // Остальным явно задаем порядок, чтобы не было путаницы
+    .card:nth-child(1) {
+      order: -2;
+    }
+    .card:nth-child(2) {
+      order: -1;
+    }
   }
 }
 
@@ -57,27 +84,45 @@
   width: 100%;
   padding: 30px 45px 40px 45px;
   border-radius: 16px;
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   cursor: default;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
   min-height: 300px;
 
+  // Отключаем эффект всплытия на планшетах и мобилках
   &:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-lg);
+    @media (min-width: 1201px) {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
   }
 
-  @media (max-width: 1024px) {
-    padding: 25px 35px 35px 35px;
+  @media (max-width: 1200px) {
+    transform: none !important; // Принудительно сбрасываем inline-стили, если JS не успел
+    min-height: auto; 
+    padding: 30px;
   }
 
   @media (max-width: 768px) {
     padding: 20px 25px 30px 25px;
   }
+}
+
+/* ---------- Заголовок с иконкой ---------- */
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cardIcon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: block;
 }
 
 .cardTitle {
@@ -87,7 +132,7 @@
   line-height: 1.5;
   letter-spacing: 0;
   text-transform: uppercase;
-  margin-bottom: auto;
+  margin: 0;
 
   .red & {
     text-decoration: underline;
@@ -100,9 +145,11 @@
   }
 }
 
+/* ---------- Контент карточки (прижат к низу) ---------- */
 .cardContent {
   width: 100%;
-  margin-top: 20px;
+  margin-top: auto;          /* прижимает контент к низу */
+  padding-top: 20px;
 }
 
 .cardMainText {
@@ -141,7 +188,7 @@
   }
 }
 
-// Светлая карточка (серая)
+/* ---------- Варианты цветов ---------- */
 .light {
   background-color: #f5f5f5;
   color: var(--text-primary);
@@ -149,9 +196,12 @@
   .cardSecondaryText {
     color: #6f7076;
   }
+
+  .cardIcon {
+    filter: none;
+  }
 }
 
-// Красная карточка
 .red {
   background-color: #e92d0a;
   color: white;
@@ -167,9 +217,12 @@
   .cardSecondaryText {
     color: #ffd6ce;
   }
+
+  .cardIcon {
+    filter: brightness(0) invert(1);
+  }
 }
 
-// Тёмная карточка
 .dark {
   background-color: #18191a;
   color: white;
@@ -184,5 +237,21 @@
 
   .cardSecondaryText {
     color: #939596;
+  }
+
+  .cardIcon {
+    filter: brightness(0) invert(1);
+  }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 768px) {
+  .cardHeader {
+    margin-bottom: 16px;
+  }
+  
+  .cardIcon {
+    width: 36px;
+    height: 36px;
   }
 }

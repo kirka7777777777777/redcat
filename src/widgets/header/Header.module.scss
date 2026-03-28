@@ -43,7 +43,8 @@
 }
 
 .header.services .logo,
-.header.discuss .logo {
+.header.discuss .logo,
+.header.cases .logo {
   visibility: visible;
   opacity: 1;
 }
@@ -125,7 +126,8 @@
   visibility: visible;
 }
 
-.header.services .cta {
+.header.services .cta,
+.header.cases .cta {
   opacity: 1;
   visibility: visible;
 }
@@ -133,4 +135,303 @@
 .ctaIcon {
   flex-shrink: 0;
   display: inline-flex;
+}
+
+// Бургер-кнопка (скрыта на десктопе)
+.burgerButton {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+  align-items: center;
+  gap: 8px;
+
+  &:hover {
+    color: var(--accent-primary);
+  }
+}
+
+.burgerButtonText {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  display: none;
+}
+
+// Показываем лого при открытом бургер-меню
+.header.burgerOpen .logo {
+  visibility: visible;
+  opacity: 1;
+}
+
+// Бургер-меню
+.burgerMenu {
+  position: fixed;
+  top: 72px;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: #ffffff;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease;
+}
+
+.burgerMenuOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 98;
+  background: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.burgerMenuOverlayOpen {
+  opacity: 1;
+  visibility: visible;
+}
+
+.burgerMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.burgerMenuContent {
+  width: 744px;
+  max-width: calc(100% - 44px);
+  margin: 0 auto;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  min-height: 420px;
+}
+
+.burgerLeft {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.burgerContacts {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.burgerContactLink {
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  font-size: 38px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+
+  &:hover {
+    color: var(--accent-primary);
+  }
+}
+
+.burgerSocial {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.burgerSocialLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 135px;
+  height: 60px;
+  padding: 32px;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+  background: var(--surface-card);
+  border-radius: 16px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--accent-primary);
+    color: var(--text-primary-on-accent);
+  }
+}
+
+.burgerRight {
+  flex: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 20px;
+}
+
+.burgerNav {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.burgerNavLink {
+  padding: 0;
+  text-decoration: none;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+  text-align: right;
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+
+  &:hover {
+    color: var(--accent-primary);
+  }
+}
+
+// Адаптив для планшетов (640-1200px)
+@media (max-width: 1200px) {
+  .burgerButton {
+    display: flex;
+  }
+
+  .burgerButtonText {
+    display: block;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .cta {
+    display: none;
+  }
+
+  .inner {
+    padding: 16px 20px 8px;
+  }
+
+  .burgerMenuContent {
+    padding: 22px 40px;
+  }
+
+  .burgerRight {
+    align-items: flex-end;
+  }
+
+  .burgerNav {
+    align-items: flex-end;
+  }
+
+  .burgerNavLink {
+    text-align: right;
+  }
+
+  .burgerLeft {
+    align-items: flex-start;
+  }
+
+  .burgerContacts {
+    align-items: flex-start;
+  }
+
+  .burgerSocial {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .burgerMenuContent {
+    flex-direction: column-reverse;
+    gap: 32px;
+    padding: 24px 24px 32px;
+    align-items: center;
+  }
+
+  .burgerLeft {
+    padding-top: 0;
+    gap: 16px;
+    align-items: center;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .burgerContacts {
+    align-items: center;
+  }
+
+  .burgerRight {
+    padding-top: 0;
+    width: 100%;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .burgerNav {
+    width: 100%;
+    align-items: center;
+  }
+
+  .burgerNavLink {
+    text-align: center;
+  }
+
+  .burgerSocial {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .burgerSocialLink {
+    width: 100%;
+    height: 60px;
+  }
+
+  .burgerContactLink {
+    font-size: 28px;
+  }
+
+  .burgerButtonText {
+    display: block;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1200px) {
+  .burgerSocialLink {
+    flex: 0 0 calc(33.333% - 6px);
+    max-width: calc(33.333% - 6px);
+  }
 }

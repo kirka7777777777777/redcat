@@ -1,11 +1,7 @@
 import { AxiosError } from "axios";
 import { useErrorStore } from "./errorStore";
 
-/**
- * Преобразует ошибку API (AxiosError или Error) в текст сообщения,
- * добавляет в errorStore (чтобы показать тост) и возвращает строку.
- * Используется в api interceptor и может вызываться вручную при catch.
- */
+
 export function handleApiError(error: unknown): string {
   let message = "Произошла ошибка";
 

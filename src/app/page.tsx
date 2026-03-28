@@ -28,7 +28,7 @@ export default function HomePage() {
     <>
       <Header />
       <main className="page-container" style={{ minHeight: "2500px" }}>
-        {/* Первая часть блоков */}
+        {}
         <section className={styles.heroLogo}>
           <div className={styles.heroLogoAnimation}>
             <LogoAnimation animate />
@@ -60,7 +60,7 @@ export default function HomePage() {
         <CasesSlider />
         <CasesGrid />
 
-        {/* Вторая часть блоков (из версии коллеги) */}
+        {}
         <RunningLineCases />
         <WorkStages />
         <HeroImage />

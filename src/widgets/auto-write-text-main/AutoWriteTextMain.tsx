@@ -5,7 +5,7 @@ import classNames from "classnames";
 import styles from "./AutoWriteTextMain.module.scss";
 
 const mainText =
-  "ㅤㅤㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации ㅤㅤв Минцифры и передачи в инхауз. ";
+  "ㅤㅤㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
 const accentPhrases = ["Без технического мусора. С чистым \n кодом и живой документацией."];
 
 export const AutoWriteTextMain: React.FC = () => {
@@ -52,12 +52,12 @@ export const AutoWriteTextMain: React.FC = () => {
           {mainText}
 
           <span className={styles.accentText}>
-            {/* Левая палочка (теперь внутри текста для обтекания) */}
+            {}
             <span className={classNames(styles.stick, styles.stickLeft)} />
 
             {displayedText}
 
-            {/* Правая палочка */}
+            {}
             <span className={classNames(styles.stick, styles.stickRight)} />
           </span>
         </h1>

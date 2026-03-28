@@ -2,6 +2,7 @@
   position: fixed;
   inset: 0;
   background: rgba(24, 25, 26, 0.8);
+  -webkit-backdrop-filter: blur(4px);
   backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
@@ -132,7 +133,6 @@
   resize: none;
 }
 
-// Бюджет
 .budgetSection {
   display: flex;
   flex-direction: column;
@@ -200,7 +200,6 @@
   }
 }
 
-// Чекбокс согласия
 .consentWrapper {
   display: flex;
   flex-direction: column;
@@ -319,7 +318,6 @@
   }
 }
 
-// Адаптивность для мобильных
 @media (max-width: 768px) {
   .overlay {
     padding: 20px;

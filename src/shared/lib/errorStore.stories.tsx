@@ -6,7 +6,7 @@ export default {
   title: "Shared/Lib/errorStore",
 };
 
-// кнопки чтобы вручную добавить ошибку в store
+
 function ErrorStoreDemo() {
   const addError = useErrorStore((s) => s.addError);
 

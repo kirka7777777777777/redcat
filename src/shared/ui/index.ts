@@ -1,4 +1,4 @@
-export { ArrowRightIcon, CloseIcon } from "./icons";
+export { ArrowRightIcon, BurgerIcon, CloseIcon } from "./icons";
 export { Button } from "./Button";
 export { LogoAnimation } from "./LogoAnimation";
 export { ErrorBoundary } from "./ErrorBoundary";

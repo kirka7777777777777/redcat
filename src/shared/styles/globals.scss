@@ -5,6 +5,14 @@ body {
   scroll-behavior: smooth;
 }
 
+// Ограничение максимальной ширины Full HD (1920px)
+
+body {
+  max-width: 1920px;
+  margin: 0 auto;
+  background-color: var(--bg-primary, #ffffff);
+}
+
 * {
   box-sizing: border-box;
 }
@@ -73,7 +81,7 @@ body {
   font-display: swap;
 }
 
-//ГЛОБАЛЬНЫЕ CSS ПЕРЕМЕННЫЕ
+
 
 :root {
   --bg-primary: #ffffff;
@@ -315,7 +323,7 @@ body {
   margin-bottom: var(--text-card-title-paragraph-spacing);
 }
 
-// Tablet классы
+
 .tablet-heading-hero {
   font-family: var(--tablet-heading-hero-font);
   font-weight: var(--tablet-heading-hero-weight);
@@ -466,7 +474,7 @@ body {
   font-display: swap;
 }
 
-//ГЛОБАЛЬНЫЕ CSS ПЕРЕМЕННЫЕ
+
 
 :root {
   --bg-primary: #ffffff;
@@ -948,7 +956,7 @@ a {
   background-color: var(--surface-contrast);
 }
 
-// Отступы
+
 .mt-1 {
   margin-top: 8px;
 }

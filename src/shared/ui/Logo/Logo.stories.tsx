@@ -42,7 +42,7 @@ export const IconOnly: Story = {
   },
 };
 
-// Логотип со ссылкой
+
 export const WithLink: Story = {
   args: {
     src: logoImg,

@@ -7,7 +7,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 22px;
   align-items: start;
 }
@@ -19,11 +19,11 @@
 }
 
 .small {
-  grid-column: span 2;
+  grid-column: span 4; // 3 маленьких = 12 колонок (4*3)
 }
 
 .large {
-  grid-column: span 3;
+  grid-column: span 6; // 2 больших = 12 колонок (6*2)
 }
 
 .preview {
@@ -35,14 +35,42 @@
 
 .previewSmall {
   aspect-ratio: 4 / 3;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 4 / 3) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 75%; // 3/4 = 0.75
+    }
+  }
 }
 
 .previewLarge {
   aspect-ratio: 16 / 10;
+
+  // Фолбэк для браузеров без поддержки aspect-ratio
+  @supports not (aspect-ratio: 16 / 10) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 62.5%; // 10/16 = 0.625
+    }
+  }
 }
 
 .previewImage {
   object-fit: cover;
+
+  // Фолбэк для браузеров без поддержки object-fit
+  @supports not (object-fit: cover) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 100%;
+    min-height: 100%;
+  }
 }
 
 .previewPlaceholder {
@@ -57,7 +85,7 @@
   left: 16px;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 6px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.7);
@@ -67,14 +95,11 @@
 }
 
 .badgeIcon {
-  width: 18px;
-  height: 18px;
-  border-radius: 6px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(0, 0, 0, 0.08);
-  color: rgba(0, 0, 0, 0.85);
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  /* Конвертируем иконку в accent-primary (#e92d0a) */
+  filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
 }
 
 .badgeText {
@@ -139,4 +164,3 @@
     grid-column: span 1;
   }
 }
-

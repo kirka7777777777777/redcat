@@ -1,120 +1,170 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import classNames from "classnames";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
+import Link from "next/link";
 import styles from "./CasesGrid.module.scss";
 
-type CaseSize = "small" | "large";
+import { getCases } from "@/entities/cases";
+import type { Case } from "@/entities/cases";
+import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
 
-type CaseItem = {
+type CaseCardSize = "small" | "large";
+
+interface CaseCard {
   id: string;
+  slug: string;
   badge: string;
-  meta: string;
+  badgeIcon: string | null;
+  services: string;
   title: string;
-  size: CaseSize;
-  imageSrc?: string | StaticImageData;
-};
-
-const CASES: CaseItem[] = [
-  {
-    id: "lab",
-    badge: "Гражданин науки",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Система управления лабораторным оборудованием",
-    size: "small",
-    imageSrc: "/cases/case-1.png",
-  },
-  {
-    id: "lms",
-    badge: "Зарегистрируем в Минцифры",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "LMS для регистрации образцов",
-    size: "small",
-    imageSrc: "/cases/case-2.png",
-  },
-  {
-    id: "portal",
-    badge: "Сложная разработка",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Портал заявок на лабораторные услуги",
-    size: "small",
-    imageSrc: "/cases/case-3.png",
-  },
-  {
-    id: "lab2",
-    badge: "Сложная разработка",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Система управления лабораторным оборудованием",
-    size: "large",
-    imageSrc: "/cases/case-4.png",
-  },
-  {
-    id: "service",
-    badge: "Проверки и наказы",
-    meta: "ЛИЧНЫЙ КАБИНЕТ • ИНТЕГРАЦИЯ ПО API • ДИЗАЙН ИНТЕРФЕЙСА",
-    title: "Сервис калибровки и поверки приборов",
-    size: "large",
-    imageSrc: "/cases/case-5.png",
-  },
-];
-
-function BadgeIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-      <path
-        d="M7 1.6c.2 0 .4.1.6.2l1.2 1c.2.2.6.3.9.2l1.4-.3c.5-.1.9.2 1 .7l.1 1.4c0 .3.2.6.5.8l1.1.9c.4.3.4.9 0 1.2l-1.1.9c-.2.2-.4.5-.5.8l-.1 1.4c0 .5-.5.8-1 .7l-1.4-.3c-.3-.1-.6 0-.9.2l-1.2 1c-.4.3-.8.3-1.2 0l-1.2-1c-.2-.2-.6-.3-.9-.2l-1.4.3c-.5.1-.9-.2-1-.7l-.1-1.4c0-.3-.2-.6-.5-.8l-1.1-.9c-.4-.3-.4-.9 0-1.2l1.1-.9c.2-.2.4-.5.5-.8l.1-1.4c0-.5.5-.8 1-.7l1.4.3c.3.1.6 0 .9-.2l1.2-1c.2-.2.4-.2.6-.2Z"
-        fill="currentColor"
-        opacity="0.9"
-      />
-    </svg>
-  );
+  size: CaseCardSize;
+  imageSrc: string;
 }
 
-type CasesGridProps = {
-  className?: string;
-  items?: CaseItem[];
-};
+/**
+ * Получить изображение кейса
+ */
+function getCaseImage(caseItem: Case): string {
+  const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
 
-export function CasesGrid({ className, items = CASES }: CasesGridProps) {
+  if (caseItem.videoPreview) {
+    const cleanPath = caseItem.videoPreview.startsWith("/")
+      ? caseItem.videoPreview
+      : `/${caseItem.videoPreview}`;
+    return `${API_HOST}/storage${cleanPath}`;
+  }
+
+  return "/cases/placeholder.png";
+}
+
+/**
+ * Получить услуги кейса в виде строки
+ */
+function getCaseServices(caseItem: Case): string {
+  if (!caseItem.services || caseItem.services.length === 0) {
+    return "РАЗРАБОТКА";
+  }
+  return caseItem.services.map((s) => s.name.toUpperCase()).join(" • ");
+}
+
+interface CasesGridProps {
+  className?: string;
+  filters?: {
+    tags?: number[];
+    businessStatus?: number;
+    sortBy?: "new" | null;
+  };
+}
+
+export function CasesGrid({ className, filters }: CasesGridProps) {
+  const [items, setItems] = useState<CaseCard[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const cases = await getCases({
+          status: "published",
+          tags: filters?.tags,
+          businessStatus: filters?.businessStatus,
+        });
+
+        // Сортировка: новые кейсы (по умолчанию последние)
+        let sortedCases = [...cases];
+        if (filters?.sortBy === "new") {
+          // Сортируем по дате создания (новые сверху)
+          sortedCases.sort(
+            (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+          );
+        }
+
+        // Берём только первые 10 кейсов (для страницы /cases)
+        const limitedCases = sortedCases.slice(0, 10);
+
+        const transformed: CaseCard[] = limitedCases.map((caseItem, index) => {
+          // Паттерн: 2 больших, 3 маленьких, 2 больших, 3 маленьких...
+          // Индексы 0,1 - большие, 2,3,4 - маленькие, 5,6 - большие, 7,8,9 - маленькие
+          const positionInPattern = index % 5;
+          const size: CaseCardSize = positionInPattern < 2 ? "large" : "small";
+
+          return {
+            id: String(caseItem.id),
+            slug: caseItem.slug,
+            badge: caseItem.businessStatus?.name || "Кейс",
+            badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
+            services: getCaseServices(caseItem),
+            title: caseItem.name,
+            size,
+            imageSrc: getCaseImage(caseItem),
+          };
+        });
+
+        setItems(transformed);
+      } catch (err) {
+        const errorMessage = err instanceof Error ? err.message : "Ошибка при загрузке кейсов";
+        setError(errorMessage);
+        console.error(errorMessage, err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [filters]);
+
+  if (loading) {
+    return (
+      <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>Загрузка кейсов...</div>
+    );
+  }
+
+  if (error) {
+    return <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>{error}</div>;
+  }
+
   return (
     <section className={classNames(styles.root, className)}>
       <div className={styles.grid}>
         {items.map((item) => (
-          <article
+          <Link
             key={item.id}
+            href={`/cases/${item.slug}`}
             className={classNames(styles.card, item.size === "small" ? styles.small : styles.large)}
           >
-            <div className={classNames(styles.preview, item.size === "small" ? styles.previewSmall : styles.previewLarge)}>
-              {item.imageSrc ? (
-                <Image
-                  src={item.imageSrc}
-                  alt=""
-                  fill
-                  sizes={item.size === "small" ? "(max-width: 900px) 100vw, 560px" : "(max-width: 900px) 100vw, 900px"}
-                  className={styles.previewImage}
-                  priority={false}
-                />
-              ) : (
-                <div className={styles.previewPlaceholder} />
+            <div
+              className={classNames(
+                styles.preview,
+                item.size === "small" ? styles.previewSmall : styles.previewLarge
               )}
+            >
+              <Image
+                src={item.imageSrc}
+                alt={item.title}
+                fill
+                className={styles.previewImage}
+                unoptimized
+              />
 
               <div className={styles.badge}>
-                <span className={styles.badgeIcon}>
-                  <BadgeIcon />
-                </span>
+                {item.badgeIcon && <img src={item.badgeIcon} alt="" className={styles.badgeIcon} />}
                 <span className={styles.badgeText}>{item.badge}</span>
               </div>
 
               <div className={styles.meta} aria-hidden="true">
-                {item.meta}
+                {item.services}
               </div>
             </div>
 
             <div className={classNames(styles.title, "text-body")}>{item.title}</div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>
   );
 }
-

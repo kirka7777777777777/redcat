@@ -6,12 +6,25 @@ const meta: Meta<typeof CasesGrid> = {
   component: CasesGrid,
   parameters: {
     layout: "fullscreen",
+    docs: {
+      description: {
+        component: "Сетка кейсов для отображения последних проектов компании",
+      },
+    },
   },
-};
+  tags: ["autodocs"],
+} satisfies Meta<typeof CasesGrid>;
 
 export default meta;
 
-type Story = StoryObj<typeof CasesGrid>;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {};
-
+export const Default: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story: "Сетка кейсов по умолчанию с последними проектами",
+      },
+    },
+  },
+};

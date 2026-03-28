@@ -1,7 +1,7 @@
 import React from "react";
 import styles from "./HeroText.module.scss";
 
-const HeroText: React.FC = () => {
+export const HeroText: React.FC = () => {
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>

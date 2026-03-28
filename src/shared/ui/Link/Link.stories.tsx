@@ -37,7 +37,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-// Базовая ссылка
+
 export const Default: Story = {
   args: {
     children: "Обычная ссылка",
@@ -52,7 +52,7 @@ export const Default: Story = {
   },
 };
 
-// Навигационная ссылка (для меню)
+
 export const Nav: Story = {
   args: {
     variant: "nav",
@@ -68,7 +68,7 @@ export const Nav: Story = {
   },
 };
 
-// Активная навигационная ссылка
+
 export const NavActive: Story = {
   args: {
     variant: "nav",
@@ -85,7 +85,7 @@ export const NavActive: Story = {
   },
 };
 
-// Ссылка для футера
+
 export const Footer: Story = {
   args: {
     variant: "footer",

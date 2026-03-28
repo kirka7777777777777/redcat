@@ -3,13 +3,18 @@
   padding-top: 100px;
   margin-bottom: -330px;
   background: var(--bg-primary);
+
+  // Адаптив для планшетов 640-1200px
+  @media (max-width: 1200px) and (min-width: 640px) {
+    margin-bottom: -200px; // Увеличиваем отступ до footer
+  }
 }
 
 .footerNoPadding {
   // Стили для footer без отступов (если потребуется)
 }
 
-// Отступ снизу для discuss-form
+
 .discussForm {
   margin-bottom: 50px;
 }
