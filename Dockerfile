@@ -1,5 +1,8 @@
 # ---------- build stage ----------
 FROM node:24.12.0-alpine AS build
+
+ARG NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
+
 WORKDIR /app
 
 # зависимости (кеш)
