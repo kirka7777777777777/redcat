@@ -1,6 +1,6 @@
 "use client";
 
-import { Header, Footer, Advantages } from "@/widgets";
+import { Header, Footer } from "@/widgets";
 import { DiscussForm } from "@/widgets/discuss-form";
 import { ServiceText } from "@/features";
 import { ServicesGrid } from "@/widgets/services-grid/ServicesGrid";

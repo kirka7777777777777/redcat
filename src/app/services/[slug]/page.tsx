@@ -4,7 +4,6 @@ import { DiscussForm } from "@/widgets/discuss-form";
 import { ServiceSidebar } from "@/widgets/service-sidebar/ServiceSidebar";
 import { ServiceLogo } from "@/widgets/service-logo/ServiceLogo";
 import { ArrowRightIcon } from "@/shared/ui";
-export { ServicesGrid } from "@/widgets/services-grid/ServicesGrid";
 import styles from "./page.module.scss";
 
 interface ServiceData {
@@ -19,7 +18,7 @@ interface ServiceData {
 }
 
 const MOCK_SERVICES: Record<string, ServiceData> = {
-  "razrabotka": {
+  razrabotka: {
     id: "1",
     slug: "razrabotka",
     title: "Разработка",
@@ -39,11 +38,13 @@ const MOCK_SERVICES: Record<string, ServiceData> = {
         "низкая прозрачность доступа и ответственности → риски несанкционированного использования приборов и несоответствия требованиям traceability;",
         "внеплановые простои оборудования достигают 20–40% рабочего времени, а затраты на срочный ремонт и повторные поверки растут экспоненциально.",
       ],
-      conclusion: "В итоге лаборатория теряет время, деньги, доверие заказчиков и находится в постоянном стрессе перед проверками.",
+      conclusion:
+        "В итоге лаборатория теряет время, деньги, доверие заказчиков и находится в постоянном стрессе перед проверками.",
     },
     process: {
       title: "Процесс работы",
-      introText: "Мы создали современную веб-платформу (доступна с ПК и планшетов/телефонов в лаборатории), которая закрывает все выявленные боли:",
+      introText:
+        "Мы создали современную веб-платформу (доступна с ПК и планшетов/телефонов в лаборатории), которая закрывает все выявленные боли:",
       features: [
         "Единый цифровой реестр оборудования — каждый прибор имеет электронный паспорт с метрологическими характеристиками, фото, сканами сертификатов, историей поверок/калибровок/ ремонтов и наработкой;",
         "Автоматическое планирование и напоминания — система сама строит годовой график ТО / поверок / калибровок, отправляет уведомления ответственным и руководителю за 30 / 14 / 7 / 3 / 1 день;",
@@ -62,7 +63,7 @@ const MOCK_SERVICES: Record<string, ServiceData> = {
       process: "https://placehold.co/1200x600/f5f5f5/666?text=iPhone+Mockup+Large",
     },
   },
-  "design": {
+  design: {
     id: "2",
     slug: "design",
     title: "Дизайн",
@@ -178,7 +179,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <p className={styles.sectionIntro}>{service.approach.introText}</p>
                 <ul className={styles.bulletList}>
                   {service.approach.points.map((point, index) => (
-                    <li key={index} className={styles.bulletItem}>{point}</li>
+                    <li key={index} className={styles.bulletItem}>
+                      {point}
+                    </li>
                   ))}
                 </ul>
                 <p className={styles.sectionConclusion}>{service.approach.conclusion}</p>
@@ -237,7 +240,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <span className={styles.serviceTag}>СТРАТЕГИЯ</span>
                 </div>
                 <p className={styles.serviceDescription}>
-                  Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле.
+                  Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и
+                  издательском деле.
                 </p>
                 <a href="/services/design" className={styles.serviceLink}>
                   подробнее <ArrowRightIcon size={16} />
@@ -259,7 +263,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   <span className={styles.serviceTag}>СТРАТЕГИЯ</span>
                 </div>
                 <p className={styles.serviceDescription}>
-                  Текст бессмысленный и не несет никакого конкретного смысла, позволяя дизайнерам сосредоточиться.
+                  Текст бессмысленный и не несет никакого конкретного смысла, позволяя дизайнерам
+                  сосредоточиться.
                 </p>
                 <a href="/services/research" className={styles.serviceLink}>
                   подробнее <ArrowRightIcon size={16} />
