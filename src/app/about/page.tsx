@@ -1,7 +1,10 @@
 "use client";
-
-import { Header, Footer } from "@/widgets";
 import styles from "./page.module.scss";
+import { DisciplineCards } from '@/widgets/discipline-cards/DisciplineCards';
+import { QuoteBlock } from "@/features/quote-block/QuoteBlock";
+import { AboutInfo } from "@/features/about-info/AboutInfo";
+import { Header, Footer, DiscussForm } from "@/widgets";
+import { PracticeCards } from "@/widgets/practice-cards/PracticeCards";
 
 const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
   src,
@@ -44,7 +47,7 @@ const FlowerAvatarStroke: React.FC<{
   alt?: string;
   stroke?: string;
   strokeWidth?: number;
-}> = ({ src, size = 196, alt = "", stroke = "#D32808", strokeWidth = 8 }) => {
+}> = ({ src, size = 196, alt = "", stroke = "#ffffff", strokeWidth = 8 }) => {
   const clipId = "flower-irina";
 
   const d =
@@ -93,30 +96,51 @@ export default function AboutPage() {
       <main className={styles.aboutMain}>
         <div className={styles.aboutBlock}>
           <h1 className={styles.aboutBlock__title}>О REDCAT</h1>
+          
+          {/* Подзаголовок разбит на две строки */}
           <p className={styles.aboutBlock__subtitle}>
-            Или как рыжий кот научил нас строить бизнес, который остаётся.
+            Или как рыжий кот научил нас<br />
+            строить бизнес, который остаётся.
           </p>
 
+          {/* Аватары вплотную друг к другу */}
           <div className={styles.flowerWrapper}>
-            <FlowerAvatar src="/images/cat_flow.png" size={180} alt="REDCAT story" />
+            <FlowerAvatar src="/images/cat_flow.png" size={200} alt="REDCAT story" />
           </div>
 
           <div className={styles.flowerWrapperSecond}>
             <FlowerAvatarStroke
               src="/images/Irina.png"
               size={196}
-              alt="Irina"
+              alt="Ирина"
               stroke="#ffffff"
               strokeWidth={8}
             />
           </div>
 
           <p className={styles.aboutBlock__text}>
-            У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». Я
-            восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. Я
-            даже начала в шутку говорить: «Это заслуга кота».
+            У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». 
+            Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. 
+            Я даже начала в шутку говорить: «Это заслуга кота».
           </p>
+
+          <p className={styles.aboutBlock__textSecond}> 
+            Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового. 
+            Того, кто будет помогать не только мне, но и моим клиентам строить продукты, 
+            которые приносят стабильный рост, а не краткосрочную вспышку.
+          </p>
+          
         </div>
+        <DisciplineCards />
+        <QuoteBlock />
+        <AboutInfo />
+        <PracticeCards />
+        <div className={styles.aboutFormWrapper}>
+  <DiscussForm
+    heading="Первый шаг — за вами"
+    subheading="Второй — за нами. Ответим в течение 24 часов."
+  />
+</div>
       </main>
       <Footer className={styles.footerNoPadding} />
     </>

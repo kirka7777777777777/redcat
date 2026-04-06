@@ -1,0 +1,232 @@
+.disciplineSection {
+  width: 1761px;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 20px 100px;
+  background: var(--bg-primary);
+  position: relative;
+  z-index: 2;
+
+  @media (max-width: 1200px) {
+    padding: 0 48px 60px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 0 20px 40px;
+  }
+}
+
+.container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 69.33px;
+  line-height: 150%;
+  letter-spacing: -2%;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+
+  @media (max-width: 1200px) {
+    font-size: 52px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 42px;
+  }
+}
+
+.subtitle {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 34.67px;
+  line-height: 150%;
+  letter-spacing: -2%;
+  text-align: center;
+  color: var(--text-body);
+  margin: 20px 0 80px;
+
+  @media (max-width: 1200px) {
+    font-size: 26px;
+    margin: 16px 0 60px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 22px;
+    margin: 12px 0 40px;
+  }
+}
+
+.cards {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+
+  @media (max-width: 1200px) {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+}
+
+.card {
+  width: 582px;
+  height: 400px;
+  border-radius: 16px;
+  background-color: #f5f5f5;
+  padding: 120px 32px 32px 32px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.7s ease;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e92d0a;
+
+    .cardDecorationLeft,
+    .cardDecorationRight,
+    .cardDecorationLeftFlipped,
+    .cardDecorationRightFlipped,
+    .cardDecorationLeftReverse,
+    .cardDecorationRightReverse {
+      background-color: #d32808; // 🔴 Тёмно-красный при наведении
+    }
+
+    .cardMainText,
+    .cardSecondaryText {
+      color: #ffffff;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    width: 100%;
+    max-width: 582px;
+    height: auto;
+    min-height: 200px;
+    padding: 40px 32px 32px 32px;
+  }
+
+  @media (max-width: 768px) {
+    padding: 30px 24px 24px 24px;
+  }
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+}
+
+.cardMainText {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 38px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #000000;
+  margin: 0 0 8px 0;
+  transition: color 0.7s ease;
+
+  @media (max-width: 1200px) {
+    font-size: 42px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+.cardSecondaryText {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-style: normal;
+  font-size: 38px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: var(--text-secondary-on-surface);
+  margin: 0;
+  transition: color 0.7s ease;
+
+  @media (max-width: 1200px) {
+    font-size: 42px;
+  }
+
+  @media (max-width: 768px) {
+    font-size: 32px;
+  }
+}
+
+.cardDecorationLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 291px;
+  height: 400px;
+  background-color: #e8e8e8;
+  border-radius: 0 0 0 1026px;
+  transform: rotate(180deg);
+  z-index: 0;
+  transition: background-color 0.7s ease;
+}
+
+.cardDecorationLeftFlipped {
+  transform: rotate(180deg);
+  border-radius: 0 0 1026px 0;
+}
+
+.cardDecorationRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 291px;
+  height: 400px;
+  background-color: #e8e8e8;
+  border-radius: 0 0 1026px 0px;
+  transform: rotate(180deg);
+  z-index: 0;
+  transition: background-color 0.7s ease;
+}
+
+.cardDecorationRightFlipped {
+  transform: rotate(180deg);
+  border-radius: 0 0 1026px 0;
+}
+
+.cardDecorationLeftReverse {
+  transform: rotate(180deg);
+  border-radius: 0 0 0 1026px;
+}
+
+.cardDecorationRightReverse {
+  transform: rotate(180deg);
+  border-radius: 0 0 0 1026px;
+}
+
+/* Адаптив */
+@media (max-width: 1200px) {
+  .disciplineSection {
+    padding: 0 48px 60px;
+  }
+
+  .card {
+    min-height: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .disciplineSection {
+    padding: 0 20px 40px;
+  }
+}

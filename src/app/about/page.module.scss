@@ -1,32 +1,26 @@
 .aboutMain {
   min-height: 100vh;
   padding-top: 100px;
-  margin-bottom: -330px;
+  margin-bottom: 0;
   background: var(--bg-primary);
-  display: flex;
-  justify-content: center;
-
-  // Адаптив для планшетов 640-1200px
-  @media (max-width: 1200px) and (min-width: 640px) {
-    margin-bottom: -200px;
-    padding: 100px 20px;
-  }
+  // 🔴 УБРАЛ display: flex - он ломает позиционирование
 }
 
 .aboutBlock {
   width: 2348px;
-  height: 776px;
   max-width: 100%;
   position: relative;
   border-radius: 16px;
   padding: 80px;
-  overflow: hidden;
+  padding-bottom: 400px; // 🔴 Добавил отступ снизу чтобы контент не наезжал
+  overflow: visible;
+  margin-bottom: 100px; // 🔴 Добавил отступ до DisciplineCards
 
   @media (max-width: 1200px) and (min-width: 640px) {
     width: 100%;
-    height: auto;
-    min-height: 776px;
     padding: 60px 40px;
+    padding-bottom: 150px;
+    margin-bottom: 60px;
   }
 }
 
@@ -49,57 +43,59 @@
 .aboutBlock__subtitle {
   font-family: var(--font-inter);
   font-weight: 400;
-  font-size: 34.67px;
+  font-size: 26px;
   line-height: 150%;
   letter-spacing: -2%;
   color: var(--text-body);
   margin: 0;
   margin-top: 20px;
-  max-width: 900px;
+  margin-bottom: 100px; // 🔴 Добавил отступ снизу
+  max-width: 600px;
   position: relative;
   z-index: 2;
 
   @media (max-width: 1200px) and (min-width: 640px) {
-    font-size: 24px;
+    font-size: 22px;
     margin-top: 16px;
+    margin-bottom: 60px;
   }
 }
 
 .footerNoPadding {
-  // Стили для footer без отступов (если потребуется)
+  // Стили для footer без отступов
 }
 
 .flowerWrapper {
   position: absolute;
-  bottom: 80px;
+  bottom: 130px;
   left: 80px;
   z-index: 2;
 }
 
 .flowerWrapperSecond {
   position: absolute;
-  bottom: 80px;
-  left: calc(80px + 130px);
+  bottom: 130px;
+  left: calc(80px + 150px);
   z-index: 2;
 }
 
 .aboutBlock__text {
   font-family: var(--font-manrope);
   font-weight: 500;
-  font-size: 34.67px;
+  font-size: 26px;
   line-height: 150%;
   letter-spacing: 0;
   color: #000000;
   margin: 0;
   position: absolute;
-  top: 400px;
-  left: 785.33px;
+  top: 380px;
+  left: 550px;
   width: 1561.33px;
-  height: 156px;
+  height: auto;
   z-index: 2;
 
   @media (max-width: 1200px) and (min-width: 640px) {
-    font-size: 24px;
+    font-size: 22px;
     position: relative;
     top: auto;
     left: auto;
@@ -108,4 +104,60 @@
     margin-top: 40px;
     max-width: 100%;
   }
+}
+
+.aboutBlock__textSecond {
+  font-family: var(--font-manrope);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 150%;
+  letter-spacing: 0;
+  color: #000000;
+  margin: 0;
+  margin-top: 24px;
+  position: absolute;
+  top: 560px;
+  left: 550px;
+  width: 1561.33px;
+  height: auto;
+  z-index: 2;
+
+  @media (max-width: 1200px) and (min-width: 640px) {
+    font-size: 22px;
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin-top: 24px;
+    max-width: 100%;
+  }
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 640px) {
+  .flowerWrapper,
+  .flowerWrapperSecond {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    display: inline-block;
+  }
+
+  .flowerWrapperSecond {
+    margin-left: -40px;
+  }
+
+  .aboutBlock__text,
+  .aboutBlock__textSecond {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    margin-top: 40px;
+  }
+}
+.aboutFormWrapper {
+  // 🔴 Твои отступы ТОЛЬКО для страницы /about
+  margin: 150px 0 0 0;
+  padding: 0;
 }

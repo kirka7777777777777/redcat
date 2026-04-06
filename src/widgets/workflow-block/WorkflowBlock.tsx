@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import styles from './WorkflowBlock.module.scss';
-import conveyorImage from '@/shared/assets/images/redcat-factory.svg?url';
-import tabletAnalytics from '@/shared/assets/images/analytics.svg?url';
-import tabletArchitecture from '@/shared/assets/images/architecture.svg?url';
-import tabletDocumentation from '@/shared/assets/images/documentation.svg?url';
-import tabletDevelopment from '@/shared/assets/images/development.svg?url';
-import tabletTransfer from '@/shared/assets/images/transfer.svg?url';
+import { useState, Fragment } from "react"; // 🔴 Добавили Fragment
+import styles from "./WorkflowBlock.module.scss";
+import conveyorImage from "@/shared/assets/images/redcat-factory.svg?url";
+import tabletAnalytics from "@/shared/assets/images/analytics.svg?url";
+import tabletArchitecture from "@/shared/assets/images/architecture.svg?url";
+import tabletDocumentation from "@/shared/assets/images/documentation.svg?url";
+import tabletDevelopment from "@/shared/assets/images/development.svg?url";
+import tabletTransfer from "@/shared/assets/images/transfer.svg?url";
 
 const stages = [
-  { id: 'analytics', label: 'Анализ', icon: tabletAnalytics },
-  { id: 'architecture', label: 'Архитектура', icon: tabletArchitecture },
-  { id: 'documentation', label: 'Документация', icon: tabletDocumentation },
-  { id: 'development', label: 'Разработка', icon: tabletDevelopment },
-  { id: 'transfer', label: 'Передача', icon: tabletTransfer },
+  { id: "analytics", label: "Анализ", icon: tabletAnalytics },
+  { id: "architecture", label: "Архитектура", icon: tabletArchitecture },
+  { id: "documentation", label: "Документация", icon: tabletDocumentation },
+  { id: "development", label: "Разработка", icon: tabletDevelopment },
+  { id: "transfer", label: "Передача", icon: tabletTransfer },
 ];
 
 const tabletPositions: Record<string, number> = {
@@ -25,29 +25,34 @@ const tabletPositions: Record<string, number> = {
   transfer: 79,
 };
 
-
-const glowPositions: Record<string, { left: string; bottom: string }> = {
-  analytics: { left: '5%', bottom: '22%' },      
-  architecture: { left: '22%', bottom: '25%' },  
-  documentation: { left: '39%', bottom: '23%' }, 
-  development: { left: '56%', bottom: '25%' },   
-  transfer: { left: '80%', bottom: '22%' },      
+const glowPositions: Record<string, { left: string; bottom: string; width: string; height: string }> = {
+  analytics: { left: "4%", bottom: "50%", width: "20%", height: "40%" },  
+  architecture: { left: "22%", bottom: "50%", width: "20%", height: "40%" }, 
+  documentation: { left: "40.5%", bottom: "50%", width: "20%", height: "40%" }, 
+  development: { left: "60%", bottom: "50%", width: "17%", height: "40%" }, 
+  transfer: { left: "81%", bottom: "20%", width: "14%", height: "25%" }, 
 };
 
-const stageOrder = ['analytics', 'architecture', 'documentation', 'development', 'transfer'];
+
+const stageOrder = ["analytics", "architecture", "documentation", "development", "transfer"];
 
 export const WorkflowBlock = () => {
   const [activeStage, setActiveStage] = useState<string | null>(null);
 
   const getDescription = (id: string) => {
     const descriptions: Record<string, string> = {
-      analytics: 'Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.',
-      architecture: 'Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.',
-      documentation: 'Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.',
-      development: 'Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.',
-      transfer: 'Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.',
+      analytics:
+        "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
+      architecture:
+        "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
+      documentation:
+        "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
+      development:
+        "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
+      transfer:
+        "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
     };
-    return descriptions[id] || 'Описание отсутствует.';
+    return descriptions[id] || "Описание отсутствует.";
   };
 
   return (
@@ -55,13 +60,13 @@ export const WorkflowBlock = () => {
       <div className={styles.container}>
         <h2 className={styles.title}>Цикл работы в REDCAT</h2>
 
-        {}
+        {/* Этапы со стрелками */}
         <div className={styles.stages}>
           {stages.map((stage, index) => (
-            <>
+            // 🔴 ИСПРАВЛЕНИЕ: Fragment с key вместо <>
+            <Fragment key={stage.id}>
               <button
-                key={stage.id}
-                className={`${styles.stage} ${activeStage === stage.id ? styles.active : ''}`}
+                className={`${styles.stage} ${activeStage === stage.id ? styles.active : ""}`}
                 onMouseEnter={() => setActiveStage(stage.id)}
                 onMouseLeave={() => setActiveStage(null)}
               >
@@ -74,35 +79,37 @@ export const WorkflowBlock = () => {
                   </svg>
                 </div>
               )}
-            </>
+            </Fragment>
           ))}
         </div>
 
-        {}
+        {/* Конвейер */}
         <div className={styles.conveyor}>
           <img src={conveyorImage} alt="Конвейер" className={styles.conveyorImage} />
 
-          {}
+          {/* Свечение под платформами (блоками) */}
           {stageOrder.map((stageId) => (
             <div
               key={`glow-${stageId}`}
-              className={`${styles.blockGlow} ${activeStage === stageId ? styles.active : ''}`}
-              style={{ 
+              className={`${styles.blockGlow} ${activeStage === stageId ? styles.active : ""}`}
+              style={{
                 left: glowPositions[stageId].left,
                 bottom: glowPositions[stageId].bottom,
+                width: glowPositions[stageId].width,
+                height: glowPositions[stageId].height,
               }}
             />
           ))}
 
-          {}
+          {/* Планшеты на конвейере */}
           {stageOrder.map((stageId) => {
-            const stage = stages.find(s => s.id === stageId);
+            const stage = stages.find((s) => s.id === stageId);
             if (!stage) return null;
-            
+
             return (
               <div
-                key={stage.id}
-                className={`${styles.tabletWrapper} ${activeStage === stage.id ? styles.activeTablet : ''}`}
+                key={`tablet-${stage.id}`}
+                className={`${styles.tabletWrapper} ${activeStage === stage.id ? styles.activeTablet : ""}`}
                 style={{ left: `${tabletPositions[stage.id]}%` }}
               >
                 <img src={stage.icon} alt={stage.label} className={styles.tabletIcon} />
@@ -111,7 +118,7 @@ export const WorkflowBlock = () => {
           })}
         </div>
 
-        {}
+        {/* Информационный блок в стиле bubble */}
         {activeStage && (
           <div
             className={styles.infoBox}
