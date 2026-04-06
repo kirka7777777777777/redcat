@@ -6,10 +6,14 @@
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1920px;
   margin: 0 auto;
-  padding: 0 40px;
+  padding: 0 80px;
   position: relative;
+
+  @media (max-width: 1200px) {
+    padding: 0 40px;
+  }
 
   @media (max-width: 768px) {
     padding: 0 20px;
@@ -24,7 +28,7 @@
   letter-spacing: -0.02em;
   color: var(--accent-primary);
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 60px;
 
   @media (max-width: 1024px) {
     font-size: 42px;
@@ -32,6 +36,7 @@
 
   @media (max-width: 768px) {
     font-size: 32px;
+    margin-bottom: 40px;
   }
 }
 
@@ -39,7 +44,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 40px;
+  margin-bottom: 100px; // 🔴 Увеличил с 60px до 100px (больше отступ)
   flex-wrap: wrap;
   gap: 0;
 
@@ -47,6 +52,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
+    margin-bottom: 60px; // 🔴 На мобильных тоже увеличил
   }
 }
 
@@ -84,7 +90,6 @@
   }
 }
 
-// 🔴 Стрелки между заголовками - красные
 .arrow {
   width: 32px;
   height: 32px;
@@ -117,21 +122,13 @@
 .conveyor {
   position: relative;
   width: 100%;
-  margin: 60px 0 40px;
+  margin: 60px 0 80px; // 🔴 Отступ конвейера (можно увеличить первое значение)
   aspect-ratio: 1921 / 535;
   border-radius: 16px;
   transition: all 0.3s ease;
-  background-color: white;
+  background-color: transparent;
   overflow: visible;
-
-  // Фолбэк для браузеров без поддержки aspect-ratio
-  @supports not (aspect-ratio: 1921 / 535) {
-    &::before {
-      content: "";
-      display: block;
-      padding-top: calc(535 / 1921 * 100%);
-    }
-  }
+  contain: layout style;
 }
 
 .conveyorImage {
@@ -141,39 +138,62 @@
   display: block;
   position: relative;
   z-index: 2;
-
-  // Фолбэк для браузеров без поддержки object-fit
-  @supports not (object-fit: cover) {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    min-width: 100%;
-    min-height: 100%;
-  }
+  pointer-events: none;
 }
 
-// 🔴 Свечение под блоком (радиальный градиент)
+// 🔴 Трапециевидное свечение ПОД платформами (одно, плавное)
 .blockGlow {
   position: absolute;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(
-    circle,
-    rgba(255, 137, 113, 0.8) 0%,
-    rgba(255, 63, 23, 0.5) 40%,
-    rgba(255, 63, 23, 0.2) 60%,
-    transparent 75%
-  );
-  filter: blur(25px);
+  z-index: 1;
   opacity: 0;
   transition: opacity 0.4s ease;
   pointer-events: none;
-  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -15%;
+    left: -10%;
+    width: 120%;
+    height: 130%;
+    background: radial-gradient(
+      ellipse at center bottom,
+      rgba(255, 38, 0, 0.85) 0%,      // 🔴 Очень яркий красный
+      rgba(255, 38, 0, 0.55) 15%,
+      rgba(255, 39, 1, 0.3) 35%,
+      rgba(255, 255, 255, 0.15) 55%,   // 🟡 Тёплый переход к белому
+      rgb(255, 255, 255) 75%,
+      transparent 100%
+    );
+    filter: blur(45px);
+    clip-path: polygon(
+      20% 100%,
+      80% 100%, 
+      95% 15%, 
+      5% 15%
+    );
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -30%;
+    left: -25%;
+    width: 150%;
+    height: 160%;
+    background: radial-gradient(
+      ellipse at center bottom,
+      rgba(255, 255, 255, 0.35) 0%,
+      rgba(255, 255, 255, 0.15) 40%,
+      rgba(233, 45, 10, 0.03) 70%,
+      transparent 100%
+    );
+    filter: blur(70px);
+    opacity: 0.7;
+  }
 
   &.active {
     opacity: 1;
-    animation: glowPulse 2s ease-in-out infinite;
   }
 }
 
@@ -182,7 +202,7 @@
   bottom: 25%;
   width: 7.3%;
   transform: translateX(-50%);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s ease;
   z-index: 3;
 
   &.activeTablet {
@@ -199,14 +219,12 @@
   transition: filter 0.3s ease;
 }
 
-// 🔴 Информационный блок в стиле bubble со стрелочкой СВЕРХУ
 .infoBox {
   position: absolute;
-  bottom: 270px;
+  bottom: 350px;
   transform: translateX(-50%);
   width: 524px;
-  background: rgba(255, 255, 255, 0.98);
-  -webkit-backdrop-filter: blur(30px);
+  background: rgba(245, 245, 245, 0.8);
   backdrop-filter: blur(30px);
   border-radius: 16px;
   padding: 24px 28px;
@@ -214,8 +232,8 @@
   animation: fadeIn 0.3s ease;
   pointer-events: none;
   box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.08),
-    0 0 0 1px rgba(0, 0, 0, 0.04);
+    0 4px 24px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
 
   &::before {
     content: "";
@@ -225,9 +243,9 @@
     transform: translateX(-50%);
     width: 20px;
     height: 20px;
-    background: rgba(255, 255, 255, 0.98);
+    background: rgba(245, 245, 245, 0.8);
     clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.06));
+    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.04));
   }
 
   @media (max-width: 768px) {
@@ -269,18 +287,6 @@
   }
 }
 
-@keyframes glowPulse {
-  0%,
-  100% {
-    opacity: 0.9;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -300,5 +306,56 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 1200px) {
+  .conveyor {
+    margin: 50px 0 70px;
+  }
+  
+  .infoBox {
+    bottom: 320px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .title {
+    font-size: 42px;
+  }
+  
+  .stage {
+    font-size: 22px;
+  }
+  
+  .conveyor {
+    margin: 40px 0 60px;
+  }
+  
+  .infoBox {
+    bottom: 290px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 60px 0;
+  }
+  
+  .title {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  
+  .stages {
+    margin-bottom: 60px;
+  }
+  
+  .conveyor {
+    margin: 30px 0 50px;
+  }
+  
+  .infoBox {
+    bottom: 10px;
   }
 }
