@@ -4,6 +4,7 @@ import { DiscussForm } from "@/widgets/discuss-form";
 import { ServiceSidebar } from "@/widgets/service-sidebar/ServiceSidebar";
 import { ServiceLogo } from "@/widgets/service-logo/ServiceLogo";
 import { ArrowRightIcon } from "@/shared/ui";
+import Link from "next/link";
 import styles from "./page.module.scss";
 
 interface ServiceData {
@@ -117,7 +118,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <main className={styles.servicePage}>
           <div className={styles.container}>
             <h1>Услуга не найдена</h1>
-            <a href="/services">← Вернуться к списку</a>
+            <Link href="/services">← Вернуться к списку</Link>
           </div>
         </main>
         <Footer />
@@ -243,9 +244,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и
                   издательском деле.
                 </p>
-                <a href="/services/design" className={styles.serviceLink}>
+                <Link href="/services/design" className={styles.serviceLink}>
                   подробнее <ArrowRightIcon size={16} />
-                </a>
+                </Link>
               </div>
 
               <div className={styles.serviceCard}>
@@ -266,9 +267,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                   Текст бессмысленный и не несет никакого конкретного смысла, позволяя дизайнерам
                   сосредоточиться.
                 </p>
-                <a href="/services/research" className={styles.serviceLink}>
+                <Link href="/services/research" className={styles.serviceLink}>
                   подробнее <ArrowRightIcon size={16} />
-                </a>
+                </Link>
               </div>
             </div>
           </section>

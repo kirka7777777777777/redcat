@@ -11,11 +11,11 @@ interface FooterProps {
 }
 
 const NAV_LINKS = [
-  { label: "услуги", href: "#услуги" },
-  { label: "кейсы", href: "#кейсы" },
-  { label: "подход", href: "#подход" },
-  { label: "о компании", href: "#о-компании" },
-  { label: "контакты", href: "#контакты" },
+  { label: "услуги", href: "/services" },
+  { label: "кейсы", href: "/cases" },
+  { label: "подход", href: "/approach" },
+  { label: "о компании", href: "/about" },
+  { label: "контакты", href: "/contacts" },
 ] as const;
 
 const SOCIAL_LINKS = [
@@ -43,9 +43,9 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
           </div>
           <nav className={styles.nav}>
             {NAV_LINKS.map(({ label, href }) => (
-              <a key={label} href={href} className={styles.navLink}>
+              <Link key={label} href={href} className={styles.navLink}>
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
