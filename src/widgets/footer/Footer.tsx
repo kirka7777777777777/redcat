@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import classNames from "classnames";
 import { LogoAnimation } from "@/shared/ui";
 import styles from "./Footer.module.scss";
@@ -76,13 +77,13 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
       {}
       <div className={styles.bottomSection}>
         <div className={styles.legalLinks}>
-          <a href="/privacy-policy" className={styles.legalLink}>
+          <Link href="/privacy-policy" className={styles.legalLink}>
             Политика конфиденциальности
-          </a>
+          </Link>
           <span className={styles.dot}>•</span>
-          <a href="/offer" className={styles.legalLink}>
+          <Link href="/offer" className={styles.legalLink}>
             Оферта
-          </a>
+          </Link>
         </div>
         <p className={styles.copyright}>© 2026 REDCAT. Все права защищены.</p>
       </div>

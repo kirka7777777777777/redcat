@@ -104,7 +104,7 @@ export const AboutCard: React.FC<AboutCardProps> = ({ className }) => {
       {}
       <div className={styles.flowerWrapperSecond}>
         <FlowerAvatarStroke
-          src="/images/Irina.png"
+          src="/images/irina.png"
           size={196}
           alt="Irina"
           stroke="#D32808"

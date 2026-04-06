@@ -106,7 +106,7 @@
 }
 
 // Адаптивность для tablet (640-1200px)
-@media (max-width: 1200px) {
+@media (max-width: 1200px) and (min-width: 640px) {
   .contactInfo {
     width: 100%;
     padding: 0 48px;
@@ -114,7 +114,7 @@
 
   .container {
     flex-direction: column;
-    gap: 40px;
+    gap: 60px;
   }
 
   .heading {
@@ -127,6 +127,7 @@
     flex-direction: column;
     gap: 40px;
     width: 100%;
+    margin-left: 0; // Смещаем блоки к левому краю
   }
 
   .card {
@@ -135,17 +136,34 @@
   }
 }
 
-@media (max-width: 768px) {
+// Адаптив для мобильных (320-640px)
+@media (max-width: 640px) {
   .contactInfo {
+    width: 100%;
     padding: 0 20px;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 40px;
   }
 
   .heading {
     font-size: clamp(24px, 4vw, 38px);
     margin-bottom: 30px;
+    white-space: normal;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    margin-left: 0; // Смещаем блоки к левому краю
   }
 
   .card {
+    max-width: 100%;
+    height: auto;
     gap: 10px;
   }
 

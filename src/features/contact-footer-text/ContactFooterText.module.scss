@@ -160,10 +160,11 @@
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 1200px) and (min-width: 640px) {
   .contactFooterText {
     width: 100%;
-    padding: 0 48px 100px;
+    padding: 0px 48px 100px;
+    margin-top: -80px;
   }
 
   .avatarSection {
@@ -191,51 +192,73 @@
   }
 
   .button {
-    width: 100%;
-    max-width: 582px;
+    width: 100%; // Кнопка почти во всю ширину экрана
     height: 80px;
     font-size: 20px;
   }
 
   .buttonWrapper {
     margin-top: 40px;
+    width: 100%;
   }
 }
 
-@media (max-width: 768px) {
+// Адаптив для мобильных (320-640px)
+@media (max-width: 640px) {
   .contactFooterText {
-    padding: 0 20px 100px;
+    width: 100%;
+    padding: 0 20px 120px; // Увеличенный отступ снизу
   }
 
   .avatarSection {
-    margin-bottom: 30px;
+    margin-bottom: 24px;
   }
 
   .textBlock {
-    padding: 30px 0;
+    padding: 24px 0;
   }
 
   .avatarCircle {
-    width: 80px;
-    height: 80px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .avatarName {
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .avatarTitle {
+    font-size: 12px;
   }
 
   .text {
-    font-size: clamp(24px, 4vw, 38px);
-    padding: 0 30px;
+    font-size: clamp(20px, 5vw, 28px);
+    padding: 0 20px;
+  }
+
+  .decorationTop {
+    top: 20px;
+  }
+
+  .decorationBottom {
+    bottom: 20px;
   }
 
   .comma {
-    width: 25px;
-    height: 45px;
+    width: 20px;
+    height: 35px;
   }
 
   .button {
-    height: 60px;
-    font-size: 18px;
+    width: calc(100% - 10px); // Кнопка почти во всю ширину экрана
+    height: 56px;
+    font-size: 16px;
+    border-radius: 12px;
   }
 
   .buttonWrapper {
-    margin-top: 30px;
+    margin-top: 24px;
+    width: 100%;
   }
 }

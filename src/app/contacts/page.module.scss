@@ -6,7 +6,34 @@
 
   // Адаптив для планшетов 640-1200px
   @media (max-width: 1200px) and (min-width: 640px) {
-    margin-bottom: -200px; // Увеличиваем отступ до footer
+    margin-bottom: 50px; // Увеличиваем отступ до footer
+  }
+
+  // Адаптив для мобильных (320-640px)
+  @media (max-width: 640px) {
+    margin-bottom: 0;
+  }
+}
+
+// Увеличенные отступы между блоками для планшетов
+@media (max-width: 1200px) and (min-width: 640px) {
+  .contactsMain > * {
+    margin-bottom: 130px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Отступы между блоками для мобильных
+@media (max-width: 640px) {
+  .contactsMain > * {
+    margin-bottom: 80px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 }
 
@@ -14,7 +41,10 @@
   // Стили для footer без отступов (если потребуется)
 }
 
-
 .contactForm {
   margin-bottom: 50px;
+
+  @media (max-width: 640px) {
+    margin-bottom: 40px;
+  }
 }

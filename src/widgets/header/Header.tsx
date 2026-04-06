@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import classNames from "classnames";
+import Link from "next/link";
 import { ArrowRightIcon, BurgerIcon, CloseIcon, LogoAnimation } from "@/shared/ui";
 import { useRouter } from "next/navigation";
 import styles from "./Header.module.scss";
@@ -104,19 +105,19 @@ export const Header: React.FC<HeaderProps> = ({
         })}
       >
         <div className={styles.inner}>
-          <a href="/" className={styles.logo} aria-label="REDCAT">
+          <Link href="/" className={styles.logo} aria-label="REDCAT">
             <LogoAnimation animate={true} />
-          </a>
+          </Link>
           <nav className={styles.nav}>
             {NAV_LINKS.map(({ label, href }) => (
-              <a
+              <Link
                 key={label}
                 href={href}
                 className={classNames(styles.navLink, "text-nav")}
                 onClick={(e) => handleNavClick(e, href)}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           {isDiscussPage ? (
@@ -178,14 +179,14 @@ export const Header: React.FC<HeaderProps> = ({
           <div className={styles.burgerRight}>
             <nav className={styles.burgerNav}>
               {NAV_LINKS.map(({ label, href }) => (
-                <a
+                <Link
                   key={label}
                   href={href}
                   className={classNames(styles.burgerNavLink, "text-nav")}
                   onClick={(e) => handleNavClick(e, href)}
                 >
                   {label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>

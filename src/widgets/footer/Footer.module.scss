@@ -225,20 +225,153 @@
 // Для мобильных устройств (ниже 640px)
 @media (max-width: 639px) {
   .footer {
-    padding: 0 20px;
+    padding: 40px 20px; // Увеличил верхний отступ
+    background: #ffffff;
   }
+
+  // ВЕРХНЯЯ ЧАСТЬ: Логотип + Слоган
   .topSection {
-    padding-top: 48px;
+    display: flex;
     flex-direction: column;
+    padding-top: 0;
+    height: auto;
+    gap: 32px;
   }
-  .socialLinks {
-    flex-direction: column;
-  } 
-  .bottomSection {
-    flex-direction: column;
+
+  .logoWrapper {
+    display: flex;
     align-items: center;
+    gap: 16px;
+    width: 100%;
   }
+
+  .logo {
+    width: 110px;
+    height: auto;
+  }
+
+  .tagline {
+    font-size: 14px;
+    line-height: 1.2;
+    color: #000;
+    font-weight: 500;
+    max-width: 160px;
+    text-align: left;
+  }
+
+  .dash {
+    width: 24px;
+    height: 1px; // На скрине разделитель очень тонкий
+    background: #e3e3e3;
+  }
+
+  // НАВИГАЦИЯ (Услуги, Кейсы...)
+  .nav {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .navLink {
+    font-size: 13px;
+    color: #767676;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  // КОНТАКТЫ (Телефон и Почта)
+  .rightColumn {
+    width: 100%;
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+
+  .contacts {
+    width: 100%;
+    border-bottom: none;
+    padding-bottom: 0;
+    gap: 20px;
+  }
+
   .contactLink {
-    font-size: 28px;
+    font-size: 32px; // Крупный шрифт как на скрине
+    font-weight: 600;
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    word-break: break-all; // Чтобы длинная почта не вылетала
+  }
+
+  // КНОПКИ СОЦСЕТЕЙ (3 в ряд + 2 в ряд)
+  .socialSection {
+    margin-top: 48px;
+    width: 100%;
+  }
+
+  .socialLinks {
+    display: grid;
+    /* Создаем 6 колонок-модулей для гибкой сетки */
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .socialLink {
+    grid-column: span 2; // Первые 3 кнопки занимают по 2 колонки (3 в ряд)
+    background: #f4f4f4; // Светло-серый фон как на референсе
+    border-radius: 12px;
+    padding: 20px 5px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #000;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+
+    // Последние две кнопки растягиваем (по 3 колонки каждая = 2 в ряд)
+    &:nth-child(4),
+    &:nth-child(5) {
+      grid-column: span 3;
+    }
+
+    &:hover {
+      background: #eeeeee;
+    }
+  }
+
+  // НИЖНЯЯ ЧАСТЬ (Политика, Оферта)
+  .bottomSection {
+    margin-top: 60px;
+    flex-direction: column;
+    align-items: flex-start; // Выравнивание по левому краю
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+
+  .legalLinks {
+    display: flex;
+    gap: 20px;
+    border-bottom: none;
+  }
+
+  .legalLink,
+  .copyright {
+    font-size: 14px;
+    color: #8b8b8b;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .copyright {
+    text-decoration: none; // Копирайт не подчеркиваем
+    order: 2; // Спускаем вниз под ссылки
+  }
+
+  .dot {
+    display: none; // Убираем точки-разделители
   }
 }
