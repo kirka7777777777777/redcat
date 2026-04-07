@@ -3,7 +3,6 @@
   padding-top: 100px;
   margin-bottom: 0;
   background: var(--bg-primary);
-  // 🔴 УБРАЛ display: flex - он ломает позиционирование
 }
 
 .aboutBlock {
@@ -12,9 +11,9 @@
   position: relative;
   border-radius: 16px;
   padding: 80px;
-  padding-bottom: 400px; // 🔴 Добавил отступ снизу чтобы контент не наезжал
+  padding-bottom: 400px;
   overflow: visible;
-  margin-bottom: 100px; // 🔴 Добавил отступ до DisciplineCards
+  margin-bottom: 100px;
 
   @media (max-width: 1200px) and (min-width: 640px) {
     width: 100%;
@@ -49,7 +48,7 @@
   color: var(--text-body);
   margin: 0;
   margin-top: 20px;
-  margin-bottom: 100px; // 🔴 Добавил отступ снизу
+  margin-bottom: 100px;
   max-width: 600px;
   position: relative;
   z-index: 2;
@@ -80,9 +79,9 @@
 }
 
 .aboutBlock__text {
-  font-family: var(--font-manrope);
-  font-weight: 500;
-  font-size: 26px;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 22px;
   line-height: 150%;
   letter-spacing: 0;
   color: #000000;
@@ -107,9 +106,9 @@
 }
 
 .aboutBlock__textSecond {
-  font-family: var(--font-manrope);
-  font-weight: 500;
-  font-size: 26px;
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 22px;
   line-height: 150%;
   letter-spacing: 0;
   color: #000000;
@@ -157,7 +156,6 @@
   }
 }
 .aboutFormWrapper {
-  // 🔴 Твои отступы ТОЛЬКО для страницы /about
   margin: 150px 0 0 0;
   padding: 0;
 }

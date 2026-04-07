@@ -1,6 +1,6 @@
 "use client";
 import styles from "./page.module.scss";
-import { DisciplineCards } from '@/widgets/discipline-cards/DisciplineCards';
+import { DisciplineCards } from "@/widgets/discipline-cards/DisciplineCards";
 import { QuoteBlock } from "@/features/quote-block/QuoteBlock";
 import { AboutInfo } from "@/features/about-info/AboutInfo";
 import { Header, Footer, DiscussForm } from "@/widgets";
@@ -96,10 +96,11 @@ export default function AboutPage() {
       <main className={styles.aboutMain}>
         <div className={styles.aboutBlock}>
           <h1 className={styles.aboutBlock__title}>О REDCAT</h1>
-          
+
           {/* Подзаголовок разбит на две строки */}
           <p className={styles.aboutBlock__subtitle}>
-            Или как рыжий кот научил нас<br />
+            Или как рыжий кот научил нас
+            <br />
             строить бизнес, который остаётся.
           </p>
 
@@ -119,28 +120,31 @@ export default function AboutPage() {
           </div>
 
           <p className={styles.aboutBlock__text}>
-            У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». 
-            Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. 
-            Я даже начала в шутку говорить: «Это заслуга кота».
+            У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги».
+            <br />Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние
+            росло. Я даже начала
+            <br />в шутку говорить: «Это заслуга кота».
           </p>
 
-          <p className={styles.aboutBlock__textSecond}> 
-            Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового. 
-            Того, кто будет помогать не только мне, но и моим клиентам строить продукты, 
-            которые приносят стабильный рост, а не краткосрочную вспышку.
+          <p className={styles.aboutBlock__textSecond}>
+            Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового.
+            Того, кто будет
+            <br />
+            помогать не только мне, но и моим клиентам строить продукты, которые приносят стабильный
+            рост,
+            <br />а не краткосрочную вспышку.
           </p>
-          
         </div>
         <DisciplineCards />
         <QuoteBlock />
         <AboutInfo />
         <PracticeCards />
         <div className={styles.aboutFormWrapper}>
-  <DiscussForm
-    heading="Первый шаг — за вами"
-    subheading="Второй — за нами. Ответим в течение 24 часов."
-  />
-</div>
+          <DiscussForm
+            heading="Первый шаг — за вами"
+            subheading="Второй — за нами. Ответим в течение 24 часов."
+          />
+        </div>
       </main>
       <Footer className={styles.footerNoPadding} />
     </>

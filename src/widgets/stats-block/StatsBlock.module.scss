@@ -21,30 +21,81 @@
   gap: 30px;
   flex-wrap: wrap;
 
+  // Десктоп (>1200px): три карточки в одном ряду
+  @media (min-width: 1201px) {
+    justify-content: center;
+
+    .cardWrapper {
+      flex: 0 0 calc(33.333% - 20px);
+      max-width: calc(33.333% - 20px);
+    }
+  }
+
   @media (max-width: 1200px) {
     gap: 20px;
   }
 
-  @media (max-width: 768px) {
-    flex-direction: column;
+  // Планшет (640px-1200px): red первый на 100%, gray и black по 50% (поменяны местами)
+  @media (max-width: 1200px) and (min-width: 640px) {
+    justify-content: center;
+    flex-wrap: wrap;
+
+    // Red (индекс 1) — первый, 100% ширины
+    .cardWrapper:nth-child(2) {
+      order: -1;
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    // Gray (индекс 2) — слева, black (индекс 0) — справа
+    .cardWrapper:nth-child(3) {
+      order: 0;
+      flex: 0 0 calc(50% - 10px);
+      max-width: calc(50% - 10px);
+    }
+
+    .cardWrapper:nth-child(1) {
+      order: 1;
+      flex: 0 0 calc(50% - 10px);
+      max-width: calc(50% - 10px);
+    }
+  }
+
+  // Мобильные (до 640px): red первый на 100%, black и gray по 50%
+  @media (max-width: 640px) {
+    justify-content: center;
     gap: 30px;
+    flex-wrap: wrap;
+
+    // Red (индекс 1) — первый
+    .cardWrapper:nth-child(2) {
+      order: -1;
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+
+    // Gray (индекс 2) — слева, black (индекс 0) — справа
+    .cardWrapper:nth-child(3) {
+      order: 0;
+      flex: 0 0 calc(50% - 15px);
+      max-width: calc(50% - 15px);
+    }
+
+    .cardWrapper:nth-child(1) {
+      order: 1;
+      flex: 0 0 calc(50% - 15px);
+      max-width: calc(50% - 15px);
+    }
   }
 }
 
 .cardWrapper {
   position: relative;
-  width: 581px;
-
-  @media (max-width: 1200px) {
-    width: 480px;
-  }
-
-  @media (max-width: 1024px) {
-    width: 400px;
-  }
+  width: 100%;
+  max-width: 581px;
 
   @media (max-width: 768px) {
-    width: 100%;
+    max-width: 100%;
   }
 }
 
@@ -83,4 +134,11 @@
   z-index: 1; // Карточка поверх паттерна
   transition: transform 0.2s ease-out;
   width: 100%;
+}
+
+// Отключаем трансформацию на планшете и ниже
+.noTransform {
+  @media (max-width: 1200px) {
+    transform: none !important;
+  }
 }

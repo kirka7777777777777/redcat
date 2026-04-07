@@ -105,7 +105,7 @@ export const StatsBlock: React.FC = () => {
                 description={item.description}
                 variant={item.variant}
                 style={{ transform: `translateY(${currentOffsets[index]}px)` }}
-                className={styles.cardItem}
+                className={`${styles.cardItem} ${styles.noTransform}`}
               />
             </div>
           ))}

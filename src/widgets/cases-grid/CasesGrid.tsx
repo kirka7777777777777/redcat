@@ -51,6 +51,7 @@ function getCaseServices(caseItem: Case): string {
 
 interface CasesGridProps {
   className?: string;
+  limit?: number;
   filters?: {
     tags?: number[];
     businessStatus?: number;
@@ -58,7 +59,7 @@ interface CasesGridProps {
   };
 }
 
-export function CasesGrid({ className, filters }: CasesGridProps) {
+export function CasesGrid({ className, filters, limit }: CasesGridProps) {
   const [items, setItems] = useState<CaseCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,8 +85,9 @@ export function CasesGrid({ className, filters }: CasesGridProps) {
           );
         }
 
-        // Берём только первые 10 кейсов (для страницы /cases)
-        const limitedCases = sortedCases.slice(0, 10);
+        // Берём только первые N кейсов (limit по умолчанию 10)
+        const maxCases = limit ?? 10;
+        const limitedCases = sortedCases.slice(0, maxCases);
 
         const transformed: CaseCard[] = limitedCases.map((caseItem, index) => {
           // Паттерн: 2 больших, 3 маленьких, 2 больших, 3 маленьких...

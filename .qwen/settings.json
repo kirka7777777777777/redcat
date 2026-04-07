@@ -3,7 +3,13 @@
     "allow": [
       "Bash(type *)",
       "Bash(yarn *)",
-      "Bash(rmdir *)"
+      "Bash(rmdir *)",
+      "Bash(npm run *)",
+      "Bash(select-object *)",
+      "Bash(npx *)",
+      "Bash(findstr *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ]
   },
   "$version": 3

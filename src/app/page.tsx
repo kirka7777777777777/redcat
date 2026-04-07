@@ -58,7 +58,7 @@ export default function HomePage() {
         </section>
 
         <CasesSlider />
-        <CasesGrid />
+        <CasesGrid limit={5} />
 
         {}
         <RunningLineCases />

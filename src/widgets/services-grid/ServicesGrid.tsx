@@ -1,94 +1,99 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import type { Service } from "@/shared/types/service";
 import styles from "./ServicesGrid.module.scss";
 
-interface ServiceCard {
-  id: number;
-  title: string;
-  tags: string[];
-  description: string;
-  variant: "light" | "red" | "dark";
-  icon: React.ReactNode; // 🔴 Меняем string на ReactNode
-  slug: string;
+interface ServicesGridProps {
+  services: Service[];
 }
 
-// 🔴 Встроенные SVG-иконки (чтобы не создавать файлы)
+// Встроенные SVG-иконки
 const DesignIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-    <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" strokeWidth="2"/>
-    <circle cx="24" cy="24" r="6" stroke="currentColor" strokeWidth="2"/>
-    <path d="M16 16l4 4M32 32l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" strokeWidth="2" />
+    <circle cx="24" cy="24" r="6" stroke="currentColor" strokeWidth="2" />
+    <path d="M16 16l4 4M32 32l-4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
 const DevIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-    <path d="M12 16l-8 8 8 8M36 16l8 8-8 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M24 8v32" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    <path
+      d="M12 16l-8 8 8 8M36 16l8 8-8 8"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <path d="M24 8v32" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
 const ResearchIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-    <circle cx="20" cy="20" r="12" stroke="currentColor" strokeWidth="2"/>
-    <path d="M28 28l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <path d="M14 20h12M20 14v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    <circle cx="20" cy="20" r="12" stroke="currentColor" strokeWidth="2" />
+    <path d="M28 28l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    <path d="M14 20h12M20 14v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
 
 const ExpertIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
-    <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="2"/>
-    <path d="M18 24l4 4 8-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="2" />
+    <path
+      d="M18 24l4 4 8-8"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
-const services: ServiceCard[] = [
-  {
-    id: 1,
-    title: "ДИЗАЙН",
-    tags: ["UX/UI", "ПОДДЕРЖКА", "СТРАТЕГИЯ"],
-    description: "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент.",
-    variant: "light",
-    icon: <DesignIcon />, // 🔴 Вставляем компонент
-    slug: "design",
-  },
-  {
-    id: 2,
-    title: "РАЗРАБОТКА",
-    tags: ["РАЗРАБОТКА", "СЛОЖНЫЕ СИСТЕМЫ"],
-    description: "Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-    variant: "red",
-    icon: <DevIcon />,
-    slug: "razrabotka",
-  },
-  {
-    id: 3,
-    title: "ИССЛЕДОВАНИЕ",
-    tags: ["АНАЛИЗ", "СТРАТЕГИЯ"],
-    description: "Текст бессмысленный и не несет никакого конкретного смысла, позволяя дизайнерам сосредоточиться на макете и визуальных элементах, не отвлекаясь на значимый контент.",
-    variant: "dark",
-    icon: <ResearchIcon />,
-    slug: "research",
-  },
-  {
-    id: 4,
-    title: "ЭКСПЕРТИЗА И ОЦЕНКА",
-    tags: ["ТЕХ. ДОКУМЕНТАЦИЯ", "ОЦЕНКА ПРОЕКТА", "КАДРЫ"],
-    description: "Текст-заполнитель имеет решающее значение для дизайнеров, чтобы визуализировать макеты, не отвлекаясь от реального контента. Он позволяет сосредоточиться на эстетике и структуре, обеспечивая сбалансированную презентацию.",
-    variant: "light",
-    icon: <ExpertIcon />,
-    slug: "expertise",
-  },
-];
+// Маппинг иконок для разных услуг
+const getServiceIcon = (name: string) => {
+  const nameLower = name.toLowerCase();
+  if (nameLower.includes("дизайн") || nameLower.includes("design")) return <DesignIcon />;
+  if (nameLower.includes("разработ") || nameLower.includes("dev")) return <DevIcon />;
+  if (nameLower.includes("исслед") || nameLower.includes("research")) return <ResearchIcon />;
+  return <ExpertIcon />;
+};
 
-export const ServicesGrid: React.FC = () => {
+// Маппинг тегов для услуг
+const getServiceTags = (name: string): string[] => {
+  const nameLower = name.toLowerCase();
+  if (nameLower.includes("дизайн") || nameLower.includes("design"))
+    return ["UX/UI", "ПОДДЕРЖКА", "СТРАТЕГИЯ"];
+  if (nameLower.includes("разработ") || nameLower.includes("dev"))
+    return ["РАЗРАБОТКА", "СЛОЖНЫЕ СИСТЕМЫ"];
+  if (nameLower.includes("исслед") || nameLower.includes("research"))
+    return ["АНАЛИЗ", "СТРАТЕГИЯ"];
+  return ["ЭКСПЕРТИЗА", "ОЦЕНКА"];
+};
+
+// Определение варианта карточки
+const getCardVariant = (index: number): "light" | "red" | "dark" => {
+  const variants: Array<"light" | "red" | "dark"> = ["light", "red", "dark", "light"];
+  return variants[index % variants.length];
+};
+
+export const ServicesGrid: React.FC<ServicesGridProps> = ({ services }) => {
   const router = useRouter();
 
   const handleCardClick = (slug: string) => {
     router.push(`/services/${slug}`);
   };
+
+  if (!services || services.length === 0) {
+    return (
+      <section className={styles.section}>
+        <div className={styles.container}>
+          <h2 className={styles.sectionTitle}>Услуги скоро появятся</h2>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className={styles.section}>
@@ -96,10 +101,10 @@ export const ServicesGrid: React.FC = () => {
         <h2 className={styles.sectionTitle}>Наши услуги</h2>
 
         <div className={styles.grid}>
-          {services.map((service) => (
+          {services.map((service, index) => (
             <div
               key={service.id}
-              className={`${styles.card} ${styles[service.variant]}`}
+              className={`${styles.card} ${styles[getCardVariant(index)]}`}
               onClick={() => handleCardClick(service.slug)}
               role="button"
               tabIndex={0}
@@ -108,30 +113,34 @@ export const ServicesGrid: React.FC = () => {
                   handleCardClick(service.slug);
                 }
               }}
-              aria-label={`Перейти к услуге: ${service.title}`}
+              aria-label={`Перейти к услуге: ${service.name}`}
             >
               <div className={styles.cardHeader}>
-                <div className={styles.cardIcon}>
-                  {service.icon}
-                </div>
-                <h3 className={styles.cardTitle}>{service.title}</h3>
+                <div className={styles.cardIcon}>{getServiceIcon(service.name)}</div>
+                <h3 className={styles.cardTitle}>{service.name.toUpperCase()}</h3>
               </div>
 
               <div className={styles.cardTags}>
-                {service.tags.map((tag, index) => (
-                  <span key={index} className={styles.tag}>
+                {getServiceTags(service.name).map((tag, tagIndex) => (
+                  <span key={tagIndex} className={styles.tag}>
                     {tag}
                   </span>
                 ))}
               </div>
 
-              <p className={styles.cardDescription}>{service.description}</p>
+              <p className={styles.cardDescription}>{service.short_description}</p>
 
               <div className={styles.cardFooter}>
                 <span className={styles.moreLink}>
                   подробнее
                   <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    <path
+                      d="M3 8H13M13 8L9 4M13 8L9 12"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
               </div>

@@ -210,6 +210,80 @@
   }
 }
 
+/* Контент услуги из бэкенда */
+.serviceContent {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+
+  :global {
+    p {
+      margin: 0 0 16px 0;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 24px 0 16px 0;
+      font-weight: 600;
+    }
+
+    ul,
+    ol {
+      padding-left: 24px;
+      margin: 16px 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: var(--accent-primary);
+      text-decoration: underline;
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    blockquote {
+      border-left: 4px solid var(--accent-primary);
+      padding-left: 16px;
+      margin: 16px 0;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    code {
+      background: var(--surface-card);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+    }
+
+    pre {
+      background: var(--surface-card);
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 16px 0;
+    }
+  }
+}
+
 /* Форма */
 .formSection {
   margin-bottom: 100px;
@@ -237,7 +311,9 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 
   &:hover {
     transform: translateY(-4px);
