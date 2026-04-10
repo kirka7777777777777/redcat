@@ -1,0 +1,237 @@
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of c:\Users\egori\yarn.lock as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * c:\Users\egori\OneDrive\Рабочий стол\frontend-1\package-lock.json
+
+▲ Next.js 16.2.1 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+
+thread 'tokio-runtime-worker' (18364) panicked at turbopack\crates\turbopack-core\src\ident.rs:354:34:
+start byte index 18 is not a char boundary; it is inside 'ч' (bytes 17..19) of `OneDrive_Рабочий стол_frontend-1__next-internal_server_app_discuss_page_actions_0nu0m.s`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'tokio-runtime-worker' (39580) panicked at turbopack\crates\turbopack-core\src\ident.rs:354:34:
+start byte index 16 is not a char boundary; it is inside 'о' (bytes 15..17) of `OneDrive_Рабочий стол_frontend-1__next-internal_server_app_cases_page_actions_0wvkc.z`
+
+thread 'tokio-runtime-worker' (59864) panicked at turbopack\crates\turbopack-core\src\ident.rs:354:34:
+start byte index 16 is not a char boundary; it is inside 'о' (bytes 15..17) of `OneDrive_Рабочий стол_frontend-1__next-internal_server_app_about_page_actions_0et3~i.`
+
+thread 'tokio-runtime-worker' (57772) panicked at turbopack\crates\turbopack-core\src\ident.rs:354:34:
+start byte index 10 is not a char boundary; it is inside 'Р' (bytes 9..11) of `OneDrive_Рабочий стол_frontend-1__next-internal_server_app_page_actions_0jz.vhv`
+
+> Build error occurred
+Error: Turbopack build failed with 10 errors:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2924
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...[35m.6[0m;color:[36mvar[0m(--text-primary)}.serviceContent :global p{margin:[35m0[0m [35m0[0m [35m16[0mpx [35m0[0m}.serviceContent...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2924
+[31m[1m>[0m [90m1 |[0m ...[35m.6[0m;color:[36mvar[0m(--text-primary)}.serviceContent :global p{margin:[35m0[0m [35m0[0m [35m16[0mpx [35m0[0m}.serviceContent...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2968
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ... :global p{margin:[35m0[0m [35m0[0m [35m16[0mpx [35m0[0m}.serviceContent :global h1,.serviceContent :global h2,.serv...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2968
+[31m[1m>[0m [90m1 |[0m ... :global p{margin:[35m0[0m [35m0[0m [35m16[0mpx [35m0[0m}.serviceContent :global h1,.serviceContent :global h2,.serv...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3167
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...[35m4[0mpx [35m0[0m [35m16[0mpx [35m0[0m;font-weight:[35m600[0m}.serviceContent :global ul,.serviceContent :global ol{paddi...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3167
+[31m[1m>[0m [90m1 |[0m ...[35m4[0mpx [35m0[0m [35m16[0mpx [35m0[0m;font-weight:[35m600[0m}.serviceContent :global ul,.serviceContent :global ol{paddi...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3253
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...ding-left:[35m24[0mpx;margin:[35m16[0mpx [35m0[0m}.serviceContent :global li{margin-bottom:[35m8[0mpx}.serviceConten...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3253
+[31m[1m>[0m [90m1 |[0m ...ding-left:[35m24[0mpx;margin:[35m16[0mpx [35m0[0m}.serviceContent :global li{margin-bottom:[35m8[0mpx}.serviceConten...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3298
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...:global li{margin-bottom:[35m8[0mpx}.serviceContent :global a{color:[36mvar[0m(--accent-primary);text-...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3298
+[31m[1m>[0m [90m1 |[0m ...:global li{margin-bottom:[35m8[0mpx}.serviceContent :global a{color:[36mvar[0m(--accent-primary);text-...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3378
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...y);text-decoration:underline}.serviceContent :global a:hover{text-decoration:none}.servi...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3378
+[31m[1m>[0m [90m1 |[0m ...y);text-decoration:underline}.serviceContent :global a:hover{text-decoration:none}.servi...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3431
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...a:hover{text-decoration:none}.serviceContent :global img{max-width:[35m100[0m%;height:auto;bord...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3431
+[31m[1m>[0m [90m1 |[0m ...a:hover{text-decoration:none}.serviceContent :global img{max-width:[35m100[0m%;height:auto;bord...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3518
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...der-radius:[35m8[0mpx;margin:[35m16[0mpx [35m0[0m}.serviceContent :global blockquote{border-left:[35m4[0mpx solid [36mva.[0m..
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3518
+[31m[1m>[0m [90m1 |[0m ...der-radius:[35m8[0mpx;margin:[35m16[0mpx [35m0[0m}.serviceContent :global blockquote{border-left:[35m4[0mpx solid [36mva.[0m..
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3675
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...;color:[36mvar[0m(--text-secondary)}.serviceContent :global code{background:[36mvar[0m(--surface-card)...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3675
+[31m[1m>[0m [90m1 |[0m ...;color:[36mvar[0m(--text-secondary)}.serviceContent :global code{background:[36mvar[0m(--surface-card)...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3791
+Parsing CSS source code failed
+[31m[1m>[0m [90m1 |[0m ...us:[35m4[0mpx;font-family:monospace}.serviceContent :global pre{background:[36mvar[0m(--surface-card);...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Ambiguous CSS module class not supported
+
+Generated code of PostCSS transform of loaders [next/dist/build/webpack/loaders/resolve-url-loader/index, next/dist/compiled/sass-loader] transform of file content of OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss:
+./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3791
+[31m[1m>[0m [90m1 |[0m ...us:[35m4[0mpx;font-family:monospace}.serviceContent :global pre{background:[36mvar[0m(--surface-card);...
+  [90m  |[0m                                                [31m[1m^[0m
+
+Import trace:
+  Client Component Browser:
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css [Client Component Browser]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss [Server Component]
+    ./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.tsx [Server Component]
+
+
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2924)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2924)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2968)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:2968)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3167)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3167)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3253)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3253)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3298)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3298)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3378)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3378)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3431)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3431)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3518)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3518)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3675)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3675)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3791)
+    at <unknown> (./OneDrive/Рабочий стол/frontend-1/src/app/services/[slug]/page.module.scss.module.css:1:3791)

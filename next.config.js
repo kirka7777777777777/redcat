@@ -5,6 +5,8 @@ const nextConfig = {
   sassOptions: {
     includePaths: ["./src"],
   },
+  // Настройка Turбopack для совместимости
+  turbopack: {},
   // Оптимизация изображений
   images: {
     unoptimized: true,

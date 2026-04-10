@@ -42,7 +42,7 @@ export interface ApiCase {
   name: string;
   short_description: string;
   slug: string;
-  business_status_id: number;
+  business_status_id: number | null;
   status_published: "published" | "draft" | "archived";
   content: string;
   implementation_date: string | null;
@@ -51,7 +51,7 @@ export interface ApiCase {
   video_preview: string | null;
   created_at: string;
   updated_at: string;
-  business_status: ApiCaseBusinessStatus;
+  business_status: ApiCaseBusinessStatus | null;
   services: ApiCaseService[];
   tags: ApiCaseTag[];
 }
@@ -92,7 +92,7 @@ export interface Case {
   videoUrl: string | null;
   podcastUrl: string | null;
   videoPreview: string | null;
-  businessStatus: CaseBusinessStatus;
+  businessStatus: CaseBusinessStatus | null;
   services: CaseService[];
   tags: CaseTag[];
   createdAt: string;
