@@ -36,7 +36,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (!service) {
     return (
       <>
-        <Header isServicesPage={true} />
+        <Header />
         <main className={styles.servicePage}>
           <div className={styles.container}>
             <h1>Услуга не найдена</h1>
@@ -55,7 +55,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
   return (
     <>
-      <Header isServicesPage={true} />
+      <Header />
       <main className={styles.servicePage}>
         <div className={styles.container}>
           {/* Левая панель + Основной контент */}

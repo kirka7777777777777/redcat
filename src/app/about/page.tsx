@@ -1,10 +1,15 @@
-"use client";
 import styles from "./page.module.scss";
+import type { Metadata } from "next";
 import { DisciplineCards } from "@/widgets/discipline-cards/DisciplineCards";
 import { QuoteBlock } from "@/features/quote-block/QuoteBlock";
 import { AboutInfo } from "@/features/about-info/AboutInfo";
 import { Header, Footer, DiscussForm } from "@/widgets";
 import { PracticeCards } from "@/widgets/practice-cards/PracticeCards";
+
+export const metadata: Metadata = {
+  title: "О компании - REDCAT",
+  description: "История REDCAT, принципы команды и опыт в цифровых продуктах.",
+};
 
 const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
   src,
@@ -92,7 +97,7 @@ const FlowerAvatarStroke: React.FC<{
 export default function AboutPage() {
   return (
     <>
-      <Header isServicesPage={true} />
+      <Header />
       <main className={styles.aboutMain}>
         <div className={styles.aboutBlock}>
           <h1 className={styles.aboutBlock__title}>О REDCAT</h1>

@@ -7,10 +7,7 @@ import styles from "./HeroImage.module.scss";
 export const HeroImage = () => {
   return (
     <section className={styles.heroImage}>
-      <div
-        className={styles.overlay}
-        style={{ backgroundImage: "url('/images/cat_in_heand.png')" }}
-      >
+      <div className={styles.overlay}>
         <div className={styles.content}>
           {}
           <div className={styles.leftSection}>

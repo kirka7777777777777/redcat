@@ -16,11 +16,12 @@
   margin-bottom: 80px;
   margin-top: 150px;
   background-color: #1a1a1a;
+  background-image: url("/images/cat_in_heand.png");
   background-size: cover;
+  background-position: center 1%;
 
   background-repeat: no-repeat;
 
-  
   &::before {
     content: "";
     position: absolute;
@@ -112,7 +113,7 @@
     margin-top: 100px;
 
     &::after {
-      height: 45%; 
+      height: 45%;
     }
   }
 
@@ -155,6 +156,7 @@
   .overlay {
     height: 500px;
     margin-top: 80px;
+    background-position: center center;
   }
 
   .content {
@@ -163,7 +165,8 @@
   }
 
   .heading {
-    font-size: 26px;
+    font-size: 24px;
+    line-height: 1.35;
   }
 
   .button {
@@ -173,6 +176,6 @@
   }
 
   .buttonText {
-    font-size: 16px;
+    font-size: 14px;
   }
 }

@@ -8,6 +8,7 @@ import { useParams, useRouter } from "next/navigation";
 import styles from "./CaseDetail.module.scss";
 import { getCaseBySlug } from "@/entities/cases";
 import type { Case } from "@/entities/cases";
+import { getCasePreviewImage } from "@/entities/cases";
 import { Header } from "@/widgets";
 
 function decodeHtmlEntities(html: string): string {
@@ -43,26 +44,10 @@ export default function CaseClient() {
     if (slug) fetchCase();
   }, [slug]);
 
-  const getImageUrl = (caseItem: Case): string => {
-    const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
-    
-    if (caseItem.videoPreview) {
-      if (caseItem.videoPreview.startsWith("http")) {
-        return caseItem.videoPreview;
-      }
-      const cleanPath = caseItem.videoPreview.startsWith("/") 
-        ? caseItem.videoPreview 
-        : `/${caseItem.videoPreview}`;
-      const hasStorage = cleanPath.includes('/storage');
-      return `${API_HOST}${hasStorage ? '' : '/storage'}${cleanPath}`;
-    }
-    return "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=1200&h=600&fit=crop";
-  };
-
   if (loading) {
     return (
       <>
-        <Header isCasesPage={true} />
+        <Header />
         <main className={styles.container}>
           <Link href="/cases" className={styles.back}>← НАЗАД</Link>
           <div className={styles.loader}>Загрузка...</div>
@@ -74,7 +59,7 @@ export default function CaseClient() {
   if (error || !data) {
     return (
       <>
-        <Header isCasesPage={true} />
+        <Header />
         <main className={styles.container}>
           <Link href="/cases" className={styles.back}>← НАЗАД</Link>
           <div className={styles.error}>{error || "Кейс не найден"}</div>
@@ -85,7 +70,7 @@ export default function CaseClient() {
 
   return (
     <>
-      <Header isCasesPage={true} />
+      <Header />
       
       <main className={styles.casePage}>
         {/* HEADER КЕЙСА */}
@@ -151,7 +136,7 @@ export default function CaseClient() {
               <div className={styles.headerRight}>
                 <div className={styles.heroImage}>
                   <Image
-                    src={getImageUrl(data)}
+                    src={getCasePreviewImage(data)}
                     alt={data.name}
                     width={600}
                     height={400}

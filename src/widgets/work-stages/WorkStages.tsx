@@ -93,23 +93,23 @@ export const WorkStages = () => {
     };
   }, []);
 
-  // Sticky-логика через JS-трансформ (отключена на планшете 640-1200px)
+  // Sticky-логика через JS-трансформ (отключена на мобильных и планшетах <=1200px)
   useEffect(() => {
-    const checkTablet = () => window.innerWidth >= 640 && window.innerWidth <= 1200;
+    const checkStaticMode = () => window.innerWidth <= 1200;
 
     const wrapper = leftBlockRef.current;
     const section = sectionRef.current;
     if (!wrapper || !section) return;
 
     // Если планшет — сбрасываем стили и выходим
-    if (checkTablet()) {
+    if (checkStaticMode()) {
       wrapper.style.transform = "none";
       wrapper.style.opacity = "1";
       return;
     }
 
     const handleScroll = () => {
-      if (checkTablet()) return;
+      if (checkStaticMode()) return;
 
       const sectionRect = section.getBoundingClientRect();
       const sectionBottom = sectionRect.bottom;
@@ -147,7 +147,7 @@ export const WorkStages = () => {
 
     // Слушаем ресайз для переключения режима
     const handleResize = () => {
-      if (checkTablet()) {
+      if (checkStaticMode()) {
         wrapper.style.transform = "none";
         wrapper.style.opacity = "1";
       } else {

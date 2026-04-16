@@ -1,10 +1,16 @@
 import { Header, Footer } from "@/widgets";
+import type { Metadata } from "next";
 import { DiscussForm } from "@/widgets/discuss-form";
 import { ServiceText } from "@/features";
 import { ServicesGrid } from "@/widgets/services-grid/ServicesGrid";
 import { getServices } from "@/shared/api";
 import type { Service } from "@/shared/types/service";
 import styles from "./page.module.scss";
+
+export const metadata: Metadata = {
+  title: "Услуги - REDCAT",
+  description: "Услуги REDCAT по разработке, дизайну и запуску цифровых продуктов.",
+};
 
 export default async function ServicesPage() {
   let services: Service[] = [];
@@ -18,7 +24,7 @@ export default async function ServicesPage() {
 
   return (
     <>
-      <Header isServicesPage={true} />
+      <Header />
       <main className={styles.servicesMain}>
         <ServiceText />
         <ServicesGrid services={services} />

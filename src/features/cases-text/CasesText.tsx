@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./CasesText.module.scss";
 
-const staticText = "ㅤㅤㅤㅤㅤ";
+const staticText = "ㅤㅤㅤ";
 const accentText =
   "Мы не считаем проект завершённым, пока он не передан     в инхауз и не зарегистрирован";
 const remainingText =

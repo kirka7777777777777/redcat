@@ -61,30 +61,18 @@
     }
   }
 
-  // Мобильные (до 640px): red первый на 100%, black и gray по 50%
+  // Мобильные (320px-640px): все карточки в один столбец
   @media (max-width: 640px) {
-    justify-content: center;
-    gap: 30px;
+    justify-content: stretch;
+    gap: 16px;
     flex-wrap: wrap;
 
-    // Red (индекс 1) — первый
-    .cardWrapper:nth-child(2) {
-      order: -1;
-      flex: 0 0 100%;
-      max-width: 100%;
-    }
-
-    // Gray (индекс 2) — слева, black (индекс 0) — справа
+    .cardWrapper:nth-child(1),
+    .cardWrapper:nth-child(2),
     .cardWrapper:nth-child(3) {
       order: 0;
-      flex: 0 0 calc(50% - 15px);
-      max-width: calc(50% - 15px);
-    }
-
-    .cardWrapper:nth-child(1) {
-      order: 1;
-      flex: 0 0 calc(50% - 15px);
-      max-width: calc(50% - 15px);
+      flex: 0 0 100%;
+      max-width: 100%;
     }
   }
 }

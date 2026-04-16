@@ -38,6 +38,14 @@
   }
 }
 
+.desktopIndent {
+  display: inline;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
 .accentText {
   color: var(--accent-primary);
   font-size: 46px;
@@ -60,6 +68,10 @@
 
   @media (max-width: 768px) {
     font-size: clamp(22px, 4vw, 36px);
+  }
+
+  @media (max-width: 640px) {
+    white-space: normal;
   }
 }
 

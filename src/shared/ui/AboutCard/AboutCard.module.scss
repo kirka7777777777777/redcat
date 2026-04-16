@@ -68,6 +68,10 @@ $flower-position: 80px;
   z-index: 2;
 }
 
+.avatarSvg {
+  display: block;
+}
+
 .aboutCard__title {
   font-family: var(--font-manrope);
   font-weight: 500;
@@ -232,5 +236,73 @@ $flower-position: 80px;
 
   .flowerWrapperSecond {
     left: 180px;
+  }
+}
+
+@media (max-width: 640px) and (min-width: 320px) {
+  .aboutCard {
+    width: calc(100% - 40px);
+    margin: 20px auto;
+    height: auto;
+    min-height: 500px;
+    padding: 24px 20px 180px;
+  }
+
+  .aboutCard__decorationLeft,
+  .aboutCard__decorationRight {
+    width: 100%;
+    height: 320px;
+  }
+
+  .aboutCard__decorationLeft {
+    top: auto;
+    bottom: 0;
+    border-radius: 0 180px 0 0;
+    transform: none;
+  }
+
+  .aboutCard__decorationRight {
+    top: 0;
+    border-radius: 0 0 180px 0;
+    transform: none;
+  }
+
+  .aboutCard__title {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-bottom: 20px;
+    white-space: nowrap;
+    text-align: center;
+    font-size: clamp(18px, 5.6vw, 28px);
+    line-height: 1.2;
+  }
+
+  .aboutCard__description {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: 100%;
+  }
+
+  .aboutCard__text {
+    text-align: left;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .flowerWrapper {
+    left: 12px;
+    bottom: 12px;
+    transform: scale(0.56);
+    transform-origin: bottom left;
+  }
+
+  .flowerWrapperSecond {
+    left: 72px;
+    bottom: 10px;
+    transform: scale(0.56);
+    transform-origin: bottom left;
   }
 }

@@ -20,7 +20,7 @@ const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
       viewBox="0 0 180 180"
       role="img"
       aria-label={alt}
-      style={{ display: "block" }}
+      className={styles.avatarSvg}
     >
       <defs>
         <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
@@ -60,7 +60,7 @@ const FlowerAvatarStroke: React.FC<{
       viewBox="0 0 196 196"
       role="img"
       aria-label={alt}
-      style={{ display: "block" }}
+      className={styles.avatarSvg}
     >
       <defs>
         <clipPath id={clipId} clipPathUnits="userSpaceOnUse">
@@ -118,7 +118,7 @@ export const AboutCard: React.FC<AboutCardProps> = ({ className }) => {
       {}
       <div className={styles.aboutCard__description}>
         <p className={styles.aboutCard__text}>
-          У меня была рыжая кошка. Говорили — такие привлекают удачу. С тех пор мой бизнес рос.
+        ㅤㅤㅤㅤㅤУ меня была рыжая кошка. Говорили — такие привлекают удачу. С тех пор мой бизнес рос.
           Теперь её нет, но я создал REDCAT — чтобы помогать и себе, и клиентам строить продукты,
           которые приносят долгосрочное благосостояние. Мы не верим в случайный успех. Мы создаём
           условия, при которых удача становится закономерностью — через дисциплину, чистоту кода и

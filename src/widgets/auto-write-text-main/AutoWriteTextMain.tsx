@@ -5,7 +5,7 @@ import classNames from "classnames";
 import styles from "./AutoWriteTextMain.module.scss";
 
 const mainText =
-  "ㅤㅤㅤㅤㅤㅤПолный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
+  "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
 const accentPhrases = ["Без технического мусора. С чистым \n кодом и живой документацией."];
 
 export const AutoWriteTextMain: React.FC = () => {
@@ -49,6 +49,9 @@ export const AutoWriteTextMain: React.FC = () => {
     <section className={styles.section}>
       <div className={styles.container}>
         <h1 className={classNames(styles.mainText, "heading-1")}>
+          <span className={styles.desktopIndent} aria-hidden="true">
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          </span>
           {mainText}
 
           <span className={styles.accentText}>

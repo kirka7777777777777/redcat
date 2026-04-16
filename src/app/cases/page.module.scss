@@ -1,7 +1,15 @@
 .casesMain {
   min-height: 100vh;
+
+  @media (max-width: 1200px) {
+    padding-top: 96px;
+  }
 }
 
 .footerNoPadding {
   padding: 0 !important;
+}
+
+.discussAnchor {
+  scroll-margin-top: 120px;
 }
