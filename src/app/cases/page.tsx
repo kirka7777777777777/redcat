@@ -17,13 +17,13 @@ export default function CasesPage() {
 
   return (
     <>
-      <Header isCasesPage={true} />
+      <Header />
       <main className={styles.casesMain}>
         <CasesText />
         <CasesFilter onFilterChange={setFilters} />
         <CasesGrid filters={filters} />
 
-        <div id="discuss-form" style={{ scrollMarginTop: "120px" }}>
+        <div id="discuss-form" className={styles.discussAnchor}>
           <DiscussForm />
         </div>
       </main>

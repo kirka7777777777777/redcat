@@ -1,4 +1,4 @@
-import { apiInstance } from "@/shared/api";
+const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
 
 /**
  * Данные фильтра из API
@@ -24,13 +24,19 @@ export interface FiltersResponse {
  */
 export async function getCasesFilters(): Promise<FiltersResponse> {
   try {
-    const response = await apiInstance.get<FiltersResponse>("/api/cmsCases/filters", {
+    const url = `${API_HOST}/api/cmsCases/filters`;
+
+    const response = await fetch(url, {
       headers: {
         accept: "application/json",
       },
     });
 
-    return response.data;
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    return response.json();
   } catch (error) {
     console.error("Ошибка при получении фильтров:", error);
     throw error;

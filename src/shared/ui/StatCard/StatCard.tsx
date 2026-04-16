@@ -1,12 +1,12 @@
-import React from 'react';
-import styles from './StatCard.module.scss';
-import redPattern from '@/shared/assets/images/pattern-1.svg?url';
-import grayPattern from '@/shared/assets/images/pattern-2.svg?url';
+import React from "react";
+import styles from "./StatCard.module.scss";
+import redPattern from "@/shared/assets/images/pattern-1.svg?url";
+import grayPattern from "@/shared/assets/images/pattern-2.svg?url";
 
 interface StatCardProps {
   count: string;
   description: string;
-  variant?: 'black' | 'red' | 'gray';
+  variant?: "black" | "red" | "gray";
   bgImage?: string;
   className?: string;
   style?: React.CSSProperties;
@@ -15,23 +15,24 @@ interface StatCardProps {
 export const StatCard: React.FC<StatCardProps> = ({
   count,
   description,
-  variant = 'gray',
+  variant = "gray",
   bgImage,
   className,
   style,
 }) => {
-  
-  const patternUrl = variant === 'red' ? redPattern : variant === 'gray' ? grayPattern : undefined;
+  const patternUrl = variant === "red" ? redPattern : variant === "gray" ? grayPattern : undefined;
 
   return (
     <div
-      className={`${styles.card} ${styles[variant]} ${className || ''}`}
-      style={{
-        ...(bgImage ? { backgroundImage: `url(${bgImage})` } : {}),
-        
-        ...(patternUrl ? { '--pattern-url': `url(${patternUrl})` } : {}),
-        ...style,
-      } as React.CSSProperties}
+      className={`${styles.card} ${styles[variant]} ${className || ""}`}
+      style={
+        {
+          ...(bgImage ? { backgroundImage: `url(${bgImage})` } : {}),
+
+          ...(patternUrl ? { "--pattern-url": `url(${patternUrl})` } : {}),
+          ...style,
+        } as React.CSSProperties
+      }
     >
       <div className={styles.cardContent}>
         <div className={styles.count}>{count}</div>

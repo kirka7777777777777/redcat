@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React from "react";
 import styles from "./ContactFooterText.module.scss";
 
@@ -86,9 +87,9 @@ export const ContactFooterText: React.FC = () => {
       </div>
 
       <div className={styles.buttonWrapper}>
-        <a href="/discuss" className={styles.button}>
+        <Link href="/discuss" className={styles.button}>
           работать с REDCAT
-        </a>
+        </Link>
       </div>
     </section>
   );

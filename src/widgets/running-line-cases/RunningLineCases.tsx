@@ -36,19 +36,19 @@ export const RunningLineCases: React.FC<RunningLineCasesProps> = ({
             style={{ "--speed": `${speed}s` } as React.CSSProperties}
           >
             {duplicatedItems.map((item, index) => (
-              <RunningItem key={`first-${index}`} text={item} />
+              <RunningItem key={`first-${index}`} text={item} href="/cases" />
             ))}
 
             {duplicatedItems.map((item, index) => (
-              <RunningItem key={`second-${index}`} text={item} />
+              <RunningItem key={`second-${index}`} text={item} href="/cases" />
             ))}
 
             {duplicatedItems.map((item, index) => (
-              <RunningItem key={`third-${index}`} text={item} />
+              <RunningItem key={`third-${index}`} text={item} href="/cases" />
             ))}
 
             {duplicatedItems.map((item, index) => (
-              <RunningItem key={`fourth-${index}`} text={item} />
+              <RunningItem key={`fourth-${index}`} text={item} href="/cases" />
             ))}
           </div>
         </div>

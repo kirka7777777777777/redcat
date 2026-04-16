@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import classNames from "classnames";
@@ -153,15 +154,15 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                   <input type="checkbox" id="consent" {...register("consent")} />
                   <label htmlFor="consent">
                     Нажимая на кнопку "отправить", даю{" "}
-                    <a href="/offer" target="_blank" rel="noopener noreferrer">
+                    <Link href="/offer" target="_blank" rel="noopener noreferrer">
                       согласие на обработку
-                    </a>{" "}
+                    </Link>{" "}
                     персональных
                     <br />
                     данных на условиях{" "}
-                    <a href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+                    <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer">
                       политики конфиденциальности
-                    </a>
+                    </Link>
                   </label>
                 </div>
                 {errors.consent && (

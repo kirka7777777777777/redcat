@@ -1,13 +1,17 @@
-"use client";
-
 import { Header, Footer, DiscussForm } from "@/widgets";
+import type { Metadata } from "next";
 import { ContactText, ContactInfo, ContactQuestions, ContactFooterText } from "@/features";
 import styles from "./page.module.scss";
+
+export const metadata: Metadata = {
+  title: "Контакты - REDCAT",
+  description: "Свяжитесь с командой REDCAT и обсудите ваш проект.",
+};
 
 export default function ContactsPage() {
   return (
     <>
-      <Header isServicesPage={true} />
+      <Header />
       <main className={styles.contactsMain}>
         <ContactText />
         <ContactInfo />

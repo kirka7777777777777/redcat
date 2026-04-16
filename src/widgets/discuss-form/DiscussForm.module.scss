@@ -106,7 +106,6 @@
   resize: none;
 }
 
-
 .budgetSection {
   display: flex;
   flex-direction: column;
@@ -155,7 +154,7 @@
     transition: all 0.2s ease;
     text-align: center;
     background: var(--surface-card);
-    white-space: nowrap; 
+    white-space: nowrap;
 
     &:hover {
       border-color: var(--neutral-medium);
@@ -169,7 +168,6 @@
     color: var(--text-primary-on-accent);
   }
 }
-
 
 .consentWrapper {
   display: flex;
@@ -281,21 +279,34 @@
 
   .content {
     padding: 24px;
-    align-items: center;
+    align-items: flex-start;
     .leftSection {
-      text-align: center;
+      text-align: left;
     }
   }
 
   .heading {
-    font-size: 28px;
+    font-size: 24px;
+    line-height: 1.35;
   }
   .subheading {
-    font-size: 18px;
+    font-size: 16px;
+    line-height: 1.45;
   }
 
   .budgetOptions {
-    flex-direction: column; 
+    flex-direction: row; // Кнопки в один ряд
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .budgetOption {
+    flex: 1 1 auto;
+    label {
+      padding: 14px 10px;
+      font-size: 12px;
+      white-space: normal;
+    }
   }
 
   .submitButton {

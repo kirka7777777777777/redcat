@@ -1,0 +1,67 @@
+.faqSection {
+  padding: 100px 0;
+  width: 100%;
+  background-color: #fff;
+}
+
+.faqContainer {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.faqLayout {
+  display: grid;
+  grid-template-columns: 350px 1fr; // Фиксированная ширина для заголовка, остальное списку
+  gap: 40px;
+  align-items: start;
+}
+
+.faqTitle {
+  font-family: var(--heading-1-font);
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+  color: #000;
+  position: sticky;
+  top: 100px;
+  margin: 0;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px; // Расстояние между "плашками"
+}
+
+/* Стили для внутренностей аккордеона */
+.accordionItem {
+  background-color: #f7f7f7; // Серый фон как на макете
+  border-radius: 12px;
+  border: none; // Убираем стандартные рамки, если они есть
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: #f0f0f0;
+  }
+}
+
+.faqAnswer {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #444;
+  padding-bottom: 24px; // Отступ снизу внутри раскрытого текста
+  max-width: 90%;
+}
+
+@media (max-width: 1024px) {
+  .faqLayout {
+    grid-template-columns: 1fr; // В один столбец на планшетах
+    gap: 40px;
+  }
+
+  .faqTitle {
+    position: static;
+    font-size: 36px;
+  }
+}

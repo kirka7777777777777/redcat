@@ -1,5 +1,4 @@
-import { apiInstance } from "@/shared/api";
-import type { ApiCasesResponse, Case } from "./types";
+import type { Case } from "./types";
 import { normalizeCasesData } from "./normalize";
 
 const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
@@ -42,13 +41,18 @@ export async function getCases(params?: GetCasesParams): Promise<Case[]> {
     const queryString = searchParams.toString();
     const url = `${API_HOST}/api/cmsCases${queryString ? `?${queryString}` : ""}`;
 
-    const response = await apiInstance.get<ApiCasesResponse>(url, {
+    const response = await fetch(url, {
       headers: {
         accept: "application/json",
       },
     });
 
-    return normalizeCasesData(response.data);
+    if (!response.ok) {
+      throw new Error(`API error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return normalizeCasesData(data);
   } catch (error) {
     console.error("Ошибка при получении кейсов:", error);
     throw error;
@@ -64,13 +68,18 @@ export async function getCaseById(id: number | string): Promise<Case | null> {
   try {
     const url = `${API_HOST}/api/cmsCases/${id}`;
 
-    const response = await apiInstance.get(url, {
+    const response = await fetch(url, {
       headers: {
         accept: "application/json",
       },
     });
 
-    const cases = normalizeCasesData(response.data);
+    if (!response.ok) {
+      return null;
+    }
+
+    const data = await response.json();
+    const cases = normalizeCasesData(data);
     return cases[0] ?? null;
   } catch (error) {
     console.error(`Ошибка при получении кейса ${id}:`, error);

@@ -30,11 +30,19 @@
   font-size: 48px;
 
   @media (max-width: 1200px) {
-    font-size: 38px;
+    font-size: 33px;
   }
 
   @media (max-width: 768px) {
     font-size: clamp(24px, 4vw, 38px);
+  }
+}
+
+.desktopIndent {
+  display: inline;
+
+  @media (max-width: 640px) {
+    display: none;
   }
 }
 
@@ -55,11 +63,15 @@
   );
 
   @media (max-width: 1200px) {
-    font-size: 36px;
+    font-size: 33px;
   }
 
   @media (max-width: 768px) {
     font-size: clamp(22px, 4vw, 36px);
+  }
+
+  @media (max-width: 640px) {
+    white-space: normal;
   }
 }
 

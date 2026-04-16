@@ -136,7 +136,6 @@
   z-index: 1;
 }
 
-
 @media (max-width: 1200px) {
   .contactQuestions {
     width: 100%;
@@ -201,5 +200,74 @@
 
   .cardText {
     font-size: 24px;
+  }
+}
+
+// Адаптив для мобильных (320-640px)
+@media (max-width: 640px) {
+  .contactQuestions {
+    width: 100%;
+    padding: 0 20px 40px;
+  }
+
+  .container {
+    padding: 30px 0;
+  }
+
+  .heading {
+    font-size: clamp(24px, 4vw, 32px);
+    text-align: center;
+  }
+
+  .description {
+    font-size: 16px;
+    margin: 10px 0 24px;
+  }
+
+  .cards {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 358px;
+    height: 200px;
+    padding: 80px 16px 16px 16px;
+    border-radius: 16px;
+    gap: 10px;
+  }
+
+  .cardDecorationLeft {
+    width: 179px;
+    height: 200px;
+    border-radius: 0 0 0 513px;
+  }
+
+  .cardDecorationRight {
+    width: 179px;
+    height: 200px;
+    border-radius: 0 0 513px 0;
+  }
+
+  .cardDecorationLeftFlipped {
+    border-radius: 0 0 513px 0;
+  }
+
+  .cardDecorationRightFlipped {
+    border-radius: 0 0 513px 0;
+  }
+
+  .cardDecorationLeftReverse {
+    border-radius: 0 0 0 513px;
+  }
+
+  .cardDecorationRightReverse {
+    border-radius: 0 0 0 513px;
+  }
+
+  .cardText {
+    font-size: 22px;
+    line-height: 140%;
   }
 }

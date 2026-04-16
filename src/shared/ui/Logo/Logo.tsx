@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import classNames from "classnames";
 import styles from "./Logo.module.scss";
@@ -47,9 +48,12 @@ export const Logo: React.FC<LogoProps> = ({
 
   if (href) {
     return (
-      <a href={href} className={classNames(styles.logo, styles[variant], styles[size], className)}>
+      <Link
+        href={href}
+        className={classNames(styles.logo, styles[variant], styles[size], className)}
+      >
         {content}
-      </a>
+      </Link>
     );
   }
 

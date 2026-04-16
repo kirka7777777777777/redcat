@@ -1,15 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowRightIcon } from "@/shared/ui";
 import styles from "./HeroImage.module.scss";
 
 export const HeroImage = () => {
   return (
     <section className={styles.heroImage}>
-      <div 
-        className={styles.overlay}
-        style={{ backgroundImage: "url('/images/cat_in_heand.png')" }}
-      >
+      <div className={styles.overlay}>
         <div className={styles.content}>
           {}
           <div className={styles.leftSection}>
@@ -22,10 +20,10 @@ export const HeroImage = () => {
 
           {}
           <div className={styles.rightSection}>
-            <a href="#как-это-работает" className={styles.button}>
+            <Link href="#как-это-работает" className={styles.button}>
               <span className={styles.buttonText}>как это работает в REDCAT</span>
               <ArrowRightIcon size={22} className={styles.buttonIcon} />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

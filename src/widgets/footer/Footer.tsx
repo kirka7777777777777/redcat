@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import classNames from "classnames";
 import { LogoAnimation } from "@/shared/ui";
 import styles from "./Footer.module.scss";
@@ -10,11 +11,11 @@ interface FooterProps {
 }
 
 const NAV_LINKS = [
-  { label: "услуги", href: "#услуги" },
-  { label: "кейсы", href: "#кейсы" },
-  { label: "подход", href: "#подход" },
-  { label: "о компании", href: "#о-компании" },
-  { label: "контакты", href: "#контакты" },
+  { label: "услуги", href: "/services" },
+  { label: "кейсы", href: "/cases" },
+  { label: "подход", href: "/approach" },
+  { label: "о компании", href: "/about" },
+  { label: "контакты", href: "/contacts" },
 ] as const;
 
 const SOCIAL_LINKS = [
@@ -42,9 +43,9 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
           </div>
           <nav className={styles.nav}>
             {NAV_LINKS.map(({ label, href }) => (
-              <a key={label} href={href} className={styles.navLink}>
+              <Link key={label} href={href} className={styles.navLink}>
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
@@ -76,13 +77,13 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
       {}
       <div className={styles.bottomSection}>
         <div className={styles.legalLinks}>
-          <a href="/privacy-policy" className={styles.legalLink}>
+          <Link href="/privacy-policy" className={styles.legalLink}>
             Политика конфиденциальности
-          </a>
+          </Link>
           <span className={styles.dot}>•</span>
-          <a href="/offer" className={styles.legalLink}>
+          <Link href="/offer" className={styles.legalLink}>
             Оферта
-          </a>
+          </Link>
         </div>
         <p className={styles.copyright}>© 2026 REDCAT. Все права защищены.</p>
       </div>

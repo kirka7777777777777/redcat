@@ -7,8 +7,10 @@ import Link from "next/link";
 import styles from "./CasesSlider.module.scss";
 
 import { getCases } from "@/entities/cases";
-import type { Case } from "@/entities/cases";
+import { getCasePreviewImage, getCaseServicesLabel } from "@/entities/cases";
 import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
+
+const DRAG_SENSITIVITY = 1.2;
 
 interface Slide {
   id: string;
@@ -19,32 +21,6 @@ interface Slide {
   businessStatus: string;
   businessStatusId: number;
   icon: string | null;
-}
-
-/**
- * Получить изображение кейса
- */
-function getCaseImage(caseItem: Case): string {
-  const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
-
-  if (caseItem.videoPreview) {
-    const cleanPath = caseItem.videoPreview.startsWith("/")
-      ? caseItem.videoPreview
-      : `/${caseItem.videoPreview}`;
-    return `${API_HOST}/storage${cleanPath}`;
-  }
-
-  return "/cases/placeholder.png";
-}
-
-/**
- * Получить услуги кейса в виде строки
- */
-function getCaseServices(caseItem: Case): string {
-  if (!caseItem.services || caseItem.services.length === 0) {
-    return "РАЗРАБОТКА";
-  }
-  return caseItem.services.map((s) => s.name.toUpperCase()).join(" • ");
 }
 
 type CasesSliderProps = {
@@ -66,9 +42,9 @@ export function CasesSlider({ className, limit = 6 }: CasesSliderProps) {
         const transformed: Slide[] = limitedCases.map((caseItem) => ({
           id: String(caseItem.id),
           slug: caseItem.slug,
-          imageSrc: getCaseImage(caseItem),
+          imageSrc: getCasePreviewImage(caseItem),
           title: caseItem.name,
-          services: getCaseServices(caseItem),
+          services: getCaseServicesLabel(caseItem),
           businessStatus: caseItem.businessStatus?.name || "Кейс",
           businessStatusId: caseItem.businessStatus?.id || 0,
           icon: getBusinessStatusIcon(caseItem.businessStatus?.id),
@@ -110,7 +86,7 @@ export function CasesSlider({ className, limit = 6 }: CasesSliderProps) {
       if (!isDragging || !dragStateRef.current) return;
       const { startX, scrollLeft } = dragStateRef.current;
       const x = event.clientX - rect.left;
-      const walk = (x - startX) * 1.2;
+      const walk = (x - startX) * DRAG_SENSITIVITY;
       trackRef.current.scrollLeft = scrollLeft - walk;
     },
     [isDragging]

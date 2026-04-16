@@ -7,7 +7,7 @@ import Link from "next/link";
 import styles from "./CasesGrid.module.scss";
 
 import { getCases } from "@/entities/cases";
-import type { Case } from "@/entities/cases";
+import { getCasePreviewImage, getCaseServicesLabel } from "@/entities/cases";
 import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
 
 type CaseCardSize = "small" | "large";
@@ -23,34 +23,9 @@ interface CaseCard {
   imageSrc: string;
 }
 
-/**
- * Получить изображение кейса
- */
-function getCaseImage(caseItem: Case): string {
-  const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
-
-  if (caseItem.videoPreview) {
-    const cleanPath = caseItem.videoPreview.startsWith("/")
-      ? caseItem.videoPreview
-      : `/${caseItem.videoPreview}`;
-    return `${API_HOST}/storage${cleanPath}`;
-  }
-
-  return "/cases/placeholder.png";
-}
-
-/**
- * Получить услуги кейса в виде строки
- */
-function getCaseServices(caseItem: Case): string {
-  if (!caseItem.services || caseItem.services.length === 0) {
-    return "РАЗРАБОТКА";
-  }
-  return caseItem.services.map((s) => s.name.toUpperCase()).join(" • ");
-}
-
 interface CasesGridProps {
   className?: string;
+  limit?: number;
   filters?: {
     tags?: number[];
     businessStatus?: number;
@@ -58,7 +33,7 @@ interface CasesGridProps {
   };
 }
 
-export function CasesGrid({ className, filters }: CasesGridProps) {
+export function CasesGrid({ className, filters, limit }: CasesGridProps) {
   const [items, setItems] = useState<CaseCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -84,8 +59,9 @@ export function CasesGrid({ className, filters }: CasesGridProps) {
           );
         }
 
-        // Берём только первые 10 кейсов (для страницы /cases)
-        const limitedCases = sortedCases.slice(0, 10);
+        // Берём только первые N кейсов (limit по умолчанию 10)
+        const maxCases = limit ?? 10;
+        const limitedCases = sortedCases.slice(0, maxCases);
 
         const transformed: CaseCard[] = limitedCases.map((caseItem, index) => {
           // Паттерн: 2 больших, 3 маленьких, 2 больших, 3 маленьких...
@@ -98,10 +74,10 @@ export function CasesGrid({ className, filters }: CasesGridProps) {
             slug: caseItem.slug,
             badge: caseItem.businessStatus?.name || "Кейс",
             badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
-            services: getCaseServices(caseItem),
+            services: getCaseServicesLabel(caseItem),
             title: caseItem.name,
             size,
-            imageSrc: getCaseImage(caseItem),
+            imageSrc: getCasePreviewImage(caseItem),
           };
         });
 
@@ -119,13 +95,11 @@ export function CasesGrid({ className, filters }: CasesGridProps) {
   }, [filters]);
 
   if (loading) {
-    return (
-      <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>Загрузка кейсов...</div>
-    );
+    return <div className={styles.statusMessage}>Загрузка кейсов...</div>;
   }
 
   if (error) {
-    return <div style={{ padding: "100px", textAlign: "center", color: "#fff" }}>{error}</div>;
+    return <div className={styles.statusMessage}>{error}</div>;
   }
 
   return (

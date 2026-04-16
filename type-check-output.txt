@@ -1,0 +1,5 @@
+
+> redcat@0.1.0 type-check
+> tsc --noEmit
+
+src/app/services/page.tsx(3,26): error TS6133: 'Advantages' is declared but its value is never read.

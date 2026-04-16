@@ -130,6 +130,12 @@
   color: var(--text-primary);
 }
 
+.statusMessage {
+  padding: 100px;
+  text-align: center;
+  color: #fff;
+}
+
 @media (max-width: 1200px) {
   .root {
     max-width: calc(100% - 64px);

@@ -5,6 +5,8 @@ const nextConfig = {
   sassOptions: {
     includePaths: ["./src"],
   },
+  // Настройка Turбopack для совместимости
+  turbopack: {},
   // Оптимизация изображений
   images: {
     unoptimized: true,
@@ -15,7 +17,6 @@ const nextConfig = {
   // Настройка импорта SVG как React компонентов
   webpack(config) {
     // 1) Находим встроенное правило Next/Webpack, которое матчится на svg, и исключаем из него svg
-    // чтобы избежать конфликтов (например, с image/asset loader'ом).
     const existingSvgRule = config.module.rules.find((rule) => {
       if (!rule || typeof rule !== "object") return false;
       if (!("test" in rule)) return false;
@@ -33,10 +34,6 @@ const nextConfig = {
         /\.svg$/i,
       ];
     }
-    const nextConfig = {
-      trailingSlash: false, // or false
-    };
-    module.exports = nextConfig;
 
     // 2) *.svg?url -> файл (asset/resource)
     config.module.rules.push({
@@ -53,10 +50,6 @@ const nextConfig = {
       use: ["@svgr/webpack"],
     });
     return config;
-  },
-  // Настройка Turbopack (для Next.js 16+)
-  turbopack: {
-    resolveAlias: {},
   },
 };
 

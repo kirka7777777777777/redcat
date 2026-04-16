@@ -1,92 +1,37 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import classNames from "classnames";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRightIcon, BurgerIcon, CloseIcon, LogoAnimation } from "@/shared/ui";
-import { useRouter } from "next/navigation";
+import { NAV_LINKS, SOCIAL_LINKS } from "./config";
+import { useBodyScrollLock } from "./useBodyScrollLock";
+import { useHeaderFullState } from "./useHeaderFullState";
 import styles from "./Header.module.scss";
 
-const SCROLL_THRESHOLD = 920;
+export const Header: React.FC = () => {
+  const pathname = usePathname();
+  const isDiscussPage = pathname === "/discuss";
+  const isServicesPage =
+    pathname.startsWith("/services") || pathname === "/contacts" || pathname === "/about";
+  const isCasesPage = pathname.startsWith("/cases");
 
-const NAV_LINKS = [
-  { label: "услуги", href: "/services" },
-  { label: "кейсы", href: "/cases" },
-  { label: "подход", href: "/approach" },
-  { label: "о компании", href: "/about" },
-  { label: "контакты", href: "/contacts" },
-] as const;
-
-const SOCIAL_LINKS = [
-  { label: "ДЗЕН", href: "#" },
-  { label: "ТЕЛЕГРАМ", href: "#" },
-  { label: "ВКОНТАКТЕ", href: "#" },
-  { label: "WORKSPACE", href: "#" },
-  { label: "DPROFILE", href: "#" },
-] as const;
-
-interface HeaderProps {
-  isDiscussPage?: boolean;
-  isServicesPage?: boolean;
-  isCasesPage?: boolean;
-}
-
-export const Header: React.FC<HeaderProps> = ({
-  isDiscussPage = false,
-  isServicesPage = false,
-  isCasesPage = false,
-}) => {
-  const [isFull, setIsFull] = React.useState(false);
+  const isFull = useHeaderFullState(pathname);
   const [isBurgerOpen, setIsBurgerOpen] = useState(false);
 
-  useEffect(() => {
-    if (!isDiscussPage && !isServicesPage && !isCasesPage) {
-      const handleScroll = () => {
-        setIsFull(window.scrollY >= SCROLL_THRESHOLD);
-      };
-      handleScroll();
-      window.addEventListener("scroll", handleScroll, { passive: true });
-      return () => window.removeEventListener("scroll", handleScroll);
-    }
-    return () => {};
-  }, [isDiscussPage, isServicesPage, isCasesPage]);
+  useBodyScrollLock(isBurgerOpen);
 
-  useEffect(() => {
-    if (isBurgerOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isBurgerOpen]);
-
-  const router = useRouter();
-
-  const handleClose = () => {
-    router.push("/");
-  };
-
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (isDiscussPage) {
-      e.preventDefault();
-      router.push(href);
-    }
-    setIsBurgerOpen(false);
-  };
-
-  const handleDiscussClick = () => {
-    router.push("/discuss");
+  const handleNavClick = () => {
     setIsBurgerOpen(false);
   };
 
   const toggleBurger = () => {
-    setIsBurgerOpen(!isBurgerOpen);
+    setIsBurgerOpen((prevState) => !prevState);
   };
 
   return (
     <>
-      {}
       <div
         className={classNames(styles.burgerMenuOverlay, {
           [styles.burgerMenuOverlayOpen]: isBurgerOpen,
@@ -104,37 +49,30 @@ export const Header: React.FC<HeaderProps> = ({
         })}
       >
         <div className={styles.inner}>
-          <a href="/" className={styles.logo} aria-label="REDCAT">
+          <Link href="/" className={styles.logo} aria-label="REDCAT">
             <LogoAnimation animate={true} />
-          </a>
+          </Link>
           <nav className={styles.nav}>
             {NAV_LINKS.map(({ label, href }) => (
-              <a
+              <Link
                 key={label}
                 href={href}
                 className={classNames(styles.navLink, "text-nav")}
-                onClick={(e) => handleNavClick(e, href)}
+                onClick={handleNavClick}
               >
                 {label}
-              </a>
+              </Link>
             ))}
           </nav>
           {isDiscussPage ? (
-            <button
-              className={classNames(styles.cta, styles.ctaClose, "text-button")}
-              onClick={handleClose}
-            >
+            <Link href="/" className={classNames(styles.cta, styles.ctaClose, "text-button")}>
               <span>закрыть</span>
               <CloseIcon size={20} />
-            </button>
+            </Link>
           ) : (
-            <button
-              type="button"
-              className={classNames(styles.cta, "text-button text-white bg-accent")}
-              onClick={handleDiscussClick}
-            >
+            <Link href="/discuss" className={classNames(styles.cta, "text-button text-white bg-accent")}>
               обсудить проект <ArrowRightIcon size={20} className={styles.ctaIcon} />
-            </button>
+            </Link>
           )}
           <button
             type="button"
@@ -148,15 +86,20 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
       </header>
 
-      {}
       <div
         className={classNames(styles.burgerMenu, {
           [styles.burgerMenuOpen]: isBurgerOpen,
         })}
       >
         <div className={styles.burgerMenuContent}>
-          {}
           <div className={styles.burgerLeft}>
+            <Link
+              href="/discuss"
+              className={classNames(styles.burgerDiscussButton, "text-button")}
+              onClick={handleNavClick}
+            >
+              обсудить проект <ArrowRightIcon size={20} className={styles.burgerDiscussIcon} />
+            </Link>
             <div className={styles.burgerContacts}>
               <a href="tel:+79539120552" className={styles.burgerContactLink}>
                 +7 953 912 0552
@@ -174,18 +117,17 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           </div>
 
-          {}
           <div className={styles.burgerRight}>
             <nav className={styles.burgerNav}>
               {NAV_LINKS.map(({ label, href }) => (
-                <a
+                <Link
                   key={label}
                   href={href}
                   className={classNames(styles.burgerNavLink, "text-nav")}
-                  onClick={(e) => handleNavClick(e, href)}
+                  onClick={handleNavClick}
                 >
                   {label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>

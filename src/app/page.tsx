@@ -1,6 +1,6 @@
-"use client";
 import classNames from "classnames";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import type { Metadata } from "next";
 import { Header } from "@/widgets/header/Header";
 import { Footer } from "@/widgets/footer";
 import { DiscussForm } from "@/widgets/discuss-form";
@@ -17,17 +17,16 @@ import { AboutCard } from "@/shared/ui";
 import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
 import styles from "./page.module.scss";
 
+export const metadata: Metadata = {
+  title: "REDCAT - цифровые продукты",
+  description: "Создаем цифровые продукты, которые масштабируют и поддерживают бизнес.",
+};
+
 export default function HomePage() {
-  const router = useRouter();
-
-  const handleDiscussClick = () => {
-    router.push("/discuss");
-  };
-
   return (
     <>
       <Header />
-      <main className="page-container" style={{ minHeight: "2500px" }}>
+      <main className={classNames("page-container", styles.main)}>
         {}
         <section className={styles.heroLogo}>
           <div className={styles.heroLogoAnimation}>
@@ -41,13 +40,9 @@ export default function HomePage() {
             <br />
             которые работают, когда мы уходим
           </p>
-          <button
-            type="button"
-            className={classNames(styles.ctaButton, "text-button")}
-            onClick={handleDiscussClick}
-          >
+          <Link href="/discuss" className={classNames(styles.ctaButton, "text-button")}>
             обсудить проект <ArrowRightIcon size={22} className={styles.ctaIcon} />
-          </button>
+          </Link>
         </section>
 
         <section className={styles.runningSection}>
@@ -58,14 +53,14 @@ export default function HomePage() {
         </section>
 
         <CasesSlider />
-        <CasesGrid />
+        <CasesGrid limit={5} />
 
         {}
         <RunningLineCases />
         <WorkStages />
         <HeroImage />
 
-        <div id="discuss-form" style={{ scrollMarginTop: "120px" }}>
+        <div id="discuss-form" className={styles.discussAnchor}>
           <DiscussForm />
         </div>
 
