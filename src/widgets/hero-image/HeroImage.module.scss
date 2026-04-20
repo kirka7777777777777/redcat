@@ -16,7 +16,7 @@
   margin-bottom: 80px;
   margin-top: 150px;
   background-color: #1a1a1a;
-  background-image: url("/images/cat_in_heand.png");
+  background-image: var(--hero-overlay-image);
   background-size: cover;
   background-position: center 1%;
 

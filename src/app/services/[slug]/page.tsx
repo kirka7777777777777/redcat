@@ -1,8 +1,5 @@
 // src/app/services/[slug]/page.tsx
-import { Header, Footer } from "@/widgets";
-import { DiscussForm } from "@/widgets/discuss-form";
-import { ServiceSidebar } from "@/widgets/service-sidebar/ServiceSidebar";
-import { ServiceLogo } from "@/widgets/service-logo/ServiceLogo";
+import { Header, Footer, DiscussForm, ServiceSidebar, ServiceLogo } from "@/widgets";
 import { getServiceBySlug, getServices } from "@/shared/api";
 import type { Service } from "@/shared/types/service";
 import Link from "next/link";

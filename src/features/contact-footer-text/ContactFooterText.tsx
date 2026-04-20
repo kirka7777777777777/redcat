@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React from "react";
+import { publicImages } from "@/shared/assets";
 import styles from "./ContactFooterText.module.scss";
 
 export const ContactFooterText: React.FC = () => {
@@ -11,7 +12,7 @@ export const ContactFooterText: React.FC = () => {
       <div className={styles.avatarSection}>
         <div className={styles.avatarCircle}>
           <div className={styles.avatarImage}>
-            <img src="/images/Irina.png" alt="Ирина" />
+            <img src={publicImages.irina} alt="Ирина" />
           </div>
         </div>
         <p className={styles.avatarName}>Ирина</p>

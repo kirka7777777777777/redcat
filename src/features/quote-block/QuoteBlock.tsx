@@ -44,5 +44,3 @@ export const QuoteBlock: React.FC = () => {
     </section>
   );
 };
-
-export default QuoteBlock;

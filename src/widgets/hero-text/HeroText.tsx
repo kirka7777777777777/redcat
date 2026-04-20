@@ -23,5 +23,3 @@ export const HeroText: React.FC = () => {
     </section>
   );
 };
-
-export default HeroText;

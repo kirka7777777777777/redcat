@@ -1,11 +1,8 @@
 "use client";
 import { useState } from "react";
-import { Header } from "@/widgets/header/Header";
-import { Footer } from "@/widgets/footer";
+import { Header, Footer, CasesGrid, DiscussForm } from "@/widgets";
 import { CasesText } from "@/features/cases-text";
 import { CasesFilter } from "@/features/cases-filter";
-import { CasesGrid } from "@/widgets/cases-grid/CasesGrid";
-import { DiscussForm } from "@/widgets/discuss-form/DiscussForm";
 import styles from "./page.module.scss";
 
 export default function CasesPage() {

@@ -1,5 +1,6 @@
 import React from "react";
 import classNames from "classnames";
+import { publicImages } from "@/shared/assets";
 import styles from "./AboutCard.module.scss";
 
 interface AboutCardProps {
@@ -98,13 +99,13 @@ export const AboutCard: React.FC<AboutCardProps> = ({ className }) => {
 
       {}
       <div className={styles.flowerWrapper}>
-        <FlowerAvatar src="/images/cat_flow.png" size={180} alt="REDCAT story" />
+        <FlowerAvatar src={publicImages.catFlow} size={180} alt="REDCAT story" />
       </div>
 
       {}
       <div className={styles.flowerWrapperSecond}>
         <FlowerAvatarStroke
-          src="/images/irina.png"
+          src={publicImages.irina}
           size={196}
           alt="Irina"
           stroke="#D32808"

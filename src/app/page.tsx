@@ -1,18 +1,20 @@
 import classNames from "classnames";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Header } from "@/widgets/header/Header";
-import { Footer } from "@/widgets/footer";
-import { DiscussForm } from "@/widgets/discuss-form";
-import { HeroImage } from "@/widgets/hero-image";
-import { WorkStages } from "@/widgets/work-stages";
-import { RunningLine } from "@/widgets/running-line/RunningLine";
-import { RunningLineCases } from "@/widgets/running-line-cases/RunningLineCases";
-import { AutoWriteTextMain } from "@/widgets/auto-write-text-main/AutoWriteTextMain";
-import { CasesGrid } from "@/widgets/cases-grid/CasesGrid";
-import { CasesSlider } from "@/widgets/cases-slider/CasesSlider";
-import { StatsBlock } from "@/widgets/stats-block/StatsBlock";
-import { Advantages } from "@/widgets/advantages/Advantages";
+import {
+  Header,
+  Footer,
+  DiscussForm,
+  HeroImage,
+  WorkStages,
+  RunningLine,
+  RunningLineCases,
+  AutoWriteTextMain,
+  CasesGrid,
+  CasesSlider,
+  StatsBlock,
+  Advantages,
+} from "@/widgets";
 import { AboutCard } from "@/shared/ui";
 import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
 import styles from "./page.module.scss";

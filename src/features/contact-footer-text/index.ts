@@ -1,0 +1,1 @@
+export { ContactFooterText } from "./ContactFooterText";

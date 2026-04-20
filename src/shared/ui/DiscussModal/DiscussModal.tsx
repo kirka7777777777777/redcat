@@ -7,7 +7,7 @@ import classNames from "classnames";
 import { ModalPortal } from "../ModalPortal";
 import { CloseIcon } from "../icons";
 import { discussFormSchema, type DiscussFormData } from "./schema";
-import { submitDiscussForm } from "@/features/discuss-form/api";
+import { submitDiscussForm } from "@/features/discuss-form";
 import { useToast } from "@/shared/ui/Toast/useToast";
 import styles from "./DiscussModal.module.scss";
 

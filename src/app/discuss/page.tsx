@@ -1,7 +1,5 @@
-import { Header } from "@/widgets/header/Header";
 import type { Metadata } from "next";
-import { Footer } from "@/widgets/footer";
-import { DiscussForm } from "@/widgets/discuss-form";
+import { Header, Footer, DiscussForm } from "@/widgets";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {

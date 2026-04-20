@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { discussFormSchema, type DiscussFormData } from "./schema";
-import { submitDiscussForm } from "@/features/discuss-form/api";
+import { submitDiscussForm } from "@/features/discuss-form";
 import { useToast } from "@/shared/ui/Toast/useToast";
 import styles from "./DiscussForm.module.scss";
 
