@@ -1,8 +1,6 @@
-import { Header, Footer } from "@/widgets";
 import type { Metadata } from "next";
-import { DiscussForm } from "@/widgets/discuss-form";
+import { Header, Footer, DiscussForm, ServicesGrid } from "@/widgets";
 import { ServiceText } from "@/features";
-import { ServicesGrid } from "@/widgets/services-grid/ServicesGrid";
 import { getServices } from "@/shared/api";
 import type { Service } from "@/shared/types/service";
 import styles from "./page.module.scss";

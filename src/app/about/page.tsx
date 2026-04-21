@@ -1,10 +1,10 @@
 import styles from "./page.module.scss";
 import type { Metadata } from "next";
-import { DisciplineCards } from "@/widgets/discipline-cards/DisciplineCards";
-import { QuoteBlock } from "@/features/quote-block/QuoteBlock";
-import { AboutInfo } from "@/features/about-info/AboutInfo";
-import { Header, Footer, DiscussForm } from "@/widgets";
-import { PracticeCards } from "@/widgets/practice-cards/PracticeCards";
+import { publicImages } from "@/shared/assets";
+import { DisciplineCards } from "@/widgets/discipline-cards";
+import { QuoteBlock } from "@/features/quote-block";
+import { AboutInfo } from "@/features/about-info";
+import { Header, Footer, DiscussForm, PracticeCards } from "@/widgets";
 
 export const metadata: Metadata = {
   title: "О компании - REDCAT",
@@ -111,12 +111,12 @@ export default function AboutPage() {
 
           {/* Аватары вплотную друг к другу */}
           <div className={styles.flowerWrapper}>
-            <FlowerAvatar src="/images/cat_flow.png" size={200} alt="REDCAT story" />
+            <FlowerAvatar src={publicImages.catFlow} size={200} alt="REDCAT story" />
           </div>
 
           <div className={styles.flowerWrapperSecond}>
             <FlowerAvatarStroke
-              src="/images/Irina.png"
+              src={publicImages.irina}
               size={196}
               alt="Ирина"
               stroke="#ffffff"

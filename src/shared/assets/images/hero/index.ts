@@ -1,21 +1,5 @@
+import { publicImages } from "../../public-images";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-export const heroBg = '/images/cat_in_heand.png';
+export const heroBg = publicImages.catInHand;
 
 export default heroBg;

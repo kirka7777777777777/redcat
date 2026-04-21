@@ -1,7 +1,9 @@
 import type { Case } from "./types";
+import { publicImages } from "@/shared/assets";
 
 const CASES_API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
-const CASES_DEFAULT_IMAGE = "/images/cat_in_heand.png";
+
+const CASES_DEFAULT_IMAGE = publicImages.catInHand;
 const CASES_DEFAULT_SERVICE = "РАЗРАБОТКА";
 const CASES_STORAGE_PREFIX = "/storage";
 

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { Header } from "@/widgets/header/Header";
-import { Footer } from "@/widgets/footer";
-import { HeritageGrid } from "@/widgets/heritage-grid/HeritageGrid";
-import { WorkStages } from "@/widgets/work-stages/WorkStages";
-import { WorkflowBlock } from "@/widgets/workflow-block/WorkflowBlock";
-import { DiscussForm } from "@/widgets/discuss-form/DiscussForm";
-import { ApproachText } from "@/widgets/approach-text/ApproachText";
-import { FAQBlock } from "@/widgets/faq/FAQBlock";
+import {
+  Header,
+  Footer,
+  HeritageGrid,
+  WorkStages,
+  WorkflowBlock,
+  DiscussForm,
+  ApproachText,
+  FAQBlock,
+} from "@/widgets";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
