@@ -105,8 +105,7 @@
   margin-bottom: 24px;
 }
 
-
-.cardIcon {
+.cardHeader svg {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
@@ -122,10 +121,7 @@
   text-transform: uppercase;
   margin: 0;
 
-  .red & {
-    color: white;
-  }
-
+  .red &,
   .dark & {
     color: white;
   }
@@ -154,10 +150,7 @@
     color: var(--text-primary);
   }
 
-  .red & {
-    color: white;
-  }
-
+  .red &,
   .dark & {
     color: white;
   }
@@ -173,33 +166,21 @@
 
 .light {
   background-color: #f5f5f5;
-
-  .cardIcon {
-    filter: none;
-  }
 }
 
 .red {
   background-color: #e92d0a;
-
-  .cardIcon {
-    filter: brightness(0) invert(1);
-  }
 }
 
 .dark {
   background-color: #18191a;
-
-  .cardIcon {
-    filter: brightness(0) invert(1);
-  }
 }
 
 @media (max-width: 768px) {
   .cardHeader {
     margin-bottom: 16px;
   }
-  
+
   .cardHeader svg {
     width: 40px;
     height: 40px;

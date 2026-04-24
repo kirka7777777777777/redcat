@@ -1,46 +1,50 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./QuoteBlock.module.scss";
 
-const accentText = "Строй так, чтобы осталось. Работай так, чтобы доверили снова.";
+const QUOTE_TEXT = "Строй так, чтобы осталось. Работай так, чтобы доверили снова.";
+const ANIMATION_DELAY = 60;
 
-export const QuoteBlock: React.FC = () => {
+export const QuoteBlock = () => {
   const [displayedText, setDisplayedText] = useState("");
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
     if (hasAnimated) return;
 
-    let timeout: NodeJS.Timeout;
-
-    if (displayedText.length < accentText.length) {
-      timeout = setTimeout(() => {
-        setDisplayedText(accentText.slice(0, displayedText.length + 1));
-      }, 60);
-    } else {
-      setHasAnimated(true);
+    if (displayedText.length < QUOTE_TEXT.length) {
+      const timeout = setTimeout(() => {
+        setDisplayedText(QUOTE_TEXT.slice(0, displayedText.length + 1));
+      }, ANIMATION_DELAY);
+      return () => clearTimeout(timeout);
     }
 
-    return () => clearTimeout(timeout);
+    setHasAnimated(true);
   }, [displayedText, hasAnimated]);
 
   return (
     <section className={styles.quoteBlock}>
       <div className={styles.container}>
         <h2 className={styles.heading}>
-          <span className={classNames(styles.stick, styles.stickLeft)}>
-            <span className={styles.dot} />
-          </span>
-          <span className={styles.accentText}>
-            {displayedText}
-          </span>
-          <span className={classNames(styles.stick, styles.stickRight)}>
-            <span className={styles.dot} />
-          </span>
+          <DecorativeStick position="left" />
+          <span className={styles.accentText}>{displayedText}</span>
+          <DecorativeStick position="right" />
         </h2>
       </div>
     </section>
+  );
+};
+
+type StickPosition = "left" | "right";
+
+const DecorativeStick = ({ position }: { position: StickPosition }) => {
+  const stickClass = position === "left" ? styles.stickLeft : styles.stickRight;
+
+  return (
+    <span className={classNames(styles.stick, stickClass)}>
+      <span className={styles.dot} />
+    </span>
   );
 };

@@ -45,7 +45,74 @@ const STAGES = [
     description:
       "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
   },
-];
+] as const;
+
+const BREAKPOINT = 1200;
+const DEBOUNCE_DELAY = 300;
+const VISIBLE_RATIO = 0.5;
+const TOP_OFFSET = 80;
+
+const isViewportCenter = (rect: DOMRect, viewportCenter: number): boolean => {
+  const cardCenter = rect.top + rect.height / 2;
+  return Math.abs(cardCenter - viewportCenter) < viewportCenter * VISIBLE_RATIO;
+};
+
+const calculateStickyTransform = (
+  sectionRect: DOMRect,
+  wrapperHeight: number,
+  viewportHeight: number
+): { transform: string; opacity: string } => {
+  const sectionBottom = sectionRect.bottom;
+  const sectionTop = sectionRect.top;
+  const shouldStick = sectionTop < TOP_OFFSET;
+  const sectionStillVisible = sectionBottom > 0;
+
+  if (!shouldStick || !sectionStillVisible) {
+    return { transform: "translateY(0)", opacity: "1" };
+  }
+
+  const translateY = Math.min(
+    TOP_OFFSET - sectionRect.top,
+    sectionBottom - wrapperHeight - TOP_OFFSET
+  );
+
+  if (sectionBottom < wrapperHeight + TOP_OFFSET) {
+    return {
+      transform: `translateY(${sectionBottom - wrapperHeight - 20}px)`,
+      opacity: "0",
+    };
+  }
+
+  return {
+    transform: `translateY(${Math.max(0, translateY)}px)`,
+    opacity: "1",
+  };
+};
+
+type StageCardProps = {
+  stage: typeof STAGES[0];
+  index: number;
+  isVisible: boolean;
+  setRef: (index: number) => (el: HTMLDivElement | null) => void;
+};
+
+const StageCard = ({ stage, index, isVisible, setRef }: StageCardProps) => (
+  <div
+    ref={setRef(index)}
+    className={`${styles.stageBlock} ${isVisible ? styles.stageBlockVisible : ""}`}
+  >
+    <div className={styles.stageHeader}>
+      <div className={styles.stageNumber}>
+        <span className={styles.stageNumberCurrent}>{index + 1}</span>
+        <span className={styles.stageNumberTotal}> / {STAGES.length}</span>
+      </div>
+      <h3 className={styles.stageTitle}>{stage.title}</h3>
+    </div>
+    <div className={styles.stageDescriptionWrapper}>
+      <p className={styles.stageDescription}>{stage.description}</p>
+    </div>
+  </div>
+);
 
 export const WorkStages = () => {
   const router = useRouter();
@@ -55,33 +122,26 @@ export const WorkStages = () => {
   const [visibleCards, setVisibleCards] = useState<Set<number>>(new Set());
   const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleCtaClick = () => {
-    router.push("/discuss");
-  };
+  const handleCtaClick = () => router.push("/discuss");
 
-  // Карточки раскрываются с задержкой после остановки скролла
   useEffect(() => {
     const handleScroll = () => {
-      if (debounceTimerRef.current) {
-        clearTimeout(debounceTimerRef.current);
-      }
+      if (debounceTimerRef.current) clearTimeout(debounceTimerRef.current);
 
       debounceTimerRef.current = setTimeout(() => {
-        // Определяем, какие карточки в зоне видимости (центр экрана)
         const viewportCenter = window.innerHeight / 2;
         const newVisible = new Set<number>();
 
-        cardRefs.current.forEach((ref, index) => {
+        cardRefs.current.forEach((ref) => {
           if (!ref) return;
           const rect = ref.getBoundingClientRect();
-          const cardCenter = rect.top + rect.height / 2;
-          if (Math.abs(cardCenter - viewportCenter) < viewportCenter * 0.5) {
-            newVisible.add(index);
+          if (isViewportCenter(rect, viewportCenter)) {
+            newVisible.add(cardRefs.current.indexOf(ref));
           }
         });
 
         setVisibleCards(newVisible);
-      }, 300);
+      }, DEBOUNCE_DELAY);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -93,59 +153,26 @@ export const WorkStages = () => {
     };
   }, []);
 
-  // Sticky-логика через JS-трансформ (отключена на мобильных и планшетах <=1200px)
   useEffect(() => {
-    const checkStaticMode = () => window.innerWidth <= 1200;
-
     const wrapper = leftBlockRef.current;
     const section = sectionRef.current;
     if (!wrapper || !section) return;
 
-    // Если планшет — сбрасываем стили и выходим
-    if (checkStaticMode()) {
-      wrapper.style.transform = "none";
-      wrapper.style.opacity = "1";
-      return;
-    }
+    const checkStaticMode = () => window.innerWidth <= BREAKPOINT;
 
     const handleScroll = () => {
       if (checkStaticMode()) return;
 
       const sectionRect = section.getBoundingClientRect();
-      const sectionBottom = sectionRect.bottom;
-      const leftBlockHeight = wrapper.offsetHeight;
-      const topOffset = 80;
-
-      const sectionTop = sectionRect.top;
-      const shouldStick = sectionTop < topOffset;
-      const sectionStillVisible = sectionBottom > 0;
-
-      if (shouldStick && sectionStillVisible) {
-        const translateY = Math.min(
-          topOffset - sectionRect.top,
-          sectionBottom - leftBlockHeight - topOffset
-        );
-        wrapper.style.transform = `translateY(${Math.max(0, translateY)}px)`;
-        wrapper.style.opacity = "1";
-      }
-
-      // Когда секция уходит — скрываем
-      if (sectionBottom < leftBlockHeight + topOffset) {
-        wrapper.style.opacity = "0";
-        wrapper.style.transform = `translateY(${sectionBottom - leftBlockHeight - 20}px)`;
-      }
-
-      // Когда секция ещё не дошла до sticky-зоны
-      if (!shouldStick) {
-        wrapper.style.transform = "translateY(0)";
-        wrapper.style.opacity = "1";
-      }
+      const { transform, opacity } = calculateStickyTransform(
+        sectionRect,
+        wrapper.offsetHeight,
+        window.innerHeight
+      );
+      wrapper.style.transform = transform;
+      wrapper.style.opacity = opacity;
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    // Слушаем ресайз для переключения режима
     const handleResize = () => {
       if (checkStaticMode()) {
         wrapper.style.transform = "none";
@@ -154,7 +181,10 @@ export const WorkStages = () => {
         handleScroll();
       }
     };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleResize);
+    handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -190,23 +220,13 @@ export const WorkStages = () => {
 
         <div className={styles.stagesList}>
           {STAGES.map((stage, index) => (
-            <div
+            <StageCard
               key={index}
-              ref={setCardRef(index)}
-              data-index={index}
-              className={`${styles.stageBlock} ${visibleCards.has(index) ? styles.stageBlockVisible : ""}`}
-            >
-              <div className={styles.stageHeader}>
-                <div className={styles.stageNumber}>
-                  <span className={styles.stageNumberCurrent}>{index + 1}</span>
-                  <span className={styles.stageNumberTotal}> / 8</span>
-                </div>
-                <h3 className={styles.stageTitle}>{stage.title}</h3>
-              </div>
-              <div className={styles.stageDescriptionWrapper}>
-                <p className={styles.stageDescription}>{stage.description}</p>
-              </div>
-            </div>
+              stage={stage}
+              index={index}
+              isVisible={visibleCards.has(index)}
+              setRef={setCardRef}
+            />
           ))}
         </div>
       </div>

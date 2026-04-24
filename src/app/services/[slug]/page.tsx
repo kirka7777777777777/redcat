@@ -1,11 +1,9 @@
-// src/app/services/[slug]/page.tsx
 import { Header, Footer, DiscussForm, ServiceSidebar, ServiceLogo } from "@/widgets";
 import { getServiceBySlug, getServices } from "@/shared/api";
 import type { Service } from "@/shared/types/service";
 import Link from "next/link";
 import styles from "./page.module.scss";
 
-// Функция для генерации статических параметров
 export async function generateStaticParams() {
   try {
     const response = await getServices();
@@ -18,8 +16,7 @@ export async function generateStaticParams() {
 
 async function getServiceData(slug: string): Promise<Service | null> {
   try {
-    const service = await getServiceBySlug(slug);
-    return service;
+    return await getServiceBySlug(slug);
   } catch (error) {
     console.error(`Failed to fetch service with slug ${slug}:`, error);
     return null;
@@ -31,65 +28,19 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = await getServiceData(slug);
 
   if (!service) {
-    return (
-      <>
-        <Header />
-        <main className={styles.servicePage}>
-          <div className={styles.container}>
-            <h1>Услуга не найдена</h1>
-            <Link href="/services">← Вернуться к списку</Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
+    return <ServiceNotFound />;
   }
-
-  // Парсим HTML контент для отображения
-  const renderContent = () => {
-    return { __html: service.content };
-  };
 
   return (
     <>
       <Header />
       <main className={styles.servicePage}>
         <div className={styles.container}>
-          {/* Левая панель + Основной контент */}
           <div className={styles.contentWrapper}>
-            {/* Левая боковая панель */}
             <ServiceSidebar />
-
-            {/* Основной контент */}
-            <div className={styles.mainContent}>
-              {/* Заголовок с логотипом */}
-              <section className={styles.serviceHeader}>
-                <div className={styles.headerTop}>
-                  <div>
-                    <h1 className={styles.serviceTitle}>{service.name}</h1>
-                    <div className={styles.tabs}>
-                      <button className={`${styles.tab} ${styles.active}`}>
-                        {service.meta_title}
-                      </button>
-                    </div>
-                  </div>
-                  <ServiceLogo />
-                </div>
-              </section>
-
-              {/* Краткое описание */}
-              <section id="description" className={styles.section}>
-                <p className={styles.sectionText}>{service.short_description}</p>
-              </section>
-
-              {/* Основной контент из бэкенда */}
-              <section id="content" className={styles.section}>
-                <div className={styles.serviceContent} dangerouslySetInnerHTML={renderContent()} />
-              </section>
-            </div>
+            <MainContent service={service} />
           </div>
 
-          {/* Форма */}
           <section className={styles.formSection}>
             <DiscussForm
               heading="Напишите нам. Даже если не знаете, с чего начать."
@@ -97,12 +48,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             />
           </section>
 
-          {/* Другие услуги */}
           <section className={styles.otherServices}>
             <h2 className={styles.sectionTitleCenter}>Другие услуги</h2>
-            <div className={styles.servicesGrid}>
-              {/* Здесь можно добавить загрузку других услуг */}
-            </div>
+            <div className={styles.servicesGrid} />
           </section>
         </div>
       </main>
@@ -110,3 +58,63 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     </>
   );
 }
+
+const ServiceNotFound = () => (
+  <>
+    <Header />
+    <main className={styles.servicePage}>
+      <div className={styles.container}>
+        <h1>Услуга не найдена</h1>
+        <Link href="/services">← Вернуться к списку</Link>
+      </div>
+    </main>
+    <Footer />
+  </>
+);
+
+type MainContentProps = {
+  service: Service;
+};
+
+const MainContent = ({ service }: MainContentProps) => (
+  <div className={styles.mainContent}>
+    <ServiceHeader name={service.name} metaTitle={service.meta_title} />
+    <Section id="description" content={service.short_description} />
+    <Section id="content" content={service.content} isHtml />
+  </div>
+);
+
+type ServiceHeaderProps = {
+  name: string;
+  metaTitle: string;
+};
+
+const ServiceHeader = ({ name, metaTitle }: ServiceHeaderProps) => (
+  <section className={styles.serviceHeader}>
+    <div className={styles.headerTop}>
+      <div>
+        <h1 className={styles.serviceTitle}>{name}</h1>
+        <div className={styles.tabs}>
+          <button className={`${styles.tab} ${styles.active}`}>{metaTitle}</button>
+        </div>
+      </div>
+      <ServiceLogo />
+    </div>
+  </section>
+);
+
+type SectionProps = {
+  id: string;
+  content: string;
+  isHtml?: boolean;
+};
+
+const Section = ({ id, content, isHtml = false }: SectionProps) => (
+  <section id={id} className={styles.section}>
+    {isHtml ? (
+      <div className={styles.serviceContent} dangerouslySetInnerHTML={{ __html: content }} />
+    ) : (
+      <p className={styles.sectionText}>{content}</p>
+    )}
+  </section>
+);

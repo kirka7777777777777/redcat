@@ -5,40 +5,49 @@ import flowerIcon from "@/shared/assets/images/approach/flower-icon.svg?url";
 import plateIcon from "@/shared/assets/images/approach/plate.svg?url";
 import squaresIcon from "@/shared/assets/images/approach/squares.svg?url";
 
-const heritageData = [
+const HERITAGE_CARDS = [
   {
+    id: "legacy",
     title: "ПРОДУКТ КАК НАСЛЕДИЕ",
     mainText: "Мы проектируем не для демо, а для передачи.",
     secondaryText:
       "Архитектура, выбор стека, структура репозитория — всё продумывается так, чтобы инженер клиента, когда будет готов, мог разобраться без нас.",
     variant: "dark",
-    icon: plateIcon, 
+    icon: plateIcon,
+    column: "left",
   },
   {
+    id: "honesty",
     title: "ЧЕСТНОСТЬ ВМЕСТО ОБЕЩАНИЙ",
     mainText:
       "Если задача рискованна — мы скажем. Если срок нереалистичен — мы предложим альтернативу. Если что-то выходит за наш профиль — мы честно об этом предупредим.",
     secondaryText: "Но если мы взялись — гарантируем результат, а не просто «сдачу проекта».",
     variant: "light",
-    icon: flowerIcon, 
+    icon: flowerIcon,
+    column: "left",
   },
   {
+    id: "docs",
     title: "ЖИВАЯ ДОКУМЕНТАЦИЯ",
     mainText:
       "Документация — не PDF в архиве, а часть кодовой базы. Мы ведём её в согласованном формате и обновляем при каждом изменении.",
     secondaryText: "Это не «отчёт для заказчика» — это инструмент поддержки.",
     variant: "light",
-    icon: flashIcon, 
+    icon: flashIcon,
+    column: "center",
   },
   {
+    id: "responsibility",
     title: "ОТВЕТСТВЕННОСТЬ ЗА ЦЕЛОЕ",
     mainText:
       "Мы не передаём «готовый фронтенд» аналитику и «бэкенд» дизайнеру. У нас — единый поток ответственности: от бизнес-аналитика до девопса.",
     secondaryText: "Это исключает разрывы, дублирование и «а кто за это отвечает?».",
     variant: "light",
-    icon: circlesIcon, 
+    icon: circlesIcon,
+    column: "center",
   },
   {
+    id: "analysis",
     title: "АНАЛИЗ ДО ПЕРВОЙ СТРОЧКИ КОДА",
     mainText: "Мы не начинаем разработку, пока не ответим на 3 вопроса:",
     listItems: [
@@ -48,83 +57,98 @@ const heritageData = [
     ],
     secondaryText: "Только после этого — архитектура, дизайн, код.",
     variant: "red",
-    icon: squaresIcon, 
+    icon: squaresIcon,
+    column: "right",
+    isLarge: true,
   },
-];
+] as const;
+
+const COLUMNS = ["left", "center", "right"] as const;
+type ColumnType = typeof COLUMNS[number];
 
 export const HeritageGrid = () => {
-  const leftCards = heritageData.slice(0, 2);
-  const centerCards = heritageData.slice(2, 4);
-  const rightCard = heritageData[4];
-
   return (
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.grid}>
-          {}
-          <div className={styles.column}>
-            {leftCards.map((card, idx) => (
-              <div key={idx} className={`${styles.card} ${styles[card.variant]}`}>
-                <div className={styles.cardHeader}>
-                  {card.icon && <img src={card.icon} alt="" className={styles.cardIcon} />}
-                  <h3 className={styles.cardTitle}>{card.title}</h3>
-                </div>
-                <div className={styles.cardContent}>
-                  <p className={styles.cardMainText}>{card.mainText}</p>
-                  {card.secondaryText && (
-                    <p className={styles.cardSecondaryText}>{card.secondaryText}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {}
-          <div className={styles.column}>
-            {centerCards.map((card, idx) => (
-              <div key={idx} className={`${styles.card} ${styles.light}`}>
-                <div className={styles.cardHeader}>
-                  {card.icon && <img src={card.icon} alt="" className={styles.cardIcon} />}
-                  <h3 className={styles.cardTitle}>{card.title}</h3>
-                </div>
-                <div className={styles.cardContent}>
-                  <p className={styles.cardMainText}>{card.mainText}</p>
-                  {card.secondaryText && (
-                    <p className={styles.cardSecondaryText}>{card.secondaryText}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {}
-          <div className={styles.column}>
-            {rightCard && (
-              <div className={`${styles.card} ${styles.red} ${styles.largeCard}`}>
-                <div className={styles.cardHeader}>
-                  {rightCard.icon && (
-                    <img src={rightCard.icon} alt="" className={styles.cardIcon} />
-                  )}
-                  <h3 className={styles.cardTitle}>{rightCard.title}</h3>
-                </div>
-                <div className={styles.cardContent}>
-                  <p className={styles.cardMainText}>{rightCard.mainText}</p>
-                  {rightCard.listItems && (
-                    <ul className={styles.cardList}>
-                      {rightCard.listItems.map((li, i) => (
-                        <li key={i}>{li}</li>
-                      ))}
-                    </ul>
-                  )}
-                  {rightCard.secondaryText && (
-                    <p className={styles.cardSecondaryText}>{rightCard.secondaryText}</p>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
+          {COLUMNS.map((column) => (
+            <Column key={column} column={column} cards={HERITAGE_CARDS} />
+          ))}
         </div>
       </div>
     </section>
   );
 };
+
+type ColumnProps = {
+  column: ColumnType;
+  cards: typeof HERITAGE_CARDS;
+};
+
+const Column = ({ column, cards }: ColumnProps) => {
+  const columnCards = cards.filter((card) => card.column === column);
+
+  return (
+    <div className={styles.column}>
+      {columnCards.map((card) => (
+        <HeritageCard key={card.id} card={card} />
+      ))}
+    </div>
+  );
+};
+
+type HeritageCardProps = {
+  card: typeof HERITAGE_CARDS[0];
+};
+
+const HeritageCard = ({ card }: HeritageCardProps) => {
+  const cardClass = `${styles.card} ${styles[card.variant]} ${card.isLarge ? styles.largeCard : ""}`;
+
+  return (
+    <div className={cardClass}>
+      <CardHeader title={card.title} icon={card.icon} variant={card.variant} />
+      <CardContent
+        mainText={card.mainText}
+        secondaryText={card.secondaryText}
+        listItems={card.listItems}
+      />
+    </div>
+  );
+};
+
+type CardHeaderProps = {
+  title: string;
+  icon: string;
+  variant: string;
+};
+
+const CardHeader = ({ title, icon, variant }: CardHeaderProps) => (
+  <div className={`${styles.cardHeader} ${variant === "red" ? styles.red : ""}`}>
+    {icon && <img src={icon} alt="" className={styles.cardIcon} />}
+    <h3 className={styles.cardTitle}>{title}</h3>
+  </div>
+);
+
+type CardContentProps = {
+  mainText: string;
+  secondaryText?: string;
+  listItems?: readonly string[];
+};
+
+const CardContent = ({ mainText, secondaryText, listItems }: CardContentProps) => (
+  <div className={styles.cardContent}>
+    <p className={styles.cardMainText}>{mainText}</p>
+
+    {listItems && (
+      <ul className={styles.cardList}>
+        {listItems.map((item, index) => (
+          <li key={index}>{item}</li>
+        ))}
+      </ul>
+    )}
+
+    {secondaryText && !listItems && (
+      <p className={styles.cardSecondaryText}>{secondaryText}</p>
+    )}
+  </div>
+);

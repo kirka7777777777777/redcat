@@ -1,31 +1,56 @@
-"use client";
-
-import React from "react";
 import styles from "./ContactQuestions.module.scss";
 
-export const ContactQuestions: React.FC = () => {
+const QUESTIONS = [
+  {
+    id: 1,
+    text: "Есть ли у вас готовое ТЗ или прототип?",
+    decorations: { left: "flipped", right: "flipped" },
+  },
+  {
+    id: 2,
+    text: "Какую бизнес-проблему вы решаете?",
+    decorations: { left: null, right: null },
+  },
+  {
+    id: 3,
+    text: "Какой бюджет вы рассматриваете?",
+    decorations: { left: "reverse", right: "reverse" },
+  },
+] as const;
+
+const HEADING = "Что писать?";
+const DESCRIPTION = "Чтобы мы могли дать полезный ответ, расскажите:";
+
+const QuestionCard = ({ question }: { question: typeof QUESTIONS[0] }) => {
+  const leftClass = question.decorations.left
+    ? `${styles.cardDecorationLeft} ${styles[`cardDecorationLeft${capitalize(question.decorations.left)}`]}`
+    : styles.cardDecorationLeft;
+
+  const rightClass = question.decorations.right
+    ? `${styles.cardDecorationRight} ${styles[`cardDecorationRight${capitalize(question.decorations.right)}`]}`
+    : styles.cardDecorationRight;
+
+  return (
+    <div className={styles.card}>
+      <div className={leftClass} />
+      <div className={rightClass} />
+      <p className={styles.cardText}>{question.text}</p>
+    </div>
+  );
+};
+
+const capitalize = (str: string | null) => str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
+
+export const ContactQuestions = () => {
   return (
     <section className={styles.contactQuestions}>
       <div className={styles.container}>
-        <h2 className={styles.heading}>Что писать?</h2>
-        <p className={styles.description}>Чтобы мы могли дать полезный ответ, расскажите:</p>
-
+        <h2 className={styles.heading}>{HEADING}</h2>
+        <p className={styles.description}>{DESCRIPTION}</p>
         <div className={styles.cards}>
-          <div className={styles.card}>
-            <div className={`${styles.cardDecorationLeft} ${styles.cardDecorationLeftFlipped}`} />
-            <div className={`${styles.cardDecorationRight} ${styles.cardDecorationRightFlipped}`} />
-            <p className={styles.cardText}>Есть ли у вас готовое ТЗ или прототип?</p>
-          </div>
-          <div className={styles.card}>
-            <div className={styles.cardDecorationLeft} />
-            <div className={styles.cardDecorationRight} />
-            <p className={styles.cardText}>Какую бизнес-проблему вы решаете?</p>
-          </div>
-          <div className={styles.card}>
-            <div className={`${styles.cardDecorationLeft} ${styles.cardDecorationLeftReverse}`} />
-            <div className={`${styles.cardDecorationRight} ${styles.cardDecorationRightReverse}`} />
-            <p className={styles.cardText}>Какой бюджет вы рассматриваете?</p>
-          </div>
+          {QUESTIONS.map((question) => (
+            <QuestionCard key={question.id} question={question} />
+          ))}
         </div>
       </div>
     </section>
