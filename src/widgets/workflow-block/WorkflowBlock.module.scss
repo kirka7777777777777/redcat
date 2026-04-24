@@ -158,14 +158,14 @@
     height: 130%;
     background: radial-gradient(
       ellipse at center bottom,
-      rgba(255, 38, 0, 0.85) 0%,      // 🔴 Очень яркий красный
-      rgba(255, 38, 0, 0.55) 15%,
-      rgba(255, 39, 1, 0.3) 35%,
+      rgb(255, 40, 0) 0%,      // 🔴 Очень яркий красный
+      rgba(255, 38, 0, 0.93) 15%,
+      rgba(220, 56, 25, 0.71) 35%,
       rgba(255, 255, 255, 0.15) 55%,   // 🟡 Тёплый переход к белому
       rgb(255, 255, 255) 75%,
       transparent 100%
     );
-    filter: blur(45px);
+    filter: blur(40px);
     clip-path: polygon(
       20% 100%,
       80% 100%, 

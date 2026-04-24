@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import classNames from "classnames";
@@ -26,11 +24,20 @@ const SOCIAL_LINKS = [
   { label: "DPROFILE", href: "#" },
 ] as const;
 
+const LEGAL_LINKS = [
+  { label: "Политика конфиденциальности", href: "/privacy-policy" },
+  { label: "Оферта", href: "/offer" },
+] as const;
+
+const COPYRIGHT = "© 2026 REDCAT. Все права защищены.";
+const TAGLINE = "Продукты, которые живут после нас";
+const PHONE = "+7 953 912 0552";
+const EMAIL = "hello@proredcat.com";
+
 export const Footer: React.FC<FooterProps> = ({ className }) => {
   return (
     <footer className={classNames(styles.footer, className)}>
       <div className={styles.topSection}>
-        {}
         <div className={styles.leftColumn}>
           <div className={styles.logoWrapper}>
             <div className={styles.logo}>
@@ -38,7 +45,7 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
             </div>
             <span className={styles.dash}></span>
             <div className={styles.tagline}>
-              <span className={styles.taglineText}>Продукты, которые живут после нас</span>
+              <span className={styles.taglineText}>{TAGLINE}</span>
             </div>
           </div>
           <nav className={styles.nav}>
@@ -50,20 +57,18 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
           </nav>
         </div>
 
-        {}
         <div className={styles.rightColumn}>
           <div className={styles.contacts}>
-            <a href="tel:+79539120552" className={styles.contactLink}>
-              +7 953 912 0552
+            <a href={`tel:${PHONE}`} className={styles.contactLink}>
+              {PHONE}
             </a>
-            <a href="mailto:hello@proredcat.com" className={styles.contactLink}>
-              hello@proredcat.com
+            <a href={`mailto:${EMAIL}`} className={styles.contactLink}>
+              {EMAIL}
             </a>
           </div>
         </div>
       </div>
 
-      {}
       <div className={styles.socialSection}>
         <div className={styles.socialLinks}>
           {SOCIAL_LINKS.map(({ label, href }) => (
@@ -74,18 +79,18 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
         </div>
       </div>
 
-      {}
       <div className={styles.bottomSection}>
         <div className={styles.legalLinks}>
-          <Link href="/privacy-policy" className={styles.legalLink}>
-            Политика конфиденциальности
-          </Link>
-          <span className={styles.dot}>•</span>
-          <Link href="/offer" className={styles.legalLink}>
-            Оферта
-          </Link>
+          {LEGAL_LINKS.map((link, index) => (
+            <React.Fragment key={link.label}>
+              <Link href={link.href} className={styles.legalLink}>
+                {link.label}
+              </Link>
+              {index < LEGAL_LINKS.length - 1 && <span className={styles.dot}>•</span>}
+            </React.Fragment>
+          ))}
         </div>
-        <p className={styles.copyright}>© 2026 REDCAT. Все права защищены.</p>
+        <p className={styles.copyright}>{COPYRIGHT}</p>
       </div>
     </footer>
   );

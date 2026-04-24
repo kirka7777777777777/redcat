@@ -1,49 +1,74 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./AutoWriteTextMain.module.scss";
 
-const mainText =
-  "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
-const accentPhrases = ["Без технического мусора. С чистым \n кодом и живой документацией."];
+const MAIN_TEXT = "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
+const ACCENT_PHRASES = ["Без технического мусора. С чистым \n кодом и живой документацией."] as const;
 
-export const AutoWriteTextMain: React.FC = () => {
-  const [currentPhraseIndex, setCurrentPhraseIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
+const TYPE_SPEED = 100;
+const DELETE_SPEED = 50;
+const PAUSE_DURATION = 2000;
+
+type TypewriterState = {
+  displayedText: string;
+  isDeleting: boolean;
+  isPaused: boolean;
+  phraseIndex: number;
+};
+
+const useTypewriter = (phrases: readonly string[]) => {
+  const [state, setState] = useState<TypewriterState>({
+    displayedText: "",
+    isDeleting: false,
+    isPaused: false,
+    phraseIndex: 0,
+  });
 
   useEffect(() => {
-    const currentPhrase = accentPhrases[currentPhraseIndex];
+    const currentPhrase = phrases[state.phraseIndex];
     let timeout: NodeJS.Timeout;
 
-    if (isPaused) {
+    if (state.isPaused) {
       timeout = setTimeout(() => {
-        setIsPaused(false);
-        setIsDeleting(true);
-      }, 2000);
-    } else if (isDeleting) {
-      if (displayedText.length > 0) {
+        setState((prev) => ({ ...prev, isPaused: false, isDeleting: true }));
+      }, PAUSE_DURATION);
+    } else if (state.isDeleting) {
+      if (state.displayedText.length > 0) {
         timeout = setTimeout(() => {
-          setDisplayedText(displayedText.slice(0, -1));
-        }, 50);
+          setState((prev) => ({ ...prev, displayedText: prev.displayedText.slice(0, -1) }));
+        }, DELETE_SPEED);
       } else {
-        setIsDeleting(false);
-        setCurrentPhraseIndex((prev) => (prev + 1) % accentPhrases.length);
+        setState((prev) => ({ ...prev, isDeleting: false, phraseIndex: (prev.phraseIndex + 1) % phrases.length }));
       }
     } else {
-      if (displayedText.length < currentPhrase.length) {
+      if (state.displayedText.length < currentPhrase.length) {
         timeout = setTimeout(() => {
-          setDisplayedText(currentPhrase.slice(0, displayedText.length + 1));
-        }, 100);
+          setState((prev) => ({ ...prev, displayedText: currentPhrase.slice(0, prev.displayedText.length + 1) }));
+        }, TYPE_SPEED);
       } else {
-        setIsPaused(true);
+        setState((prev) => ({ ...prev, isPaused: true }));
       }
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, isPaused, currentPhraseIndex]);
+  }, [state, phrases]);
+
+  return state.displayedText;
+};
+
+const DecorativeStick = ({ position }: { position: "left" | "right" }) => {
+  const className = position === "left" ? styles.stickLeft : styles.stickRight;
+  return (
+    <span className={classNames(styles.stick, className)}>
+      <span className={styles.dot} />
+    </span>
+  );
+};
+
+export const AutoWriteTextMain = () => {
+  const displayedText = useTypewriter(ACCENT_PHRASES);
 
   return (
     <section className={styles.section}>
@@ -52,16 +77,11 @@ export const AutoWriteTextMain: React.FC = () => {
           <span className={styles.desktopIndent} aria-hidden="true">
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           </span>
-          {mainText}
-
+          {MAIN_TEXT}
           <span className={styles.accentText}>
-            {}
-            <span className={classNames(styles.stick, styles.stickLeft)} />
-
+            <DecorativeStick position="left" />
             {displayedText}
-
-            {}
-            <span className={classNames(styles.stick, styles.stickRight)} />
+            <DecorativeStick position="right" />
           </span>
         </h1>
       </div>

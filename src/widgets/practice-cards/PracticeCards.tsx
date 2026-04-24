@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import styles from "./PracticeCards.module.scss";
 
-// 🔴 SVG иконки как React компоненты (исправленные)
 const HistoryIcon = () => (
   <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M45 0C55.4935 0 64 8.5065 64 19V64H52V19C52 15.134 48.866 12 45 12C41.134 12 38 15.134 38 19V45C38 55.4935 29.4935 64 19 64C8.5065 64 0 55.4935 0 45V0H12V45C12 48.866 15.134 52 19 52C22.866 52 26 48.866 26 45V19C26 8.5065 34.5065 0 45 0Z" fill="#E92D0A"/>
@@ -28,7 +27,7 @@ const MetaphorIcon = () => (
   </svg>
 );
 
-const practiceCards = [
+const PRACTICE_CARDS = [
   {
     id: 1,
     title: "ИСТОРИЯ, А НЕ РЕЗЮМЕ",
@@ -57,27 +56,64 @@ const practiceCards = [
     variant: "light",
     icon: <MetaphorIcon />,
   },
-];
+] as const;
 
-export const PracticeCards: React.FC = () => {
+const INITIAL_OFFSETS = [200, -200, 100, -80];
+const TARGET_OFFSETS = [20, 60, 22, 62];
+const BREAKPOINT = 1200;
+
+const calculateScrollProgress = (element: HTMLElement, windowHeight: number): number => {
+  const rect = element.getBoundingClientRect();
+  const blockTop = rect.top;
+  const blockHeight = rect.height;
+  let progress = 1 - blockTop / (windowHeight + blockHeight);
+  return Math.max(0, Math.min(1, progress));
+};
+
+const calculateCurrentOffset = (index: number, progress: number): number =>
+  INITIAL_OFFSETS[index] * (1 - progress) + TARGET_OFFSETS[index] * progress;
+
+type PracticeCardProps = {
+  card: typeof PRACTICE_CARDS[0];
+  index: number;
+  scrollProgress: number;
+  isTabletOrMobile: boolean;
+};
+
+const PracticeCard = ({ card, index, scrollProgress, isTabletOrMobile }: PracticeCardProps) => {
+  const transformStyle = !isTabletOrMobile
+    ? { transform: `translateY(${calculateCurrentOffset(index, scrollProgress)}px)` }
+    : undefined;
+
+  return (
+    <div
+      className={`${styles.card} ${styles[card.variant]}`}
+      style={transformStyle}
+    >
+      <div className={styles.cardHeader}>
+        {card.icon}
+        <h3 className={styles.cardTitle}>{card.title}</h3>
+      </div>
+      <div className={styles.cardContent}>
+        <p className={styles.cardDescription}>{card.description}</p>
+      </div>
+    </div>
+  );
+};
+
+export const PracticeCards = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isTabletOrMobile, setIsTabletOrMobile] = useState(false);
 
   useEffect(() => {
     const handleResize = () => {
-      setIsTabletOrMobile(window.innerWidth <= 1200);
+      setIsTabletOrMobile(window.innerWidth <= BREAKPOINT);
     };
 
     const handleScroll = () => {
-      if (!sectionRef.current || window.innerWidth <= 1200) return;
-
-      const rect = sectionRef.current.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const blockTop = rect.top;
-      const blockHeight = rect.height;
-      let progress = 1 - blockTop / (windowHeight + blockHeight);
-      progress = Math.max(0, Math.min(1, progress));
+      if (!sectionRef.current || window.innerWidth <= BREAKPOINT) return;
+      const progress = calculateScrollProgress(sectionRef.current, window.innerHeight);
       setScrollProgress(progress);
     };
 
@@ -93,37 +129,20 @@ export const PracticeCards: React.FC = () => {
     };
   }, []);
 
-  const initialOffsets = [200, -200, 100, -80];
-  const targetOffsets = [20, 60, 22, 62];
-
-  const currentOffsets = initialOffsets.map(
-    (start, i) => start * (1 - scrollProgress) + targetOffsets[i] * scrollProgress
-  );
-
   return (
     <section ref={sectionRef} className={styles.section}>
       <div className={styles.container}>
         <h2 className={styles.sectionTitle}>Как это выглядит на практике</h2>
 
         <div className={styles.grid}>
-          {practiceCards.map((item, index) => (
-            <div
-              key={item.id}
-              className={`${styles.card} ${styles[item.variant]}`}
-              style={
-                !isTabletOrMobile
-                  ? { transform: `translateY(${currentOffsets[index]}px)` }
-                  : undefined
-              }
-            >
-              <div className={styles.cardHeader}>
-                {item.icon}
-                <h3 className={styles.cardTitle}>{item.title}</h3>
-              </div>
-              <div className={styles.cardContent}>
-                <p className={styles.cardDescription}>{item.description}</p>
-              </div>
-            </div>
+          {PRACTICE_CARDS.map((card, index) => (
+            <PracticeCard
+              key={card.id}
+              card={card}
+              index={index}
+              scrollProgress={scrollProgress}
+              isTabletOrMobile={isTabletOrMobile}
+            />
           ))}
         </div>
       </div>

@@ -1,26 +1,40 @@
-// src/widgets/service-sidebar/ServiceSidebar.tsx
 "use client";
 
 import styles from "./ServiceSidebar.module.scss";
 
-interface SidebarLink {
-  title: string;
-  time?: string;
-  href: string;
-}
-
-const sidebarLinks: SidebarLink[] = [
+const SIDEBAR_LINKS = [
   { title: "ПРИНЦИПЫ", time: "Читать: 2 мин.", href: "#principles" },
   { title: "ПОДХОД", time: "Читать: 3 мин.", href: "#approach" },
   { title: "ПРОЦЕСС РАБОТЫ", time: "Читать: 5 мин.", href: "#process" },
-];
+] as const;
 
-// 🔴 Инлайн иконки (чтобы не зависеть от экспортов)
+const SHARE_PLATFORMS = ["telegram", "vk", "whatsapp", "copy"] as const;
+
+const getShareUrl = (platform: string, url: string, text: string): string => {
+  const urls: Record<string, string> = {
+    telegram: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
+    vk: `https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`,
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`,
+    copy: url,
+  };
+  return urls[platform] || url;
+};
+
 const ArrowLeftIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M19 12H5M12 19l-7-7 7-7"/>
   </svg>
 );
+
+const ShareIcon = ({ platform }: { platform: typeof SHARE_PLATFORMS[number] }) => {
+  const icons: Record<string, JSX.Element> = {
+    telegram: <TelegramIcon />,
+    vk: <VkIcon />,
+    whatsapp: <WhatsAppIcon />,
+    copy: <CopyIcon />,
+  };
+  return icons[platform] || null;
+};
 
 const TelegramIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -48,86 +62,49 @@ const CopyIcon = () => (
 );
 
 export const ServiceSidebar = () => {
-  const handleBack = () => {
-    window.history.back();
-  };
+  const handleBack = () => window.history.back();
 
   const handleShare = (platform: string) => {
     const url = window.location.href;
     const text = "Посмотрите эту услугу REDCAT";
-    
-    const shareUrls: Record<string, string> = {
-      telegram: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
-      vk: `https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`,
-      whatsapp: `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`,
-      copy: url,
-    };
 
     if (platform === "copy") {
       navigator.clipboard.writeText(url);
       alert("Ссылка скопирована!");
       return;
     }
-
-    window.open(shareUrls[platform], "_blank", "width=600,height=400");
+    window.open(getShareUrl(platform, url, text), "_blank", "width=600,height=400");
   };
 
   return (
     <aside className={styles.sidebar}>
-      {/* Кнопка Назад */}
       <button className={styles.backButton} onClick={handleBack}>
         <ArrowLeftIcon />
         <span>НАЗАД</span>
       </button>
 
-      {/* Навигация по разделам */}
       <nav className={styles.navigation}>
-        {sidebarLinks.map((link, index) => (
-          <a
-            key={index}
-            href={link.href}
-            className={styles.navLink}
-          >
+        {SIDEBAR_LINKS.map((link) => (
+          <a key={link.href} href={link.href} className={styles.navLink}>
             <span className={styles.navTitle}>{link.title}</span>
-            {link.time && (
-              <span className={styles.navTime}>{link.time}</span>
-            )}
+            {link.time && <span className={styles.navTime}>{link.time}</span>}
           </a>
         ))}
       </nav>
 
-      {/* Поделиться */}
       <div className={styles.shareSection}>
         <span className={styles.shareLabel}>Поделиться:</span>
         <div className={styles.shareButtons}>
-          <button
-            className={styles.shareButton}
-            onClick={() => handleShare("telegram")}
-            aria-label="Поделиться в Telegram"
-          >
-            <TelegramIcon />
-          </button>
-          <button
-            className={styles.shareButton}
-            onClick={() => handleShare("vk")}
-            aria-label="Поделиться ВКонтакте"
-          >
-            <VkIcon />
-          </button>
-          <button
-            className={styles.shareButton}
-            onClick={() => handleShare("whatsapp")}
-            aria-label="Поделиться в WhatsApp"
-          >
-            <WhatsAppIcon />
-          </button>
-          <button
-            className={styles.shareButton}
-            onClick={() => handleShare("copy")}
-            aria-label="Копировать ссылку"
-          >
-            <CopyIcon />
-          </button>
+          {SHARE_PLATFORMS.map((platform) => (
+            <button
+              key={platform}
+              className={styles.shareButton}
+              onClick={() => handleShare(platform)}
+              aria-label={`Поделиться в ${platform === "copy" ? "буфер обмена" : platform}`}
+            >
+              <ShareIcon platform={platform} />
+            </button>
+          ))}
         </div>
       </div>
     </aside>

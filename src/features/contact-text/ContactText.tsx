@@ -1,45 +1,56 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./ContactText.module.scss";
 
-const staticText = "ㅤㅤㅤㅤㅤㅤ";
-const accentText =
+const STATIC_TEXT = "ㅤㅤㅤㅤㅤㅤ";
+const ACCENT_TEXT =
   "Мы не используем чат-боты и не передаём первые запросы стажёрам. Ваше письмо прочитает либо аналитик, либо технический директор — и ответим в течение 24 часов.";
-const remainingText = "Мы не используем чат-боты и не передаём первые запросы стажёрам.";
+const REMAINING_TEXT = "Мы не используем чат-боты и не передаём первые запросы стажёрам.";
+const TYPE_SPEED = 60;
 
-const ContactText: React.FC = () => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [hasAnimated, setHasAnimated] = useState(false);
+const useTypewriter = (text: string) => {
+  const [displayed, setDisplayed] = useState("");
+  const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (hasAnimated) return;
-
-    let timeout: NodeJS.Timeout;
-
-    if (displayedText.length < accentText.length) {
-      timeout = setTimeout(() => {
-        setDisplayedText(accentText.slice(0, displayedText.length + 1));
-      }, 60);
-    } else {
-      setHasAnimated(true);
+    if (done) return;
+    if (displayed.length < text.length) {
+      const timer = setTimeout(() => {
+        setDisplayed(text.slice(0, displayed.length + 1));
+      }, TYPE_SPEED);
+      return () => clearTimeout(timer);
     }
+    setDone(true);
+  }, [displayed, done, text]);
 
-    return () => clearTimeout(timeout);
-  }, [displayedText, hasAnimated]);
+  return displayed;
+};
+
+const DecorativeStick = ({ position }: { position: "left" | "right" }) => {
+  const className = position === "left" ? styles.stickLeft : styles.stickRight;
+  return (
+    <span className={classNames(styles.stick, className)}>
+      <span className={styles.dot} />
+    </span>
+  );
+};
+
+const ContactText = () => {
+  const displayedText = useTypewriter(ACCENT_TEXT);
 
   return (
     <section className={styles.contactText}>
       <div className={styles.container}>
         <h1 className={styles.heading}>
-          {staticText}
+          {STATIC_TEXT}
           <span className={styles.accentText}>
-            <span className={classNames(styles.stick, styles.stickLeft)} />
+            <DecorativeStick position="left" />
             {displayedText}
-            <span className={classNames(styles.stick, styles.stickRight)} />
+            <DecorativeStick position="right" />
           </span>
-          <span className={styles.remainingText}>{remainingText}</span>
+          <span className={styles.remainingText}>{REMAINING_TEXT}</span>
         </h1>
       </div>
     </section>

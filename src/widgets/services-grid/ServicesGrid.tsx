@@ -8,7 +8,6 @@ interface ServicesGridProps {
   services: Service[];
 }
 
-// Встроенные SVG-иконки
 const DesignIcon = () => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
     <rect x="8" y="8" width="32" height="32" rx="4" stroke="currentColor" strokeWidth="2" />
@@ -51,45 +50,63 @@ const ExpertIcon = () => (
   </svg>
 );
 
-// Маппинг иконок для разных услуг
-const getServiceIcon = (name: string) => {
-  const nameLower = name.toLowerCase();
-  if (nameLower.includes("дизайн") || nameLower.includes("design")) return <DesignIcon />;
-  if (nameLower.includes("разработ") || nameLower.includes("dev")) return <DevIcon />;
-  if (nameLower.includes("исслед") || nameLower.includes("research")) return <ResearchIcon />;
-  return <ExpertIcon />;
+const ArrowIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path
+      d="M3 8H13M13 8L9 4M13 8L9 12"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+const SERVICE_ICONS = {
+  design: <DesignIcon />,
+  dev: <DevIcon />,
+  research: <ResearchIcon />,
+  default: <ExpertIcon />,
+} as const;
+
+const SERVICE_TAGS: Record<string, string[]> = {
+  design: ["UX/UI", "ПОДДЕРЖКА", "СТРАТЕГИЯ"],
+  dev: ["РАЗРАБОТКА", "СЛОЖНЫЕ СИСТЕМЫ"],
+  research: ["АНАЛИЗ", "СТРАТЕГИЯ"],
+  default: ["ЭКСПЕРТИЗА", "ОЦЕНКА"],
 };
 
-// Маппинг тегов для услуг
-const getServiceTags = (name: string): string[] => {
-  const nameLower = name.toLowerCase();
-  if (nameLower.includes("дизайн") || nameLower.includes("design"))
-    return ["UX/UI", "ПОДДЕРЖКА", "СТРАТЕГИЯ"];
-  if (nameLower.includes("разработ") || nameLower.includes("dev"))
-    return ["РАЗРАБОТКА", "СЛОЖНЫЕ СИСТЕМЫ"];
-  if (nameLower.includes("исслед") || nameLower.includes("research"))
-    return ["АНАЛИЗ", "СТРАТЕГИЯ"];
-  return ["ЭКСПЕРТИЗА", "ОЦЕНКА"];
+const CARD_VARIANTS = ["light", "red", "dark", "light"] as const;
+
+const SECTION_TITLE = "Наши услуги";
+const EMPTY_TITLE = "Услуги скоро появятся";
+const MORE_LINK_TEXT = "подробнее";
+
+const getServiceIconKey = (name: string): keyof typeof SERVICE_ICONS => {
+  const lower = name.toLowerCase();
+  if (lower.includes("дизайн") || lower.includes("design")) return "design";
+  if (lower.includes("разработ") || lower.includes("dev")) return "dev";
+  if (lower.includes("исслед") || lower.includes("research")) return "research";
+  return "default";
 };
 
-// Определение варианта карточки
-const getCardVariant = (index: number): "light" | "red" | "dark" => {
-  const variants: Array<"light" | "red" | "dark"> = ["light", "red", "dark", "light"];
-  return variants[index % variants.length];
+const getServiceTagsKey = (name: string): keyof typeof SERVICE_TAGS => {
+  const lower = name.toLowerCase();
+  if (lower.includes("дизайн") || lower.includes("design")) return "design";
+  if (lower.includes("разработ") || lower.includes("dev")) return "dev";
+  if (lower.includes("исслед") || lower.includes("research")) return "research";
+  return "default";
 };
+
+const getCardVariant = (index: number) => CARD_VARIANTS[index % CARD_VARIANTS.length];
 
 export const ServicesGrid: React.FC<ServicesGridProps> = ({ services }) => {
   const router = useRouter();
 
-  const handleCardClick = (slug: string) => {
-    router.push(`/services/${slug}`);
-  };
-
-  if (!services || services.length === 0) {
+  if (!services?.length) {
     return (
       <section className={styles.section}>
         <div className={styles.container}>
-          <h2 className={styles.sectionTitle}>Услуги скоро появятся</h2>
+          <h2 className={styles.sectionTitle}>{EMPTY_TITLE}</h2>
         </div>
       </section>
     );
@@ -98,56 +115,65 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ services }) => {
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h2 className={styles.sectionTitle}>Наши услуги</h2>
-
+        <h2 className={styles.sectionTitle}>{SECTION_TITLE}</h2>
         <div className={styles.grid}>
           {services.map((service, index) => (
-            <div
+            <ServiceCard
               key={service.id}
-              className={`${styles.card} ${styles[getCardVariant(index)]}`}
-              onClick={() => handleCardClick(service.slug)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  handleCardClick(service.slug);
-                }
-              }}
-              aria-label={`Перейти к услуге: ${service.name}`}
-            >
-              <div className={styles.cardHeader}>
-                <div className={styles.cardIcon}>{getServiceIcon(service.name)}</div>
-                <h3 className={styles.cardTitle}>{service.name.toUpperCase()}</h3>
-              </div>
-
-              <div className={styles.cardTags}>
-                {getServiceTags(service.name).map((tag, tagIndex) => (
-                  <span key={tagIndex} className={styles.tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <p className={styles.cardDescription}>{service.short_description}</p>
-
-              <div className={styles.cardFooter}>
-                <span className={styles.moreLink}>
-                  подробнее
-                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                    <path
-                      d="M3 8H13M13 8L9 4M13 8L9 12"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
-              </div>
-            </div>
+              service={service}
+              index={index}
+              onClick={() => router.push(`/services/${service.slug}`)}
+            />
           ))}
         </div>
       </div>
     </section>
+  );
+};
+
+type ServiceCardProps = {
+  service: Service;
+  index: number;
+  onClick: () => void;
+};
+
+const ServiceCard = ({ service, index, onClick }: ServiceCardProps) => {
+  const iconKey = getServiceIconKey(service.name);
+  const tagsKey = getServiceTagsKey(service.name);
+  const variant = getCardVariant(index);
+
+  return (
+    <div
+      className={`${styles.card} ${styles[variant]}`}
+      onClick={onClick}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") onClick();
+      }}
+      aria-label={`Перейти к услуге: ${service.name}`}
+    >
+      <div className={styles.cardHeader}>
+        <div className={styles.cardIcon}>{SERVICE_ICONS[iconKey]}</div>
+        <h3 className={styles.cardTitle}>{service.name.toUpperCase()}</h3>
+      </div>
+
+      <div className={styles.cardTags}>
+        {SERVICE_TAGS[tagsKey].map((tag, tagIndex) => (
+          <span key={tagIndex} className={styles.tag}>
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <p className={styles.cardDescription}>{service.short_description}</p>
+
+      <div className={styles.cardFooter}>
+        <span className={styles.moreLink}>
+          {MORE_LINK_TEXT}
+          <ArrowIcon />
+        </span>
+      </div>
+    </div>
   );
 };
