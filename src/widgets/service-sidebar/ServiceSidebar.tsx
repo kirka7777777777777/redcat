@@ -1,24 +1,10 @@
 "use client";
 
+import type { JSX } from "react";
+
 import styles from "./ServiceSidebar.module.scss";
-
-const SIDEBAR_LINKS = [
-  { title: "ПРИНЦИПЫ", time: "Читать: 2 мин.", href: "#principles" },
-  { title: "ПОДХОД", time: "Читать: 3 мин.", href: "#approach" },
-  { title: "ПРОЦЕСС РАБОТЫ", time: "Читать: 5 мин.", href: "#process" },
-] as const;
-
-const SHARE_PLATFORMS = ["telegram", "vk", "whatsapp", "copy"] as const;
-
-const getShareUrl = (platform: string, url: string, text: string): string => {
-  const urls: Record<string, string> = {
-    telegram: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`,
-    vk: `https://vk.com/share.php?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`,
-    whatsapp: `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`,
-    copy: url,
-  };
-  return urls[platform] || url;
-};
+import { SIDEBAR_LINKS, SIDEBAR_SHARE_TEXT } from "./constants";
+import { getShareUrl, SHARE_PLATFORMS, type SharePlatform } from "@/shared/lib";
 
 const ArrowLeftIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -26,8 +12,8 @@ const ArrowLeftIcon = () => (
   </svg>
 );
 
-const ShareIcon = ({ platform }: { platform: typeof SHARE_PLATFORMS[number] }) => {
-  const icons: Record<string, JSX.Element> = {
+const ShareIcon = ({ platform }: { platform: SharePlatform }) => {
+  const icons: Record<SharePlatform, JSX.Element> = {
     telegram: <TelegramIcon />,
     vk: <VkIcon />,
     whatsapp: <WhatsAppIcon />,
@@ -64,16 +50,16 @@ const CopyIcon = () => (
 export const ServiceSidebar = () => {
   const handleBack = () => window.history.back();
 
-  const handleShare = (platform: string) => {
+  const handleShare = (platform: SharePlatform) => {
     const url = window.location.href;
-    const text = "Посмотрите эту услугу REDCAT";
 
     if (platform === "copy") {
       navigator.clipboard.writeText(url);
       alert("Ссылка скопирована!");
       return;
     }
-    window.open(getShareUrl(platform, url, text), "_blank", "width=600,height=400");
+
+    window.open(getShareUrl(platform, url, SIDEBAR_SHARE_TEXT), "_blank", "width=600,height=400");
   };
 
   return (

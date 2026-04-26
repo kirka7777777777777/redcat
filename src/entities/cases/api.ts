@@ -1,58 +1,49 @@
-import type { Case } from "./types";
+import axios from "axios";
+import { apiInstance } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config";
 import { normalizeCasesData } from "./normalize";
-
-const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+import type { Case, FiltersResponse } from "./types";
 
 /**
- * Параметры для получения списка кейсов
+ * Параметры для получения списка кейсов.
  */
 export interface GetCasesParams {
-  /** Массив ID тегов для фильтрации */
+  /** Массив id тегов для фильтрации */
   tags?: number[];
-  /** ID статуса кейса */
+  /** id бизнес-статуса */
   businessStatus?: number;
   /** Статус публикации */
   status?: "published" | "draft" | "archived";
 }
 
+function buildCasesQuery(params?: GetCasesParams): Record<string, unknown> | undefined {
+  if (!params) return undefined;
+
+  const query: Record<string, unknown> = {};
+
+  if (params.tags && params.tags.length > 0) {
+    query["tags[]"] = params.tags;
+  }
+  if (params.businessStatus !== undefined) {
+    query.business_status = params.businessStatus;
+  }
+  if (params.status) {
+    query.status = params.status;
+  }
+
+  return Object.keys(query).length > 0 ? query : undefined;
+}
+
 /**
- * Получить список всех кейсов с фильтрацией
- * @param params - Параметры фильтрации
- * @returns Массив нормализованных кейсов
+ * Получить список всех кейсов с фильтрацией.
  */
 export async function getCases(params?: GetCasesParams): Promise<Case[]> {
   try {
-    const searchParams = new URLSearchParams();
-
-    if (params?.tags && params.tags.length > 0) {
-      params.tags.forEach((tagId) => {
-        searchParams.append("tags[]", String(tagId));
-      });
-    }
-
-    if (params?.businessStatus) {
-      searchParams.append("business_status", String(params.businessStatus));
-    }
-
-    if (params?.status) {
-      searchParams.append("status", params.status);
-    }
-
-    const queryString = searchParams.toString();
-    const url = `${API_HOST}/api/cmsCases${queryString ? `?${queryString}` : ""}`;
-
-    const response = await fetch(url, {
-      headers: {
-        accept: "application/json",
-      },
+    const response = await apiInstance.get(API_ENDPOINTS.cases.list, {
+      params: buildCasesQuery(params),
+      paramsSerializer: { indexes: null },
     });
-
-    if (!response.ok) {
-      throw new Error(`API error: ${response.status}`);
-    }
-
-    const data = await response.json();
-    return normalizeCasesData(data);
+    return normalizeCasesData(response.data);
   } catch (error) {
     console.error("Ошибка при получении кейсов:", error);
     throw error;
@@ -60,41 +51,28 @@ export async function getCases(params?: GetCasesParams): Promise<Case[]> {
 }
 
 /**
- * Получить один кейс по ID
- * @param id - ID кейса
- * @returns Кейс или null
+ * Получить один кейс по id.
  */
 export async function getCaseById(id: number | string): Promise<Case | null> {
   try {
-    const url = `${API_HOST}/api/cmsCases/${id}`;
-
-    const response = await fetch(url, {
-      headers: {
-        accept: "application/json",
-      },
-    });
-
-    if (!response.ok) {
-      return null;
-    }
-
-    const data = await response.json();
-    const cases = normalizeCasesData(data);
+    const response = await apiInstance.get(API_ENDPOINTS.cases.byId(id));
+    const cases = normalizeCasesData(response.data);
     return cases[0] ?? null;
   } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 404) {
+      return null;
+    }
     console.error(`Ошибка при получении кейса ${id}:`, error);
     return null;
   }
 }
 
 /**
- * Получить кейс по slug
- * @param slug - Slug кейса
- * @returns Кейс или null
+ * Получить кейс по slug. Если в списке нашли укороченный объект без podcastUrl,
+ * добираем полный кейс по id.
  */
 export async function getCaseBySlug(slug: string): Promise<Case | null> {
   try {
-    // Сначала получаем все кейсы и находим нужный по slug
     const allCases = await getCases();
     const targetCase = allCases.find((c) => c.slug === slug);
 
@@ -103,15 +81,27 @@ export async function getCaseBySlug(slug: string): Promise<Case | null> {
       return null;
     }
 
-    // Если нашли, но podcastUrl пустой, пробуем получить полный кейс по ID
     if (!targetCase.podcastUrl && targetCase.id) {
       const fullCase = await getCaseById(targetCase.id);
-      return fullCase;
+      return fullCase ?? targetCase;
     }
 
     return targetCase;
   } catch (error) {
     console.error(`Ошибка при получении кейса по slug "${slug}":`, error);
     return null;
+  }
+}
+
+/**
+ * Получить доступные фильтры для кейсов (теги и бизнес-статусы).
+ */
+export async function getCasesFilters(): Promise<FiltersResponse> {
+  try {
+    const response = await apiInstance.get<FiltersResponse>(API_ENDPOINTS.cases.filters);
+    return response.data;
+  } catch (error) {
+    console.error("Ошибка при получении фильтров:", error);
+    throw error;
   }
 }

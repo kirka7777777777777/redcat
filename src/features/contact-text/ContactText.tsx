@@ -6,8 +6,8 @@ import styles from "./ContactText.module.scss";
 
 const STATIC_TEXT = "ㅤㅤㅤㅤㅤㅤ";
 const ACCENT_TEXT =
-  "Мы не используем чат-боты и не передаём первые запросы стажёрам. Ваше письмо прочитает либо аналитик, либо технический директор — и ответим в течение 24 часов.";
-const REMAINING_TEXT = "Мы не используем чат-боты и не передаём первые запросы стажёрам.";
+  "Мы не используем чат-боты и не передаём первые запросы стажёрам.";
+const REMAINING_TEXT = "Ваше письмо прочитает либо аналитик, либо технический директор — и ответим в течение 24 часов.";
 const TYPE_SPEED = 60;
 
 const useTypewriter = (text: string) => {
@@ -15,7 +15,7 @@ const useTypewriter = (text: string) => {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (done) return;
+    if (done) return undefined;
     if (displayed.length < text.length) {
       const timer = setTimeout(() => {
         setDisplayed(text.slice(0, displayed.length + 1));
@@ -23,6 +23,7 @@ const useTypewriter = (text: string) => {
       return () => clearTimeout(timer);
     }
     setDone(true);
+    return undefined;
   }, [displayed, done, text]);
 
   return displayed;

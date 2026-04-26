@@ -1,7 +1,6 @@
 import { Inter } from "next/font/google";
 import "@/shared/styles/globals.scss";
-import { ErrorNotifications } from "@/shared/ui/ErrorNotifications";
-import { ToastContainer } from "@/shared/ui/Toast/ToastContainer";
+import { ErrorNotifications, ToastContainer } from "@/shared/ui";
 
 const inter = Inter({ subsets: ["latin", "cyrillic"] });
 

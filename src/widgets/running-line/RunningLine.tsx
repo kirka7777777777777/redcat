@@ -1,6 +1,6 @@
 import classNames from "classnames";
 import styles from "./RunningLine.module.scss";
-import { RunningItem } from "@/shared/ui/RunningItem/RunningItem";
+import { RunningItem } from "@/shared/ui";
 
 interface RunningLineProps {
   direction?: "left" | "right";

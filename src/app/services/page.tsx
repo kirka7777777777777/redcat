@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer, DiscussForm, ServicesGrid } from "@/widgets";
 import { ServiceText } from "@/features";
-import { getServices } from "@/shared/api";
-import type { Service } from "@/shared/types/service";
+import { getServices, type Service } from "@/entities/service";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {

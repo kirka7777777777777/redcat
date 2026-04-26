@@ -3,7 +3,7 @@
 import React from "react";
 import classNames from "classnames";
 import styles from "./RunningLineCases.module.scss";
-import { RunningItem } from "@/shared/ui/RunningItem/RunningItem";
+import { RunningItem } from "@/shared/ui";
 
 interface RunningLineCasesProps {
   direction?: "left" | "right";

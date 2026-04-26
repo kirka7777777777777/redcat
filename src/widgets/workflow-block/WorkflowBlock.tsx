@@ -108,7 +108,6 @@ export const WorkflowBlock = () => {
         {/* Информационный блок */}
         {activeStage && (
           <InfoBubble
-            stageId={activeStage}
             description={getStageDescription(activeStage)}
             position={TABLET_POSITIONS[activeStage]}
           />
@@ -119,10 +118,12 @@ export const WorkflowBlock = () => {
 };
 
 
+type Stage = (typeof STAGES)[number];
+
 type StageButtonProps = {
-  stage: typeof STAGES[0];
+  stage: Stage;
   isActive: boolean;
-  onActivate: (id: string) => void;
+  onActivate: (id: string | null) => void;
 };
 
 const StageButton = ({ stage, isActive, onActivate }: StageButtonProps) => (
@@ -165,7 +166,7 @@ const GlowElement = ({ stageId, isActive, positions }: GlowElementProps) => {
 };
 
 type TabletElementProps = {
-  stage: typeof STAGES[0];
+  stage: Stage;
   isActive: boolean;
   position: number;
 };
@@ -180,12 +181,11 @@ const TabletElement = ({ stage, isActive, position }: TabletElementProps) => (
 );
 
 type InfoBubbleProps = {
-  stageId: string;
   description: string;
   position: number;
 };
 
-const InfoBubble = ({ stageId, description, position }: InfoBubbleProps) => (
+const InfoBubble = ({ description, position }: InfoBubbleProps) => (
   <div className={styles.infoBox} style={{ left: `${position}%` }}>
     <p className={styles.infoText}>{description}</p>
   </div>

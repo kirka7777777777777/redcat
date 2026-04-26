@@ -47,7 +47,13 @@ export interface ApiCase {
   content: string;
   implementation_date: string | null;
   video_url: string | null;
-  podcast_url: string | null; // Исправлено: было podcat_url
+  /**
+   * В Swagger-контракте бэкенда поле называется именно `podcat_url`
+   * (с опечаткой). Поддерживаем оба варианта: при появлении правильного
+   * `podcast_url` на стороне API код продолжит работать.
+   */
+  podcat_url?: string | null;
+  podcast_url?: string | null;
   video_preview: string | null;
   created_at: string;
   updated_at: string;
@@ -101,4 +107,23 @@ export interface Case {
 
 export interface CasesListResponse {
   cases: Case[];
+}
+
+// ============================================================================
+// Filters
+// ============================================================================
+
+export interface FilterTag {
+  id: number;
+  name: string;
+}
+
+export interface FilterBusinessStatus {
+  id: number;
+  name: string;
+}
+
+export interface FiltersResponse {
+  tags: FilterTag[];
+  business_statuses: FilterBusinessStatus[];
 }

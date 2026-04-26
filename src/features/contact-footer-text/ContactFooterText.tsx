@@ -17,9 +17,18 @@ const BUTTON = {
   text: "работать с REDCAT",
 };
 
-const QuoteIcon = () => (
-  <svg className={styles.comma} width="45" height="77" viewBox="0 0 45 77" fill="none">
-    <path d="M45 77L0 77L3.53627e-06 36.5498L15.4286 -2.58522e-06L45 0L29.5714 36.5498L45 36.5498L45 77Z" fill="currentColor" />
+const QuoteIcon = ({ className }: { className?: string }) => (
+  <svg
+    className={className ?? styles.comma}
+    width="45"
+    height="77"
+    viewBox="0 0 45 77"
+    fill="none"
+  >
+    <path
+      d="M45 77L0 77L3.53627e-06 36.5498L15.4286 -2.58522e-06L45 0L29.5714 36.5498L45 36.5498L45 77Z"
+      fill="currentColor"
+    />
   </svg>
 );
 

@@ -5,6 +5,7 @@ export { Advantages } from "./advantages";
 export { CasesGrid } from "./cases-grid";
 export { CasesSlider } from "./cases-slider";
 export { DiscussForm } from "./discuss-form";
+export { DiscussModal } from "./discuss-modal";
 export { HeroText } from "./hero-text";
 export { StatsBlock } from "./stats-block";
 export { HeroImage } from "./hero-image";

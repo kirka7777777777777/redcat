@@ -6,14 +6,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import styles from "./CaseDetail.module.scss";
-import { getCaseBySlug } from "@/entities/cases";
-import type { Case } from "@/entities/cases";
-import { getCasePreviewImage } from "@/entities/cases";
+import {
+  getCaseBySlug,
+  getCasePreviewImage,
+  getVideoEmbedUrl,
+  getPodcastEmbed,
+  hasMediaLink,
+} from "@/entities/cases";
+import type { Case, PodcastEmbed } from "@/entities/cases";
 import { Header } from "@/widgets";
 
 function decodeHtmlEntities(html: string): string {
-  if (typeof window === 'undefined') return html;
-  const txt = document.createElement('textarea');
+  if (typeof window === "undefined") return html;
+  const txt = document.createElement("textarea");
   txt.innerHTML = html;
   return txt.value;
 }
@@ -68,10 +73,13 @@ export default function CaseClient() {
     );
   }
 
+  const showVideo = hasMediaLink(data.videoUrl);
+  const showPodcast = hasMediaLink(data.podcastUrl);
+
   return (
     <>
       <Header />
-      
+
       <main className={styles.casePage}>
         {/* HEADER КЕЙСА */}
         <section className={styles.caseHeader}>
@@ -88,14 +96,22 @@ export default function CaseClient() {
 
                 {data.videoUrl && data.videoUrl.includes("http") && (
                   <a href={data.videoUrl} target="_blank" rel="noopener noreferrer" className={styles.siteLink}>
-                    {new URL(data.videoUrl).hostname.replace("www.", "")} →
+                    {(() => {
+                      try {
+                        return new URL(data.videoUrl).hostname.replace("www.", "") + " →";
+                      } catch {
+                        return "Перейти →";
+                      }
+                    })()}
                   </a>
                 )}
 
                 <div className={styles.metaRow}>
                   <div className={styles.metaItem}>
                     <span className={styles.metaLabel}>ГОД</span>
-                    <span className={styles.metaValue}>{data.implementationDate ? new Date(data.implementationDate).getFullYear() : '2025'}</span>
+                    <span className={styles.metaValue}>
+                      {data.implementationDate ? new Date(data.implementationDate).getFullYear() : "2025"}
+                    </span>
                   </div>
                   {data.businessStatus && (
                     <div className={styles.metaItem}>
@@ -156,7 +172,7 @@ export default function CaseClient() {
             <aside className={styles.sidebar}>
               <button className={styles.navBackButton} onClick={() => router.back()}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M19 12H5M12 19l-7-7 7-7"/>
+                  <path d="M19 12H5M12 19l-7-7 7-7" />
                 </svg>
                 <span>НАЗАД</span>
               </button>
@@ -175,15 +191,30 @@ export default function CaseClient() {
               <div className={styles.shareSection}>
                 <span className={styles.shareLabel}>ПОДЕЛИТЬСЯ:</span>
                 <div className={styles.shareButtons}>
-                  <button className={styles.shareButton} onClick={() => window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}`, '_blank')}>
+                  <button
+                    className={styles.shareButton}
+                    onClick={() =>
+                      window.open(
+                        `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}`,
+                        "_blank"
+                      )
+                    }
+                  >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0z"/>
+                      <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0z" />
                     </svg>
                   </button>
-                  <button className={styles.shareButton} onClick={() => navigator.clipboard.writeText(window.location.href).then(() => alert('Ссылка скопирована!'))}>
+                  <button
+                    className={styles.shareButton}
+                    onClick={() =>
+                      navigator.clipboard
+                        .writeText(window.location.href)
+                        .then(() => alert("Ссылка скопирована!"))
+                    }
+                  >
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <rect x="9" y="9" width="13" height="13" rx="2"/>
-                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      <rect x="9" y="9" width="13" height="13" rx="2" />
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                     </svg>
                   </button>
                 </div>
@@ -191,14 +222,13 @@ export default function CaseClient() {
             </aside>
 
             <div className={styles.mainContent}>
-              {data.videoUrl && (
+              {showVideo && (
                 <section className={styles.videoSection}>
                   <h2 className={styles.sectionTitle}>Демонстрация работы</h2>
                   <div className={styles.videoContainer}>
                     <iframe
-                      src={data.videoUrl}
-                      title="Case video"
-                      frameBorder="0"
+                      src={getVideoEmbedUrl(data.videoUrl as string)}
+                      title="Видео кейса"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className={styles.videoFrame}
@@ -207,8 +237,15 @@ export default function CaseClient() {
                 </section>
               )}
 
+              {showPodcast && (
+                <section className={styles.podcastSection}>
+                  <h2 className={styles.sectionTitle}>Подкаст по кейсу</h2>
+                  <PodcastPlayer url={data.podcastUrl as string} />
+                </section>
+              )}
+
               {data.content && (
-                <div 
+                <div
                   className={styles.richContent}
                   dangerouslySetInnerHTML={{ __html: decodeHtmlEntities(data.content) }}
                 />
@@ -216,22 +253,49 @@ export default function CaseClient() {
             </div>
           </div>
         </div>
-
-        {/* ФОРМА */}
-        <section className={styles.formSection}>
-          <div className={styles.contentInner}>
-            <div className={styles.formWrapper}>
-              <div className={styles.formLeft}>
-                <h2 className={styles.formTitle}>Нужно решить похожую задачу?</h2>
-                <p className={styles.formSubtitle}>Расскажите о вашей задаче — мы ответим в течение 24 часов.</p>
-              </div>
-              <div className={styles.formRight}>
-                <div className={styles.formPlaceholder}>Форма обсуждения</div>
-              </div>
-            </div>
-          </div>
-        </section>
       </main>
     </>
+  );
+}
+
+interface PodcastPlayerProps {
+  url: string;
+}
+
+function PodcastPlayer({ url }: PodcastPlayerProps) {
+  const embed: PodcastEmbed = getPodcastEmbed(url);
+
+  if (embed.platform === "audio") {
+    return (
+      <div className={styles.podcastAudioWrapper}>
+        <audio controls preload="metadata" src={embed.src} className={styles.podcastAudio}>
+          Ваш браузер не поддерживает воспроизведение аудио.
+        </audio>
+        <a href={embed.src} target="_blank" rel="noopener noreferrer" className={styles.podcastLink}>
+          Скачать аудиофайл →
+        </a>
+      </div>
+    );
+  }
+
+  if (embed.platform === "link") {
+    return (
+      <a href={embed.src} target="_blank" rel="noopener noreferrer" className={styles.podcastFallback}>
+        Слушать подкаст на внешней платформе →
+      </a>
+    );
+  }
+
+  return (
+    <div className={styles.podcastFrameWrapper}>
+      <iframe
+        src={embed.src}
+        title="Подкаст"
+        allow="autoplay; clipboard-write; encrypted-media"
+        loading="lazy"
+        className={styles.podcastFrame}
+        style={{ height: embed.height }}
+      />
+    </div>
   );
 }

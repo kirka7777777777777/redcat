@@ -56,8 +56,10 @@ const calculateScrollProgress = (element: HTMLElement, windowHeight: number): nu
 const calculateOffset = (index: number, progress: number): number =>
   INITIAL_OFFSETS[index] * (1 - progress) + TARGET_OFFSETS[index] * progress;
 
+type Advantage = (typeof ADVANTAGES)[number];
+
 type AdvantageCardProps = {
-  advantage: typeof ADVANTAGES[0];
+  advantage: Advantage;
   index: number;
   scrollProgress: number;
   isTabletOrMobile: boolean;

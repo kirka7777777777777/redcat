@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { Service } from "@/shared/types/service";
+import type { Service } from "@/entities/service";
 import styles from "./ServicesGrid.module.scss";
 
 interface ServicesGridProps {

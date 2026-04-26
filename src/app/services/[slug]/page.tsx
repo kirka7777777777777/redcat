@@ -1,6 +1,5 @@
 import { Header, Footer, DiscussForm, ServiceSidebar, ServiceLogo } from "@/widgets";
-import { getServiceBySlug, getServices } from "@/shared/api";
-import type { Service } from "@/shared/types/service";
+import { getServiceBySlug, getServices, type Service } from "@/entities/service";
 import Link from "next/link";
 import styles from "./page.module.scss";
 

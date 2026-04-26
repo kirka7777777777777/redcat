@@ -1,4 +1,6 @@
 import { apiInstance } from "@/shared/api";
+import { API_ENDPOINTS } from "@/shared/config";
+import { BUDGET_MAP, DEFAULT_BUDGET_ID } from "./constants";
 
 /**
  * Данные для создания заявки
@@ -20,16 +22,6 @@ export interface CreateApplicationResponse {
 }
 
 /**
- * Маппинг значений бюджета из формы в ID для API
- */
-const BUDGET_MAP: Record<string, number> = {
-  "до 5 млн": 1,
-  "5-10 млн": 2,
-  "10-25 млн": 3,
-  "более 25 млн": 4,
-};
-
-/**
  * Создать новую заявку
  * @param data - Данные заявки
  * @returns Ответ от API
@@ -37,31 +29,18 @@ const BUDGET_MAP: Record<string, number> = {
 export async function createApplication(
   data: CreateApplicationData
 ): Promise<CreateApplicationResponse> {
-  try {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+  const response = await apiInstance.post<CreateApplicationResponse>(
+    API_ENDPOINTS.applications.create,
+    data,
+    {
+      headers: {
+        accept: "application/json",
+        "Content-Type": "application/json",
+      },
+    }
+  );
 
-    console.log("📤 Отправка заявки:");
-    console.log("   API URL:", API_URL);
-    console.log("   Полный URL:", `${API_URL}/api/applications/create`);
-    console.log("   Данные:", data);
-
-    const response = await apiInstance.post<CreateApplicationResponse>(
-      "/api/applications/create",
-      data,
-      {
-        headers: {
-          accept: "application/json",
-          "Content-Type": "application/json",
-        },
-      }
-    );
-
-    console.log("✅ Ответ API:", response.data);
-    return response.data;
-  } catch (error) {
-    console.error("❌ Ошибка при создании заявки:", error);
-    throw error;
-  }
+  return response.data;
 }
 
 /**
@@ -76,8 +55,7 @@ export async function submitDiscussForm(formData: {
   budget: string;
   consent: boolean;
 }): Promise<CreateApplicationResponse> {
-  // Маппим значение бюджета в ID
-  const budgetId = BUDGET_MAP[formData.budget] || 1;
+  const budgetId = BUDGET_MAP[formData.budget] ?? DEFAULT_BUDGET_ID;
 
   const applicationData: CreateApplicationData = {
     name: formData.name,

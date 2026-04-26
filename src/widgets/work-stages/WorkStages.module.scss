@@ -1,5 +1,6 @@
 $container-width: 1760px;
 $container-padding: 80px;
+$sticky-offset: 100px;
 
 .workStages {
   width: 100%;
@@ -18,33 +19,25 @@ $container-padding: 80px;
   position: relative;
 }
 
-// Левый блок (CTA) — sticky
-$left-block-width: 876px;
-$left-block-height: 389px;
-$left-block-gap: 48px;
-$left-block-padding: 22px 127px;
-$decoration-width: 438px;
-$decoration-height: 389px;
-$decoration-radius: 999px;
-$button-width: 622px;
-$button-height: 120px;
-$button-radius: 16px;
-$button-border: 2px solid #ffb0a1;
-$button-bg: rgba(255, 255, 255, 0.15);
+// ============================================================================
+// ЛЕВЫЙ БЛОК — sticky чисто на CSS. Едет вместе со страницей пока низ блока
+// не упрётся в низ грид-трека (= низ списка карточек), затем уезжает вверх
+// вместе с секцией. Это и есть «следует до конца модуля».
+//
+// Важно: для корректной работы sticky выше по DOM не должно быть `overflow:
+// hidden` (см. globals.scss — там используется `overflow-x: clip`).
+// ============================================================================
 
-// Обёртка — контролием через JS
 .leftBlockWrapper {
-  height: fit-content;
+  position: sticky;
+  top: $sticky-offset;
   align-self: start;
-  transition:
-    opacity 0.4s ease,
-    transform 0.1s linear;
-  will-change: transform, opacity;
+  height: fit-content;
 }
 
 .leftBlock {
-  width: $left-block-width;
-  height: $left-block-height;
+  width: 876px;
+  height: 389px;
   position: relative;
   overflow: hidden;
   background: var(--accent-primary);
@@ -52,48 +45,36 @@ $button-bg: rgba(255, 255, 255, 0.15);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  transition:
-    opacity 0.4s ease,
-    transform 0.4s ease;
 }
 
-.leftBlockHidden {
-  opacity: 0;
-  transform: translateY(-20px);
-  pointer-events: none;
+.decorationLeft,
+.decorationRight {
+  position: absolute;
+  top: 0;
+  width: 438px;
+  height: 389px;
+  background: var(--accent-primary-dark);
+  z-index: 1;
+  overflow: hidden;
 }
 
 .decorationLeft {
-  position: absolute;
   left: 0;
-  top: 0;
-  width: $decoration-width;
-  height: $decoration-height;
-  background: var(--accent-primary-dark);
-  border-radius: 0 $decoration-radius $decoration-radius 0;
-  z-index: 1;
-  overflow: hidden;
+  border-radius: 0 999px 999px 0;
 }
 
 .decorationRight {
-  position: absolute;
   right: 0;
-  top: 0;
-  width: $decoration-width;
-  height: $decoration-height;
-  background: var(--accent-primary-dark);
-  border-radius: $decoration-radius 0 0 $decoration-radius;
-  z-index: 1;
-  overflow: hidden;
+  border-radius: 999px 0 0 999px;
 }
 
 .leftBlockInner {
   position: relative;
   z-index: 2;
-  padding: $left-block-padding;
+  padding: 22px 127px;
   display: flex;
   flex-direction: column;
-  gap: $left-block-gap;
+  gap: 48px;
   flex: 1;
   justify-content: center;
   align-items: center;
@@ -130,12 +111,12 @@ $button-bg: rgba(255, 255, 255, 0.15);
 }
 
 .ctaButton {
-  width: $button-width;
-  height: $button-height;
-  border-radius: $button-radius;
+  width: 622px;
+  height: 120px;
+  border-radius: 16px;
   padding: 32px 22px;
-  background: $button-bg;
-  border: $button-border;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid #ffb0a1;
   -webkit-backdrop-filter: blur(25px);
   backdrop-filter: blur(25px);
   cursor: pointer;
@@ -143,12 +124,20 @@ $button-bg: rgba(255, 255, 255, 0.15);
   align-items: center;
   justify-content: center;
   gap: 10px;
-  transition: all 0.2s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   align-self: center;
 
   &:hover {
     background: rgba(255, 255, 255, 0.25);
     border-color: var(--accent-primary);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -168,41 +157,50 @@ $button-bg: rgba(255, 255, 255, 0.15);
   font-size: 22px;
   color: var(--text-primary-on-accent);
   margin-left: 10px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-// Правая часть — список карточек этапов
+.ctaButton:hover .buttonArrow {
+  transform: translateX(4px);
+}
+
+// ============================================================================
+// СПИСОК ЭТАПОВ — КЛЮЧЕВАЯ ИДЕЯ:
+// карточки имеют СТАБИЛЬНУЮ высоту, активность переключается через цвет фона,
+// тень и opacity описания. НИКАКОЙ анимации высоты — это намеренно.
+//
+// Почему: анимация высоты сдвигает соседние карточки → детектор активной
+// карточки реагирует на сдвиг → переключает активность → новая анимация
+// сдвигает обратно → бесконечный цикл "дёрганья" даже при остановленном
+// скролле. При фиксированной высоте такой петли просто нет.
+// ============================================================================
+
 .stagesList {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-// Блок этапа
 .stageBlock {
   background: var(--surface-card);
   border-radius: 16px;
-  padding: 32px;
+  padding: 32px 40px;
   position: relative;
   overflow: hidden;
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-
-  // По умолчанию свёрнут
-  .stageDescriptionWrapper {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition:
-      max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-      opacity 0.4s ease;
-  }
+  // Стабильная высота — главный гарант отсутствия рывков.
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-// Развёрнутый блок
 .stageBlockVisible {
-  .stageDescriptionWrapper {
-    max-height: 500px;
-    opacity: 1;
-  }
+  background: var(--surface-card-dark);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.04),
+    0 12px 32px -16px rgba(0, 0, 0, 0.18);
 }
 
 // Нумерация (справа сверху)
@@ -217,33 +215,27 @@ $button-bg: rgba(255, 255, 255, 0.15);
   gap: 4px;
 }
 
-// Текущий номер карточки (оранжевый)
 .stageNumberCurrent {
+  color: var(--text-secondary-on-surface);
+  transition: color 0.45s ease;
+}
+
+.stageBlockVisible .stageNumberCurrent {
   color: var(--accent-primary);
 }
 
-// Остальная часть нумерации (серый)
 .stageNumberTotal {
   color: var(--text-secondary-on-surface);
 }
 
-// Заголовок карточки
 .stageHeader {
   display: flex;
   flex-direction: column;
   gap: 16px;
   padding-right: 80px; // место для нумерации
+  margin-bottom: 16px;
 }
 
-// Контент блока
-.stageContent {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding-right: 80px; // место для нумерации
-}
-
-// Заголовок этапа
 .stageTitle {
   font-family: var(--font-inter);
   font-weight: 500;
@@ -254,45 +246,48 @@ $button-bg: rgba(255, 255, 255, 0.15);
   margin: 0;
 }
 
-// Описание этапа
+// Описание — всегда в потоке, плавно меняем opacity и микросдвиг.
+// Из-за стабильной высоты карточки соседи не сдвигаются — никаких рывков.
 .stageDescription {
   font-family: var(--font-inter);
   font-weight: 400;
-  font-size: 22px;
-  line-height: 1.5;
-  letter-spacing: -0.02em;
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
   color: var(--text-secondary);
   margin: 0;
+  opacity: 0.45;
+  transform: translateY(2px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stageBlockVisible .stageDescription {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 // ============================================================================
-// АДАПТИВНОСТЬ
+// АДАПТИВ — единый брейкпоинт 1200px: одна колонка + статичный левый блок.
+// ============================================================================
 
-@media (min-width: 640px) and (max-width: 1200px) {
-  .leftBlockWrapper {
-    transition: none;
-    will-change: auto;
-  }
-
-  .leftBlock {
-    transition: none;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
-@media (max-width: 1440px) {
+@media (max-width: 1200px) {
   .workStages {
+    margin: 80px auto;
     padding: 0 40px 40px;
   }
 
   .content {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
+  // На узких экранах sticky выглядит навязчиво — делаем блок статичным,
+  // он естественно скроллится вместе с контентом.
   .leftBlockWrapper {
-    position: relative;
-    top: 0;
+    position: static;
+    top: auto;
   }
 
   .leftBlock {
@@ -300,10 +295,9 @@ $button-bg: rgba(255, 255, 255, 0.15);
     height: auto;
   }
 
-  .leftBlockHidden {
-    opacity: 0;
-    transform: translateY(-20px);
-    pointer-events: none;
+  .leftBlockInner {
+    padding: 40px 32px;
+    gap: 32px;
   }
 
   .heading {
@@ -319,16 +313,17 @@ $button-bg: rgba(255, 255, 255, 0.15);
     height: 80px;
   }
 
+  .stageBlock {
+    min-height: 200px;
+    padding: 28px 32px;
+  }
+
   .stageNumber {
     position: static;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 
   .stageHeader {
-    padding-right: 0;
-  }
-
-  .stageContent {
     padding-right: 0;
   }
 }
@@ -361,11 +356,13 @@ $button-bg: rgba(255, 255, 255, 0.15);
     padding: 20px 16px;
   }
 
-  .buttonText {
+  .buttonText,
+  .buttonArrow {
     font-size: 18px;
   }
 
   .stageBlock {
+    min-height: 180px;
     padding: 24px;
   }
 
@@ -374,19 +371,11 @@ $button-bg: rgba(255, 255, 255, 0.15);
   }
 
   .stageDescription {
-    font-size: 16px;
+    font-size: 15px;
   }
 }
 
-@media (max-width: 640px) and (min-width: 320px) {
-  .leftBlockWrapper,
-  .leftBlock {
-    transition: none;
-    will-change: auto;
-    transform: none !important;
-    opacity: 1 !important;
-  }
-
+@media (max-width: 640px) {
   .leftBlock {
     border-radius: 14px;
   }
@@ -398,7 +387,6 @@ $button-bg: rgba(255, 255, 255, 0.15);
 
   .decorationLeft,
   .decorationRight {
-    top: 0;
     width: 52%;
     height: 100%;
   }
@@ -415,21 +403,43 @@ $button-bg: rgba(255, 255, 255, 0.15);
 
   .ctaButton {
     width: 100%;
-    max-width: 100%;
     height: 56px;
     padding: 10px 12px;
     gap: 8px;
     border-radius: 12px;
   }
 
-  .buttonText {
+  .buttonText,
+  .buttonArrow {
     font-size: clamp(12px, 3.7vw, 15px);
     line-height: 1;
     white-space: nowrap;
   }
 
   .buttonArrow {
-    font-size: clamp(12px, 3.7vw, 15px);
     margin-left: 0;
+  }
+
+  .stageBlock {
+    min-height: 160px;
+  }
+}
+
+// ============================================================================
+// Уважаем prefers-reduced-motion — без анимаций для тех, кто их выключил.
+// ============================================================================
+
+@media (prefers-reduced-motion: reduce) {
+  .stageBlock,
+  .stageDescription,
+  .stageNumberCurrent,
+  .ctaButton,
+  .buttonArrow {
+    transition: none !important;
+  }
+
+  .stageDescription {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -1,0 +1,26 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Единая точка входа в дизайн-систему стилей.
+//
+// Использование в .module.scss-файлах:
+//
+//     @use "shared/styles" as *;
+//
+//     .myBlock {
+//       @include container();
+//       padding: space(6) space(8);
+//       border-radius: radius(lg);
+//
+//       @include tablet-only { ... }     // 640 – 1199
+//       @include phone-only  { ... }     // < 640
+//       @include desktop-up  { ... }     // ≥ 1200
+//     }
+//
+// Дизайн-разрешения проекта:
+//   phone   : 320 –  640 px
+//   tablet  : 640 – 1200 px
+//   desktop : 1200 – 1920 px (за 1920 — пустота по бокам)
+// ─────────────────────────────────────────────────────────────────────────────
+
+@forward "tokens";
+@forward "breakpoints";
+@forward "mixins";

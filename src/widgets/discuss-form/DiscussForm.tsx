@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useForm } from "react-hook-form";
+import { useForm, type UseFormRegister, type FieldError } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { discussFormSchema, type DiscussFormData } from "./schema";
 import { submitDiscussForm } from "@/features/discuss-form";
-import { useToast } from "@/shared/ui/Toast/useToast";
+import { useToast } from "@/shared/ui";
 import styles from "./DiscussForm.module.scss";
 
 const DEFAULT_HEADING = (
@@ -56,7 +56,7 @@ export const DiscussForm = ({
     mode: "onChange",
   });
 
-  const onSubmit = async ( DiscussFormData) => {
+  const onSubmit = async (data: DiscussFormData) => {
     try {
       await submitDiscussForm(data);
       reset();
@@ -126,7 +126,7 @@ export const DiscussForm = ({
 };
 
 type FormGroupProps = {
-  error?: { message?: string };
+  error?: FieldError;
   children: React.ReactNode;
 };
 
@@ -150,8 +150,8 @@ const Textarea = (props: TextareaProps) => (
 );
 
 type BudgetFieldProps = {
-  register: ReturnType<typeof useForm>["register"];
-  error?: { message?: string };
+  register: UseFormRegister<DiscussFormData>;
+  error?: FieldError;
   options: typeof BUDGET_OPTIONS;
 };
 
@@ -171,8 +171,8 @@ const BudgetField = ({ register, error, options }: BudgetFieldProps) => (
 );
 
 type ConsentFieldProps = {
-  register: ReturnType<typeof useForm>["register"];
-  error?: { message?: string };
+  register: UseFormRegister<DiscussFormData>;
+  error?: FieldError;
 };
 
 const ConsentField = ({ register, error }: ConsentFieldProps) => (

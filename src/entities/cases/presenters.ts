@@ -1,27 +1,16 @@
 import type { Case } from "./types";
 import { publicImages } from "@/shared/assets";
-
-const CASES_API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+import { buildStorageUrl } from "@/shared/config";
 
 const CASES_DEFAULT_IMAGE = publicImages.catInHand;
 const CASES_DEFAULT_SERVICE = "РАЗРАБОТКА";
-const CASES_STORAGE_PREFIX = "/storage";
 
 export function getCasePreviewImage(caseItem: Case): string {
   if (!caseItem.videoPreview) {
     return CASES_DEFAULT_IMAGE;
   }
 
-  if (caseItem.videoPreview.startsWith("http")) {
-    return caseItem.videoPreview;
-  }
-
-  const normalizedPath = caseItem.videoPreview.startsWith("/")
-    ? caseItem.videoPreview
-    : `/${caseItem.videoPreview}`;
-  const hasStoragePrefix = normalizedPath.startsWith(CASES_STORAGE_PREFIX);
-
-  return `${CASES_API_HOST}${hasStoragePrefix ? "" : CASES_STORAGE_PREFIX}${normalizedPath}`;
+  return buildStorageUrl(caseItem.videoPreview);
 }
 
 export function getCaseServicesLabel(caseItem: Case): string {

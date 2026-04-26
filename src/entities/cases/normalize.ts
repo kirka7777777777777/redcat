@@ -56,7 +56,7 @@ export function normalizeCase(apiCase: ApiCase): Case {
     status: apiCase.status_published,
     implementationDate: apiCase.implementation_date,
     videoUrl: apiCase.video_url,
-    podcastUrl: apiCase.podcast_url, // Исправлено: было podcat_url
+    podcastUrl: apiCase.podcat_url ?? apiCase.podcast_url ?? null,
     videoPreview: apiCase.video_preview,
     businessStatus: apiCase.business_status
       ? normalizeBusinessStatus(apiCase.business_status)

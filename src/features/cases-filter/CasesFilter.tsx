@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./CasesFilter.module.scss";
-import { getCasesFilters, type FilterTag, type FilterBusinessStatus } from "./api";
+import { getCasesFilters, type FilterTag, type FilterBusinessStatus } from "@/entities/cases";
 
 interface CasesFilterProps {
   onFilterChange?: (filters: {
