@@ -1,14 +1,25 @@
 import axios from "axios";
+import { API_HOST } from "@/shared/config";
 import { handleApiError } from "@/shared/lib/handleApiError";
 
-// Явно указываем URL - process.env может быть undefined в некоторых случаях
-const API_HOST = process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+const REQUEST_TIMEOUT_MS = 10_000;
 
-console.log("[API] baseURL:", API_HOST);
+/**
+ * Базовый URL для axios.
+ *
+ * - В браузере в dev-режиме — пустая строка: запросы идут относительными путями
+ *   (`/api/...`) и попадают в `rewrites` из `next.config.js`, который проксирует
+ *   их на бекенд. Это обходит CORS, который в проде закрыт для localhost.
+ * - На сервере (SSR / `generateStaticParams`) и в prod-сборке (статический
+ *   экспорт под nginx) используем абсолютный `API_HOST`.
+ */
+const isBrowser = typeof window !== "undefined";
+const isDev = process.env.NODE_ENV !== "production";
+const baseURL = isBrowser && isDev ? "" : API_HOST;
 
 export const apiInstance = axios.create({
-  baseURL: API_HOST,
-  timeout: 10000,
+  baseURL,
+  timeout: REQUEST_TIMEOUT_MS,
   headers: {
     "Content-Type": "application/json",
   },

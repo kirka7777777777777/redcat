@@ -1,14 +1,13 @@
 import CaseClient from "./CaseClient";
+import { API_HOST, API_ENDPOINTS } from "@/shared/config";
 
-// Генерация статических путей для всех кейсов по slug
+const STATIC_PARAMS_REVALIDATE_SECONDS = 3600;
+
 export async function generateStaticParams() {
   try {
-    const API_HOST = "https://api-redcat-cms.dev.redcat.one";
-
-    const response = await fetch(`${API_HOST}/api/cmsCases`, {
+    const response = await fetch(`${API_HOST}${API_ENDPOINTS.cases.list}`, {
       headers: { accept: "application/json" },
-      // Кэшируем на 1 час для стабильности билда
-      next: { revalidate: 3600 },
+      next: { revalidate: STATIC_PARAMS_REVALIDATE_SECONDS },
     });
 
     if (!response.ok) {
@@ -25,19 +24,14 @@ export async function generateStaticParams() {
     const data = await response.json();
     const cases = data?.cases || [];
 
-    // Генерируем пути по slug
     return cases.map((item: { slug: string }) => ({
       slug: item.slug,
     }));
   } catch (error) {
     console.error(" Ошибка при генерации путей:", error);
-    // Возвращаем пустой массив, чтобы билд не падал
     return [];
   }
 }
-
-// Явно указываем, что хотим статическую генерацию
-export const dynamicParams = false;
 
 export default function Page() {
   return <CaseClient />;

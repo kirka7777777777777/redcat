@@ -4,11 +4,9 @@ import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import classNames from "classnames";
-import { ModalPortal } from "../ModalPortal";
-import { CloseIcon } from "../icons";
-import { discussFormSchema, type DiscussFormData } from "./schema";
+import { ModalPortal, CloseIcon, useToast } from "@/shared/ui";
 import { submitDiscussForm } from "@/features/discuss-form";
-import { useToast } from "@/shared/ui/Toast/useToast";
+import { discussFormSchema, type DiscussFormData } from "./schema";
 import styles from "./DiscussModal.module.scss";
 
 interface DiscussModalProps {
@@ -39,7 +37,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
         consent: data.consent,
       });
 
-      // Успешная отправка
       reset();
       onClose();
       toast.success("Ваша заявка успешно отправлена! Мы свяжемся с вами в ближайшее время.");
@@ -64,7 +61,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
             <CloseIcon size={24} />
           </button>
 
-          {}
           <div className={styles.leftSection}>
             <h2 className={classNames(styles.heading, "heading-1")}>
               Готовы создать продукт, который останется?
@@ -75,10 +71,8 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
             </p>
           </div>
 
-          {}
           <div className={styles.rightSection}>
             <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
-              {}
               <div className={styles.inputGroup}>
                 <input
                   id="name"
@@ -90,7 +84,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 {errors.name && <span className={styles.errorMessage}>{errors.name.message}</span>}
               </div>
 
-              {}
               <div className={styles.inputGroup}>
                 <input
                   id="contact"
@@ -104,7 +97,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {}
               <div className={styles.inputGroup}>
                 <textarea
                   id="description"
@@ -117,7 +109,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {}
               <div className={styles.budgetSection}>
                 <span className={styles.budgetLabel}>Бюджет</span>
                 <div className={styles.budgetOptions}>
@@ -148,12 +139,11 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {}
               <div className={styles.consentWrapper}>
                 <div className={styles.consentCheckbox}>
                   <input type="checkbox" id="consent" {...register("consent")} />
                   <label htmlFor="consent">
-                    Нажимая на кнопку "отправить", даю{" "}
+                    Нажимая на кнопку &quot;отправить&quot;, даю{" "}
                     <Link href="/offer" target="_blank" rel="noopener noreferrer">
                       согласие на обработку
                     </Link>{" "}
@@ -170,7 +160,6 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
                 )}
               </div>
 
-              {}
               <button type="submit" className={styles.submitButton} disabled={isSubmitting}>
                 {isSubmitting ? "Отправка..." : "Отправить запрос"}
               </button>

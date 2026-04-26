@@ -1,0 +1,161 @@
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "tokens" as *;
+@use "breakpoints" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// space($n) — значение из spacing scale: `padding: space(4) space(6);`
+// Если ключа нет — Sass ругается, чтобы не плодились магические значения.
+// ─────────────────────────────────────────────────────────────────────────────
+@function space($n) {
+  @if meta.type-of($n) == "number" and not map.has-key($space-scale, $n) {
+    @if $n == 0 { @return 0; }
+    @error "space(#{$n}) — нет такого шага в spacing scale. Добавь в _tokens.scss или используй ближайший.";
+  }
+  @return map.get($space-scale, $n);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// radius($size)
+// ─────────────────────────────────────────────────────────────────────────────
+@function radius($size) {
+  @if not map.has-key($radius, $size) {
+    @error "Unknown radius `#{$size}`. Available: #{map.keys($radius)}.";
+  }
+  @return map.get($radius, $size);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// z($layer)
+// ─────────────────────────────────────────────────────────────────────────────
+@function z($layer) {
+  @if not map.has-key($z-index, $layer) {
+    @error "Unknown z-index layer `#{$layer}`.";
+  }
+  @return map.get($z-index, $layer);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// fluid($min, $max, $min-vw, $max-vw)
+// Линейно интерполирует значение между двумя ширинами viewport.
+// Аналог `clamp(...)` с правильным расчётом наклона. Использовать вместо
+// случайных `clamp(28px, 5vw, 52px)`, где «5vw» — на глаз.
+//
+// По умолчанию интерполируем между tablet (640) и desktop-max (1920).
+// Пример:  font-size: fluid(28px, 52px);  // от телефона до Full HD
+// ─────────────────────────────────────────────────────────────────────────────
+@function fluid(
+  $min,
+  $max,
+  $min-vw: map.get($breakpoints, tablet),
+  $max-vw: map.get($breakpoints, max)
+) {
+  $min-num: math.div($min, 1px);
+  $max-num: math.div($max, 1px);
+  $min-vw-num: math.div($min-vw, 1px);
+  $max-vw-num: math.div($max-vw, 1px);
+
+  $slope: math.div($max-num - $min-num, $max-vw-num - $min-vw-num);
+  $intercept: $min-num - $slope * $min-vw-num;
+
+  // Округляем до сотых для читаемости в DevTools.
+  $slope-vw: math.div(math.round($slope * 100 * 100), 100);
+
+  @return clamp(#{$min}, #{$intercept * 1px} + #{$slope-vw}vw, #{$max});
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// container()
+// Универсальный «прямоугольник по центру» с гуттерами по краям на каждом тире.
+// Заменяет ручные `width: 1760px; max-width: calc(...)` и индивидуальные
+// `padding: 0 80px` в каждом компоненте.
+//
+// Пример:
+//   .ctaBlock {
+//     @include container();
+//   }
+//
+// На разрешениях > 1920 контент остаётся 1760 в центре, по бокам пусто
+// (за счёт `body { max-width: 1920px }` + max-width контейнера 1760).
+// ─────────────────────────────────────────────────────────────────────────────
+@mixin container($max: null) {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+
+  // Базовый тир — телефон.
+  padding-left: map.get($container-paddings, phone);
+  padding-right: map.get($container-paddings, phone);
+  max-width: map.get($container-max-widths, phone);
+
+  @include tablet-up {
+    padding-left: map.get($container-paddings, tablet);
+    padding-right: map.get($container-paddings, tablet);
+    max-width: map.get($container-max-widths, tablet);
+  }
+
+  @include desktop-up {
+    padding-left: map.get($container-paddings, desktop);
+    padding-right: map.get($container-paddings, desktop);
+
+    @if $max != null {
+      max-width: $max;
+    } @else {
+      max-width: map.get($container-max-widths, desktop);
+    }
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// section-spacing($prop: margin-bottom)
+// Расстояние между смысловыми секциями страницы. Растёт от телефона к десктопу.
+// Используем вместо ручных «100px / 130px / 80px» в `@media`-цепочках.
+//
+// Пример:
+//   .heroSection { @include section-spacing(margin-bottom); }
+// ─────────────────────────────────────────────────────────────────────────────
+@mixin section-spacing($prop: margin-bottom) {
+  #{$prop}: map.get($section-spacing, phone);
+
+  @include tablet-up {
+    #{$prop}: map.get($section-spacing, tablet);
+  }
+
+  @include desktop-up {
+    #{$prop}: map.get($section-spacing, desktop);
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// stack($gap)
+// Удобный helper для вертикальной раскладки с одинаковыми расстояниями
+// между детьми.
+// ─────────────────────────────────────────────────────────────────────────────
+@mixin stack($gap: space(6)) {
+  display: flex;
+  flex-direction: column;
+  gap: $gap;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Утилитарные миксины показа/скрытия по тиру.
+// Точечно — лучше переделывать раскладку, чем плодить hide/show.
+// ─────────────────────────────────────────────────────────────────────────────
+@mixin hide-on-phone {
+  @include phone-only {
+    display: none !important;
+  }
+}
+
+@mixin hide-on-tablet {
+  @include tablet-only {
+    display: none !important;
+  }
+}
+
+@mixin hide-on-desktop {
+  @include desktop-only {
+    display: none !important;
+  }
+}

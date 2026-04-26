@@ -42,8 +42,10 @@ export const DisciplineCards: React.FC = () => {
   );
 };
 
+type DisciplineCardData = (typeof CARDS)[number];
+
 type DisciplineCardProps = {
-  card: typeof CARDS[0];
+  card: DisciplineCardData;
 };
 
 const DisciplineCard = ({ card }: DisciplineCardProps) => {

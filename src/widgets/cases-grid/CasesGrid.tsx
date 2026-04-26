@@ -6,9 +6,14 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./CasesGrid.module.scss";
 
-import { getCases } from "@/entities/cases";
-import { getCasePreviewImage, getCaseServicesLabel } from "@/entities/cases";
-import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
+import {
+  getCases,
+  getCasePreviewImage,
+  getCaseServicesLabel,
+  getBusinessStatusIcon,
+  hasMediaLink,
+} from "@/entities/cases";
+import { CameraIcon, MicrophoneIcon } from "@/shared/ui";
 
 type CaseCardSize = "small" | "large";
 
@@ -21,6 +26,8 @@ interface CaseCard {
   title: string;
   size: CaseCardSize;
   imageSrc: string;
+  hasVideo: boolean;
+  hasPodcast: boolean;
 }
 
 interface CasesGridProps {
@@ -50,6 +57,8 @@ const transformCaseToCard = (caseItem: any, index: number): CaseCard => ({
   title: caseItem.name,
   size: getCardSize(index),
   imageSrc: getCasePreviewImage(caseItem),
+  hasVideo: hasMediaLink(caseItem.videoUrl),
+  hasPodcast: hasMediaLink(caseItem.podcastUrl),
 });
 
 const sortCases = (cases: any[], sortBy?: "new" | null) => {
@@ -114,6 +123,7 @@ const CaseCardLink = ({ item }: { item: CaseCard }) => (
     className={classNames(styles.card, item.size === "small" ? styles.small : styles.large)}
   >
     <CaseCardPreview item={item} />
+    <div className={styles.services}>{item.services}</div>
     <div className={classNames(styles.title, "text-body")}>{item.title}</div>
   </Link>
 );
@@ -121,8 +131,19 @@ const CaseCardLink = ({ item }: { item: CaseCard }) => (
 const CaseCardPreview = ({ item }: { item: CaseCard }) => (
   <div className={classNames(styles.preview, item.size === "small" ? styles.previewSmall : styles.previewLarge)}>
     <Image src={item.imageSrc} alt={item.title} fill className={styles.previewImage} unoptimized />
-    <CaseCardBadge icon={item.badgeIcon} text={item.badge} />
-    <div className={styles.meta} aria-hidden="true">{item.services}</div>
+    <div className={styles.badgeRow}>
+      <CaseCardBadge icon={item.badgeIcon} text={item.badge} />
+      {item.hasPodcast && (
+        <MediaBadge label="Есть подкаст" ariaLabel="У кейса есть подкаст">
+          <MicrophoneIcon className={styles.iconMicrophone} />
+        </MediaBadge>
+      )}
+      {item.hasVideo && (
+        <MediaBadge label="Есть видео" ariaLabel="У кейса есть видео">
+          <CameraIcon className={styles.iconCamera} />
+        </MediaBadge>
+      )}
+    </div>
   </div>
 );
 
@@ -130,5 +151,20 @@ const CaseCardBadge = ({ icon, text }: { icon: string | null; text: string }) =>
   <div className={styles.badge}>
     {icon && <img src={icon} alt="" className={styles.badgeIcon} />}
     <span className={styles.badgeText}>{text}</span>
+  </div>
+);
+
+interface MediaBadgeProps {
+  label: string;
+  ariaLabel: string;
+  children: React.ReactNode;
+}
+
+const MediaBadge = ({ label, ariaLabel, children }: MediaBadgeProps) => (
+  <div className={styles.mediaBadge} aria-label={ariaLabel} tabIndex={0}>
+    <span className={styles.mediaIconBox} aria-hidden="true">
+      {children}
+    </span>
+    <span className={styles.mediaLabel}>{label}</span>
   </div>
 );

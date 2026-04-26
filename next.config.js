@@ -1,9 +1,32 @@
+const path = require("path");
+
+const API_HOST =
+  process.env.NEXT_PUBLIC_API_URL || "https://api-redcat-cms.dev.redcat.one";
+
+// `output: "export"` форсит чисто статический экспорт под nginx и при этом
+// отключает rewrites/headers. Поэтому статику собираем только в проде; в dev
+// поднимаем обычный `next dev` и проксируем API через rewrites, чтобы обойти
+// CORS на стороне бэкенда (браузер ходит на тот же origin localhost:3000).
+const isProd = process.env.NODE_ENV === "production";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "export",
+  ...(isProd ? { output: "export" } : {}),
   reactStrictMode: true,
+  async rewrites() {
+    if (isProd) return [];
+    return [
+      { source: "/api/:path*", destination: `${API_HOST}/api/:path*` },
+      { source: "/storage/:path*", destination: `${API_HOST}/storage/:path*` },
+    ];
+  },
   sassOptions: {
-    includePaths: ["./src"],
+    // Абсолютные пути надёжнее: позволяют писать `@use "shared/styles" as *;`
+    // из любого .module.scss-файла, где бы он ни лежал.
+    // `loadPaths` — современное имя в dart-sass 1.x, `includePaths` — алиас
+    // для совместимости со старыми версиями sass-loader.
+    loadPaths: [path.resolve(__dirname, "src")],
+    includePaths: [path.resolve(__dirname, "src")],
   },
   // Настройка Turбopack для совместимости
   turbopack: {},

@@ -73,8 +73,10 @@ const calculateScrollProgress = (element: HTMLElement, windowHeight: number): nu
 const calculateCurrentOffset = (index: number, progress: number): number =>
   INITIAL_OFFSETS[index] * (1 - progress) + TARGET_OFFSETS[index] * progress;
 
+type PracticeCardData = (typeof PRACTICE_CARDS)[number];
+
 type PracticeCardProps = {
-  card: typeof PRACTICE_CARDS[0];
+  card: PracticeCardData;
   index: number;
   scrollProgress: number;
   isTabletOrMobile: boolean;

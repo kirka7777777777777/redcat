@@ -1,0 +1,198 @@
+@use "breakpoints" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Типографика как система (mobile-first)
+//
+// Принцип:
+//   - В `:root` лежат ЗНАЧЕНИЯ ДЛЯ ТЕЛЕФОНА (минимальный тир).
+//   - На `tablet-up` и `desktop-up` те же CSS-переменные переопределяются
+//     через @media. Авторам в компонентах ничего делать не нужно — достаточно
+//     один раз использовать переменную или класс `.heading-1` и т.п.
+//   - Никаких отдельных `.tablet-heading-1` и парных переменных
+//     `--tablet-...` больше нет: размер сам подстраивается под устройство.
+// ─────────────────────────────────────────────────────────────────────────────
+
+:root {
+  --font-manrope: "Manrope", sans-serif;
+  --font-inter: "Inter", sans-serif;
+
+  // ── heading-hero ─────────────────────────────────────────────────────────
+  --heading-hero-font: var(--font-manrope);
+  --heading-hero-weight: 600;
+  --heading-hero-size: 28px;             // phone
+  --heading-hero-line-height: 1.35;
+  --heading-hero-letter-spacing: -0.02em;
+  --heading-hero-case: none;
+
+  // ── heading-1 ────────────────────────────────────────────────────────────
+  --heading-1-font: var(--font-manrope);
+  --heading-1-weight: 500;
+  --heading-1-size: 28px;                // phone
+  --heading-1-line-height: 1.5;
+  --heading-1-letter-spacing: -0.02em;
+  --heading-1-case: none;
+
+  // ── heading-2 ────────────────────────────────────────────────────────────
+  --heading-2-font: var(--font-manrope);
+  --heading-2-weight: 500;
+  --heading-2-size: 22px;                // phone
+  --heading-2-line-height: 1.5;
+  --heading-2-letter-spacing: 0;
+  --heading-2-case: none;
+
+  // ── text-nav ─────────────────────────────────────────────────────────────
+  --text-nav-font: var(--font-inter);
+  --text-nav-weight: 500;
+  --text-nav-size: 16px;
+  --text-nav-line-height: 1;
+  --text-nav-letter-spacing: -0.02em;
+  --text-nav-case: uppercase;
+
+  // ── text-button ──────────────────────────────────────────────────────────
+  --text-button-font: var(--font-inter);
+  --text-button-weight: 500;
+  --text-button-size: 16px;              // phone
+  --text-button-line-height: 1;
+  --text-button-letter-spacing: -0.02em;
+  --text-button-case: uppercase;
+
+  // ── text-body ────────────────────────────────────────────────────────────
+  --text-body-font: var(--font-inter);
+  --text-body-weight: 400;
+  --text-body-size: 16px;                // phone
+  --text-body-line-height: 1.5;
+  --text-body-letter-spacing: -0.02em;
+  --text-body-case: none;
+
+  // ── text-body-large ──────────────────────────────────────────────────────
+  --text-body-large-font: var(--font-inter);
+  --text-body-large-weight: 500;
+  --text-body-large-size: 18px;          // phone
+  --text-body-large-line-height: 1.5;
+  --text-body-large-letter-spacing: 0;
+  --text-body-large-case: none;
+
+  // ── text-card-title ──────────────────────────────────────────────────────
+  --text-card-title-font: var(--font-inter);
+  --text-card-title-weight: 500;
+  --text-card-title-size: 16px;          // phone
+  --text-card-title-line-height: 1.5;
+  --text-card-title-letter-spacing: -0.02em;
+  --text-card-title-case: uppercase;
+}
+
+// ── tablet (≥ 640px) ────────────────────────────────────────────────────────
+@include tablet-up {
+  :root {
+    --heading-hero-size: 38px;
+    --heading-1-size: 38px;
+    --heading-2-size: 24px;
+    --text-body-size: 18px;
+    --text-body-large-size: 20px;
+    --text-card-title-size: 18px;
+    --text-button-size: 20px;
+  }
+}
+
+// ── desktop (≥ 1200px) ──────────────────────────────────────────────────────
+@include desktop-up {
+  :root {
+    --heading-hero-size: 52px;
+    --heading-1-size: 52px;
+    --heading-2-size: 26px;
+    --text-body-size: 22px;
+    --text-body-large-size: 26px;
+    --text-card-title-size: 22px;
+    --text-button-size: 22px;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Утилитарные классы. Совпадают с дизайн-системой и применяются на JSX
+// как `<h1 className="heading-1">`. Размеры подтягиваются автоматически.
+// ─────────────────────────────────────────────────────────────────────────────
+@mixin _typography($name) {
+  font-family: var(--#{$name}-font);
+  font-weight: var(--#{$name}-weight);
+  font-size: var(--#{$name}-size);
+  line-height: var(--#{$name}-line-height);
+  letter-spacing: var(--#{$name}-letter-spacing);
+  text-transform: var(--#{$name}-case);
+}
+
+.heading-hero    { @include _typography(heading-hero); }
+.heading-1       { @include _typography(heading-1); }
+.heading-2       { @include _typography(heading-2); }
+.text-nav        { @include _typography(text-nav); }
+.text-button     { @include _typography(text-button); }
+.text-body       { @include _typography(text-body); }
+.text-body-large { @include _typography(text-body-large); }
+.text-card-title { @include _typography(text-card-title); }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LEGACY-СОВМЕСТИМОСТЬ
+//
+// До рефактора по проекту жили имена переменных без префикса `text-`
+// (`--body-font`, `--title-size`, …) и набор `--*-decoration`. Их кое-где
+// ещё используют не-мигрированные виджеты/фичи. Чтобы старые компоненты
+// не разваливались, оставляем алиасы — они тащат значения из новых
+// переменных и точно так же подстраиваются под тир.
+//
+// При миграции компонента просто заменяем `var(--body-size)` на
+// `var(--text-body-size)` (или на класс `.text-body`) — алиас становится
+// не нужен. Когда таких ссылок не останется, этот блок можно удалить.
+// ─────────────────────────────────────────────────────────────────────────────
+:root {
+  // text-decoration по умолчанию — `none` для всех типов текста.
+  --heading-hero-decoration: none;
+  --heading-1-decoration: none;
+  --heading-2-decoration: none;
+  --text-body-decoration: none;
+  --text-body-large-decoration: none;
+  --text-card-title-decoration: none;
+  --text-button-decoration: none;
+  --text-nav-decoration: none;
+
+  // Старые имена для body-текста.
+  --body-font: var(--text-body-font);
+  --body-weight: var(--text-body-weight);
+  --body-size: var(--text-body-size);
+  --body-line-height: var(--text-body-line-height);
+  --body-letter-spacing: var(--text-body-letter-spacing);
+  --body-case: var(--text-body-case);
+  --body-decoration: none;
+
+  // Старые имена для card-title.
+  --title-font: var(--text-card-title-font);
+  --title-weight: var(--text-card-title-weight);
+  --title-size: var(--text-card-title-size);
+  --title-line-height: var(--text-card-title-line-height);
+  --title-letter-spacing: var(--text-card-title-letter-spacing);
+  --title-case: var(--text-card-title-case);
+  --title-decoration: none;
+
+  // ── tablet-overrides ─────────────────────────────────────────────────────
+  // Раньше компоненты вручную делали:
+  //
+  //   @media (max-width: 1200px) {
+  //     .heading { font-size: var(--tablet-heading-1-size); }
+  //   }
+  //
+  // Сейчас в этом нет необходимости (новая `--heading-1-size` уже
+  // подстраивается на брейкпоинтах автоматически), но переменные оставляем
+  // в `:root`, чтобы старый код продолжал работать. Значения те же,
+  // что переопределяются в `tablet-up` блоке выше.
+  --tablet-heading-hero-size: 38px;
+  --tablet-heading-hero-line-height: 1.35;
+  --tablet-heading-1-size: 38px;
+  --tablet-heading-1-line-height: 1.5;
+  --tablet-heading-2-size: 24px;
+  --tablet-heading-2-line-height: 1.5;
+  --tablet-body-size: 18px;
+  --tablet-body-line-height: 1.5;
+  --tablet-body-large-size: 20px;
+  --tablet-body-large-line-height: 1.5;
+  --tablet-title-size: 18px;
+  --tablet-title-line-height: 1.5;
+  --tablet-button-size: 20px;
+}

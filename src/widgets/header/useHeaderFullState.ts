@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import { HEADER_SCROLL_THRESHOLD } from "./config";
 
-const DEFAULT_FULL_STATE_PATH_PREFIXES = ["/services", "/cases", "/contacts", "/about"];
+const DEFAULT_FULL_STATE_PATH_PREFIXES = [
+  "/services",
+  "/cases",
+  "/contacts",
+  "/about",
+  "/approach",
+];
 
 export function useHeaderFullState(pathname: string): boolean {
   const [isFull, setIsFull] = useState(false);

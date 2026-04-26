@@ -6,9 +6,12 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./CasesSlider.module.scss";
 
-import { getCases } from "@/entities/cases";
-import { getCasePreviewImage, getCaseServicesLabel } from "@/entities/cases";
-import { getBusinessStatusIcon } from "@/shared/lib/getBusinessStatusIcon";
+import {
+  getCases,
+  getCasePreviewImage,
+  getCaseServicesLabel,
+  getBusinessStatusIcon,
+} from "@/entities/cases";
 
 const DRAG_SENSITIVITY = 1.2;
 

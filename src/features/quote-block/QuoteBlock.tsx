@@ -12,7 +12,7 @@ export const QuoteBlock = () => {
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    if (hasAnimated) return;
+    if (hasAnimated) return undefined;
 
     if (displayedText.length < QUOTE_TEXT.length) {
       const timeout = setTimeout(() => {
@@ -22,6 +22,7 @@ export const QuoteBlock = () => {
     }
 
     setHasAnimated(true);
+    return undefined;
   }, [displayedText, hasAnimated]);
 
   return (

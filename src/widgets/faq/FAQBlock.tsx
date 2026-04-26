@@ -1,9 +1,8 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { getFAQs } from "@/shared/api/faq";
-import { Accordion } from "@/shared/ui/Accordion/Accordion";
-import type { FAQItem } from "@/shared/types/faq";
+import { getFAQs, type FAQItem } from "@/entities/faq";
+import { Accordion } from "@/shared/ui";
 import styles from "./FAQBlock.module.scss";
 
 const DEFAULT_TITLE = "Частые вопросы";

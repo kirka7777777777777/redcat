@@ -1,0 +1,107 @@
+@use "sass:map";
+@use "sass:meta";
+@use "tokens" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Media query mixins
+// ─────────────────────────────────────────────────────────────────────────────
+// Принципы:
+//
+//   1. Никаких голых `@media (max-width: 1200px)` в компонентах.
+//      Используем именованные миксины ниже — phone-only, tablet-up и т.п.
+//
+//   2. Дизайн строится mobile-first: базовые стили — для phone, поверх
+//      добавляются tablet-up и desktop-up.
+//
+//   3. Если очень нужно «desktop-first» (например, для legacy-фиксов),
+//      есть `respond-down(<bp>)` — но тогда сразу видно, что это
+//      исключение, а не норма.
+// ─────────────────────────────────────────────────────────────────────────────
+
+@function _bp($name) {
+  @if meta.type-of($name) == "number" {
+    @return $name;
+  }
+
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`. Available: #{map.keys($breakpoints)}.";
+  }
+
+  @return map.get($breakpoints, $name);
+}
+
+// Универсальные миксины. На входе — имя из `$breakpoints`
+// (`phone` / `tablet` / `desktop` / `max`) или произвольное число px.
+
+@mixin respond-up($name) {
+  @media (min-width: #{_bp($name)}) {
+    @content;
+  }
+}
+
+@mixin respond-down($name) {
+  // используем «.98px», чтобы не пересекаться с respond-up того же брейкпоинта.
+  $value: _bp($name);
+  $boundary: $value - 0.02px;
+  @media (max-width: #{$boundary}) {
+    @content;
+  }
+}
+
+@mixin respond-between($min, $max) {
+  $upper: _bp($max) - 0.02px;
+  @media (min-width: #{_bp($min)}) and (max-width: #{$upper}) {
+    @content;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Семантические алиасы под три устройства проекта.
+// Дизайн-разрешения:
+//   phone   : 320 –  640 px
+//   tablet  : 640 – 1200 px
+//   desktop : 1200 px и больше (полотно ограничено 1920 в body)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// «Только телефон»: width < 640
+@mixin phone-only {
+  @include respond-down(tablet) {
+    @content;
+  }
+}
+
+// «Только планшет»: 640 ≤ width < 1200
+@mixin tablet-only {
+  @include respond-between(tablet, desktop) {
+    @content;
+  }
+}
+
+// «Только десктоп»: width ≥ 1200
+@mixin desktop-only {
+  @include respond-up(desktop) {
+    @content;
+  }
+}
+
+// Mobile-first хелперы — добавляют стили начиная с указанного тира.
+// `tablet-up` = планшет + десктоп; `desktop-up` = только десктоп.
+@mixin tablet-up {
+  @include respond-up(tablet) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @include respond-up(desktop) {
+    @content;
+  }
+}
+
+// «Не-десктоп» (планшет + телефон) — типичный кейс адаптации больших
+// сложных layout’ов, где нет смысла отдельно разносить tablet/phone.
+@mixin below-desktop {
+  @include respond-down(desktop) {
+    @content;
+  }
+}

@@ -21,7 +21,9 @@ const QUESTIONS = [
 const HEADING = "Что писать?";
 const DESCRIPTION = "Чтобы мы могли дать полезный ответ, расскажите:";
 
-const QuestionCard = ({ question }: { question: typeof QUESTIONS[0] }) => {
+type Question = (typeof QUESTIONS)[number];
+
+const QuestionCard = ({ question }: { question: Question }) => {
   const leftClass = question.decorations.left
     ? `${styles.cardDecorationLeft} ${styles[`cardDecorationLeft${capitalize(question.decorations.left)}`]}`
     : styles.cardDecorationLeft;

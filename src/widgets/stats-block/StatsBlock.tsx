@@ -2,7 +2,7 @@
 
 import { useRef, useEffect, useState } from "react";
 import styles from "./StatsBlock.module.scss";
-import { StatCard } from "@/shared/ui/StatCard/StatCard";
+import { StatCard } from "@/shared/ui";
 
 const STATS = [
   {

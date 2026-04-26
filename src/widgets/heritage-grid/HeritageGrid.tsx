@@ -97,12 +97,16 @@ const Column = ({ column, cards }: ColumnProps) => {
   );
 };
 
+type HeritageCardData = (typeof HERITAGE_CARDS)[number];
+
 type HeritageCardProps = {
-  card: typeof HERITAGE_CARDS[0];
+  card: HeritageCardData;
 };
 
 const HeritageCard = ({ card }: HeritageCardProps) => {
-  const cardClass = `${styles.card} ${styles[card.variant]} ${card.isLarge ? styles.largeCard : ""}`;
+  const isLarge = "isLarge" in card && card.isLarge;
+  const listItems = "listItems" in card ? card.listItems : undefined;
+  const cardClass = `${styles.card} ${styles[card.variant]} ${isLarge ? styles.largeCard : ""}`;
 
   return (
     <div className={cardClass}>
@@ -110,7 +114,7 @@ const HeritageCard = ({ card }: HeritageCardProps) => {
       <CardContent
         mainText={card.mainText}
         secondaryText={card.secondaryText}
-        listItems={card.listItems}
+        listItems={listItems}
       />
     </div>
   );
