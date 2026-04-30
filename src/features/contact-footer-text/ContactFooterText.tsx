@@ -18,8 +18,12 @@ const BUTTON = {
 };
 
 const QuoteIcon = ({ className }: { className?: string }) => (
+  // Базовый класс `styles.comma` задаёт размеры и цвет (#ffeae6) — он должен
+  // применяться ВСЕГДА. Доп. `className` (например, `commaSecond` с отступом)
+  // лишь дополняет его, а не заменяет — иначе `fill="currentColor"` берёт
+  // унаследованный чёрный текстовый цвет, и декорация чернеет.
   <svg
-    className={className ?? styles.comma}
+    className={[styles.comma, className].filter(Boolean).join(" ")}
     width="45"
     height="77"
     viewBox="0 0 45 77"
