@@ -1,10 +1,9 @@
-// src/app/cases/[slug]/CaseClient.tsx
 "use client";
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import styles from "./CaseDetail.module.scss";
 import {
   getCaseBySlug,
@@ -14,7 +13,8 @@ import {
   hasMediaLink,
 } from "@/entities/cases";
 import type { Case, PodcastEmbed } from "@/entities/cases";
-import { Header } from "@/widgets";
+import { DiscussForm, Header } from "@/widgets";
+import { BottomNav } from "./BottomNav";
 
 function decodeHtmlEntities(html: string): string {
   if (typeof window === "undefined") return html;
@@ -24,20 +24,23 @@ function decodeHtmlEntities(html: string): string {
 }
 
 export default function CaseClient() {
-  const params = useParams();
   const router = useRouter();
   const [data, setData] = useState<Case | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [currentSlug, setCurrentSlug] = useState<string>("");
 
-  const slug = params.slug as string;
+  useEffect(() => {
+    const slug = window.location.pathname.split("/").pop();
+    if (slug) setCurrentSlug(slug);
+  }, []);
 
   useEffect(() => {
     const fetchCase = async () => {
       try {
         setLoading(true);
-        if (!slug) throw new Error("Некорректный slug");
-        const result = await getCaseBySlug(slug);
+        if (!currentSlug) throw new Error("Некорректный slug");
+        const result = await getCaseBySlug(currentSlug);
         if (!result) throw new Error("Кейс не найден");
         setData(result);
       } catch (err) {
@@ -46,8 +49,8 @@ export default function CaseClient() {
         setLoading(false);
       }
     };
-    if (slug) fetchCase();
-  }, [slug]);
+    if (currentSlug) fetchCase();
+  }, [currentSlug]);
 
   if (loading) {
     return (
@@ -81,16 +84,13 @@ export default function CaseClient() {
       <Header />
 
       <main className={styles.casePage}>
-        {/* HEADER КЕЙСА */}
         <section className={styles.caseHeader}>
           <div className={styles.headerContent}>
-            {/* КНОПКА НАЗАД - сразу после Header, перед заголовком */}
             <Link href="/cases" className={styles.headerBackButton}>
               ← НАЗАД
             </Link>
 
             <div className={styles.headerGrid}>
-              {/* ЛЕВАЯ КОЛОНКА */}
               <div className={styles.headerLeft}>
                 <h1 className={styles.caseTitle}>{data.name}</h1>
 
@@ -148,7 +148,6 @@ export default function CaseClient() {
                 )}
               </div>
 
-              {/* ПРАВАЯ КОЛОНКА - Изображение */}
               <div className={styles.headerRight}>
                 <div className={styles.heroImage}>
                   <Image
@@ -166,7 +165,6 @@ export default function CaseClient() {
           </div>
         </section>
 
-        {/* КОНТЕНТ С САЙДБАРОМ */}
         <div className={styles.contentWrapper}>
           <div className={styles.contentInner}>
             <aside className={styles.sidebar}>
@@ -253,6 +251,9 @@ export default function CaseClient() {
             </div>
           </div>
         </div>
+        <DiscussForm />
+        <BottomNav />
+        <div className={styles.bottomNavSpacer} />
       </main>
     </>
   );

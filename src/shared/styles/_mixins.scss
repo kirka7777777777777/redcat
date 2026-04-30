@@ -159,3 +159,48 @@
     display: none !important;
   }
 }
+// ─────────────────────────────────────────────────────────────────────────────
+// Брейкпоинт-миксины (используй ТОЛЬКО их, никаких голых @media)
+// ─────────────────────────────────────────────────────────────────────────────
+
+//< 640px
+@mixin phone-only {
+  @media (max-width: map.get($breakpoints, tablet) - 1) {
+    @content;
+  }
+}
+
+// 640px – 1199px
+@mixin tablet-only {
+  @media (min-width: map.get($breakpoints, tablet)) and (max-width: map.get($breakpoints, desktop) - 1) {
+    @content;
+  }
+}
+
+// ≥ 1200px
+@mixin desktop-up {
+  @media (min-width: map.get($breakpoints, desktop)) {
+    @content;
+  }
+}
+
+//  < 1200px (tablet + phone)
+@mixin below-desktop {
+  @media (max-width: map.get($breakpoints, desktop) - 1) {
+    @content;
+  }
+}
+
+//  ≥ 640px (tablet + desktop)
+@mixin tablet-up {
+  @media (min-width: map.get($breakpoints, tablet)) {
+    @content;
+  }
+}
+
+//  ≥ 1200px AND ≤ 1920px
+@mixin desktop-only {
+  @media (min-width: map.get($breakpoints, desktop)) and (max-width: map.get($breakpoints, max)) {
+    @content;
+  }
+}
