@@ -5,7 +5,6 @@
   padding-bottom: 50px;
 }
 
-// Адаптив для планшетов 640-1200px - отступ до footer
 @media (max-width: 1200px) and (min-width: 640px) {
   .discussForm {
     margin-bottom: 300px !important;
@@ -23,7 +22,6 @@
   margin: 0 auto;
 }
 
-// Левая часть с текстом
 .leftSection {
   flex: 1;
   display: flex;
@@ -51,7 +49,6 @@
   color: var(--text-secondary);
 }
 
-// Правая часть с формой
 .rightSection {
   width: 1000px;
   display: flex;
@@ -197,7 +194,6 @@
   }
 }
 
-// Кнопка отправки
 .submitButton {
   width: 100%;
   height: 120px;
@@ -220,12 +216,9 @@
   }
 }
 
-// --- АДАПТИВНОСТЬ ---
-
-// Основной адаптив (переход в колонку)
 @media (max-width: 1440px) {
   .discussForm {
-    padding: 0 40px 40px;
+    padding: 0 0px 0px;
   }
 
   .content {
@@ -254,24 +247,22 @@
   }
 }
 
-// ПЛАНШЕТЫ 640-1200px (Фикс кнопок в ряд)
 @media (max-width: 1200px) and (min-width: 640px) {
   .budgetOptions {
     display: flex !important;
-    flex-direction: row !important; // Гарантируем ряд
+    flex-direction: row !important; 
     gap: 12px;
   }
 
   .budgetOption {
     flex: 1;
     label {
-      padding: 18px 8px; // Сужаем отступы, чтобы всё влезло
+      padding: 18px 8px; 
       font-size: 13px;
     }
   }
 }
 
-// МОБИЛЬНЫЕ (меньше 640px)
 @media (max-width: 639px) {
   .discussForm {
     padding: 0 20px 20px;
@@ -295,7 +286,7 @@
   }
 
   .budgetOptions {
-    flex-direction: row; // Кнопки в один ряд
+    flex-direction: row; 
     gap: 8px;
     flex-wrap: wrap;
   }

@@ -221,9 +221,13 @@
 
 .infoBox {
   position: absolute;
-  bottom: 350px;
+  // Размещаем облако НАД конвейером (16px зазор), чтобы текст никогда
+  // не перекрывал картинку. Хвостик-треугольник снизу указывает вниз —
+  // на нужный планшет на конвейере.
+  bottom: calc(100% + 16px);
   transform: translateX(-50%);
   width: 524px;
+  max-width: calc(100% - 40px);
   background: rgba(245, 245, 245, 0.8);
   backdrop-filter: blur(30px);
   border-radius: 16px;
@@ -238,21 +242,23 @@
   &::before {
     content: "";
     position: absolute;
-    top: -10px;
+    bottom: -10px;
     left: 50%;
     transform: translateX(-50%);
     width: 20px;
     height: 20px;
     background: rgba(245, 245, 245, 0.8);
-    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-    filter: drop-shadow(0 -2px 4px rgba(0, 0, 0, 0.04));
+    clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.04));
   }
 
   @media (max-width: 768px) {
     width: 90%;
     left: 5% !important;
     transform: none;
-    bottom: 10px;
+    // На мобильных оставляем над конвейером, но без хвостика
+    // (после flex-стека этапов хвостик визуально некорректен).
+    bottom: calc(100% + 8px);
 
     &::before {
       display: none;
@@ -309,13 +315,13 @@
   }
 }
 
+// .infoBox теперь всегда позиционируется НАД конвейером через
+// `bottom: calc(100% + ...)` (см. блок выше), поэтому ручных переопределений
+// `bottom: <px>` по медиа-брейкпоинтам здесь не делаем.
+
 @media (max-width: 1200px) {
   .conveyor {
     margin: 50px 0 70px;
-  }
-  
-  .infoBox {
-    bottom: 320px;
   }
 }
 
@@ -323,17 +329,13 @@
   .title {
     font-size: 42px;
   }
-  
+
   .stage {
     font-size: 22px;
   }
-  
+
   .conveyor {
     margin: 40px 0 60px;
-  }
-  
-  .infoBox {
-    bottom: 290px;
   }
 }
 
@@ -341,21 +343,17 @@
   .section {
     padding: 60px 0;
   }
-  
+
   .title {
     font-size: 32px;
     margin-bottom: 40px;
   }
-  
+
   .stages {
     margin-bottom: 60px;
   }
-  
+
   .conveyor {
     margin: 30px 0 50px;
-  }
-  
-  .infoBox {
-    bottom: 10px;
   }
 }

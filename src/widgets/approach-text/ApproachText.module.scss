@@ -1,19 +1,47 @@
+@use "shared/styles" as *;
+
 .section {
   width: 100%;
   background: white;
   padding: 100px 0;
+
+  @include below-desktop {
+    padding: 64px 0;
+  }
+
+  @include phone-only {
+    padding: 40px 0;
+  }
 }
 
 .container {
   width: 1760px;
-  height: 234px;
+  max-width: 100%;
+  // Фикс. высоты больше нет — содержимое само определяет высоту блока,
+  // иначе на узких экранах текст обрезался / накладывался на соседей.
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 80px;
+
+  @include below-desktop {
+    padding: 0 40px;
+  }
+
+  @include phone-only {
+    padding: 0 20px;
+  }
 }
 
 .mainText {
   color: var(--text-primary);
   font-size: 48px;
+
+  @include below-desktop {
+    font-size: 32px;
+  }
+
+  @include phone-only {
+    font-size: 22px;
+  }
 }
 
 .accentText {
@@ -21,26 +49,34 @@
   font-size: 46px;
   white-space: pre-line;
   position: relative;
-  padding: 0px 0px;
+  padding: 0;
   display: inline;
   line-height: 1.1;
   background-image: linear-gradient(
-                  to bottom,
-                  transparent 10%,
-                  #ffeae6 10%,
-                  #ffeae6 100%,
-                  transparent 100%
+    to bottom,
+    transparent 10%,
+    #ffeae6 10%,
+    #ffeae6 100%,
+    transparent 100%
   );
+
+  @include below-desktop {
+    font-size: 30px;
+  }
+
+  @include phone-only {
+    font-size: 22px;
+  }
 }
 
 .stick {
   display: inline-block;
   position: relative;
   width: 3px;
-  height: 1.2em;
+  height: 1.2em; // высота в em — масштабируется вместе со шрифтом автоматически
   background-color: var(--accent-primary);
   vertical-align: middle;
-  margin: 0 0px;
+  margin: 0;
 
   &::before {
     content: "";
@@ -52,18 +88,68 @@
     background-color: var(--accent-primary);
     border-radius: 50%;
   }
+
+  @include below-desktop {
+    width: 2px;
+
+    &::before {
+      width: 8px;
+      height: 8px;
+    }
+  }
+
+  @include phone-only {
+    &::before {
+      width: 6px;
+      height: 6px;
+    }
+  }
 }
 
 .stickLeft {
   margin-right: 12px;
+
   &::before {
     top: -5px;
+  }
+
+  @include below-desktop {
+    margin-right: 8px;
+
+    &::before {
+      top: -4px;
+    }
+  }
+
+  @include phone-only {
+    margin-right: 6px;
+
+    &::before {
+      top: -3px;
+    }
   }
 }
 
 .stickRight {
   margin-left: 8px;
+
   &::before {
     bottom: -5px;
+  }
+
+  @include below-desktop {
+    margin-left: 6px;
+
+    &::before {
+      bottom: -4px;
+    }
+  }
+
+  @include phone-only {
+    margin-left: 4px;
+
+    &::before {
+      bottom: -3px;
+    }
   }
 }

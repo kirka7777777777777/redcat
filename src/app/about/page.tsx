@@ -19,25 +19,15 @@ const SUBTITLE = (
   </>
 );
 
-const STORY_PART_1 = (
-  <>
-    У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги».
-    <br />Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние
-    росло. Я даже начала
-    <br />в шутку говорить: «Это заслуга кота».
-  </>
-);
+const STORY_PART_1 =
+  "У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». " +
+  "Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. " +
+  "Я даже начала в шутку говорить: «Это заслуга кота».";
 
-const STORY_PART_2 = (
-  <>
-    Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового.
-    Того, кто будет
-    <br />
-    помогать не только мне, но и моим клиентам строить продукты, которые приносят стабильный
-    рост,
-    <br />а не краткосрочную вспышку.
-  </>
-);
+const STORY_PART_2 =
+  "Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового. " +
+  "Того, кто будет помогать не только мне, но и моим клиентам строить продукты, которые " +
+  "приносят стабильный рост, а не краткосрочную вспышку.";
 
 export default function AboutPage() {
   return (
@@ -66,17 +56,21 @@ const AboutHero = () => (
     <h1 className={styles.aboutBlock__title}>О REDCAT</h1>
     <p className={styles.aboutBlock__subtitle}>{SUBTITLE}</p>
 
-    <FlowerAvatar src={publicImages.catFlow} size={200} alt="REDCAT story" />
-    <FlowerAvatarStroke
-      src={publicImages.irina}
-      size={196}
-      alt="Ирина"
-      stroke="#ffffff"
-      strokeWidth={8}
-    />
+    <div className={styles.avatarsGroup}>
+      <FlowerAvatar src={publicImages.catFlow} size={200} alt="REDCAT story" />
+      <FlowerAvatarStroke
+        src={publicImages.irina}
+        size={196}
+        alt="Ирина"
+        stroke="#ffffff"
+        strokeWidth={8}
+      />
+    </div>
 
-    <p className={styles.aboutBlock__text}>{STORY_PART_1}</p>
-    <p className={styles.aboutBlock__textSecond}>{STORY_PART_2}</p>
+    <div className={styles.storyText}>
+      <p className={styles.aboutBlock__text}>{STORY_PART_1}</p>
+      <p className={styles.aboutBlock__textSecond}>{STORY_PART_2}</p>
+    </div>
   </div>
 );
 

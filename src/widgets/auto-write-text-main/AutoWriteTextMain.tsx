@@ -5,7 +5,7 @@ import classNames from "classnames";
 import styles from "./AutoWriteTextMain.module.scss";
 
 const MAIN_TEXT = "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
-const ACCENT_PHRASES = ["Без технического мусора. С чистым \n кодом и живой документацией."] as const;
+const ACCENT_PHRASES = ["Без технического мусора. С чистым  кодом и живой документацией."] as const;
 
 const TYPE_SPEED = 100;
 const DELETE_SPEED = 50;
