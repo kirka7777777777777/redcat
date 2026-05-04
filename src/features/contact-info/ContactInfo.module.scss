@@ -31,11 +31,13 @@
   gap: 32px;
   flex: 1;
   margin-left: 250px;
+  min-width: 0;
 }
 
 .card {
   flex: 1;
   max-width: 580px;
+  min-width: 0;
   height: 214px;
   display: flex;
   flex-direction: column;
@@ -76,6 +78,10 @@
   text-transform: var(--title-case);
   color: var(--text-primary);
   text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  min-width: 0;
+  max-width: 100%;
 
   &:hover {
     color: var(--accent-primary);
@@ -105,11 +111,41 @@
   margin: 0;
 }
 
-// Адаптивность для tablet (640-1200px)
-@media (max-width: 1200px) and (min-width: 640px) {
+// Промежуточный десктоп (1200-1500px): заголовок переносится наверх,
+// карточки остаются в ряд, добавляем верхний/нижний паддинг чтобы заголовок
+// не был «приклеен» к секции выше.
+@media (min-width: 1200px) and (max-width: 1500px) {
   .contactInfo {
     width: 100%;
-    padding: 0 48px;
+    padding: 160px 40px;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .heading {
+    white-space: normal;
+  }
+
+  .cards {
+    width: 100%;
+    margin-left: 0;
+    gap: 24px;
+  }
+
+  .card {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+// Адаптивность для tablet (640-1199px)
+@media (max-width: 1199px) and (min-width: 640px) {
+  .contactInfo {
+    width: 100%;
+    padding: 80px 48px;
   }
 
   .container {

@@ -13,7 +13,7 @@ import {
   hasMediaLink,
 } from "@/entities/cases";
 import type { Case, PodcastEmbed } from "@/entities/cases";
-import { DiscussForm, Header } from "@/widgets";
+import { DiscussForm, Footer, Header } from "@/widgets";
 import { BottomNav } from "./BottomNav";
 
 function decodeHtmlEntities(html: string): string {
@@ -60,6 +60,7 @@ export default function CaseClient() {
           <Link href="/cases" className={styles.back}>← НАЗАД</Link>
           <div className={styles.loader}>Загрузка...</div>
         </main>
+        <Footer />
       </>
     );
   }
@@ -72,6 +73,7 @@ export default function CaseClient() {
           <Link href="/cases" className={styles.back}>← НАЗАД</Link>
           <div className={styles.error}>{error || "Кейс не найден"}</div>
         </main>
+        <Footer />
       </>
     );
   }
@@ -255,6 +257,7 @@ export default function CaseClient() {
         <BottomNav />
         <div className={styles.bottomNavSpacer} />
       </main>
+      <Footer />
     </>
   );
 }
