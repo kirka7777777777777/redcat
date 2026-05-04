@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
+import { useBurgerMenuStore } from "@/shared/lib";
 import styles from "./page.module.scss";
 
 export const BottomNav = () => {
@@ -11,6 +12,7 @@ export const BottomNav = () => {
   const [showShareMenu, setShowShareMenu] = useState(false);
   const [showCopiedToast, setShowCopiedToast] = useState(false);
   const isScrolling = useRef(false);
+  const isBurgerOpen = useBurgerMenuStore((s) => s.isOpen);
 
   const navItems = [
     { label: 'ПРИНЦИПЫ', time: 'Читать: 2 мин.', id: 'principles' },
@@ -124,7 +126,7 @@ export const BottomNav = () => {
 
   return (
     <>
-      <div className={`${styles.bottomNavWrapper} ${isVisible ? styles.visible : ''}`}>
+      <div className={`${styles.bottomNavWrapper} ${isVisible && !isBurgerOpen ? styles.visible : ''}`}>
         <div className={styles.shareBlock}>
           <button 
             ref={shareButtonRef}
@@ -154,7 +156,7 @@ export const BottomNav = () => {
         </nav>
       </div>
 
-      {showShareMenu && (
+      {showShareMenu && !isBurgerOpen && (
         <div className={styles.shareMenu}>
           <button onClick={shareViaTelegram} className={styles.shareMenuItem}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -187,7 +189,7 @@ export const BottomNav = () => {
         </div>
       )}
 
-      {showCopiedToast && (
+      {showCopiedToast && !isBurgerOpen && (
         <div className={styles.copiedToast}>
           <span className={styles.copiedToastIcon}>
             <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">

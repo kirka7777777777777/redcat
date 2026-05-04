@@ -83,8 +83,8 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 291px;
-  height: 400px;
+  width: 50%;
+  height: 100%;
   background-color: var(--surface-card-dark);
   border-radius: 0 0 0 1026px;
   transform: rotate(180deg);
@@ -100,8 +100,8 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 291px;
-  height: 400px;
+  width: 50%;
+  height: 100%;
   background-color: var(--surface-card-dark);
   border-radius: 0 0 1026px 0px;
   transform: rotate(180deg);
@@ -239,14 +239,10 @@
   }
 
   .cardDecorationLeft {
-    width: 179px;
-    height: 200px;
     border-radius: 0 0 0 513px;
   }
 
   .cardDecorationRight {
-    width: 179px;
-    height: 200px;
     border-radius: 0 0 513px 0;
   }
 

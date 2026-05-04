@@ -424,61 +424,65 @@
     line-height: 1.5;
   }
 
-  :global {
-    p {
-      margin: 0 0 space(4) 0;
+  :global(p) {
+    margin: 0 0 space(4) 0;
 
-      @include phone-only {
-        margin-bottom: space(3);
-      }
+    @include phone-only {
+      margin-bottom: space(3);
     }
+  }
 
-    h1, h2, h3, h4, h5, h6 {
-      margin: space(6) 0 space(4) 0;
-      font-weight: 600;
+  :global(h1),
+  :global(h2),
+  :global(h3),
+  :global(h4),
+  :global(h5),
+  :global(h6) {
+    margin: space(6) 0 space(4) 0;
+    font-weight: 600;
 
-      @include phone-only {
-        margin: space(5) 0 space(3) 0;
-      }
+    @include phone-only {
+      margin: space(5) 0 space(3) 0;
     }
+  }
 
-    ul, ol {
-      padding-left: space(6);
-      margin: space(4) 0;
+  :global(ul),
+  :global(ol) {
+    padding-left: space(6);
+    margin: space(4) 0;
 
-      @include phone-only {
-        padding-left: space(5);
-        margin: space(3) 0;
-      }
+    @include phone-only {
+      padding-left: space(5);
+      margin: space(3) 0;
     }
+  }
 
-    li {
+  :global(li) {
+    margin-bottom: space(2);
+
+    @include phone-only {
       margin-bottom: space(2);
-
-      @include phone-only {
-        margin-bottom: space(2);
-      }
     }
+  }
 
-    a {
-      color: var(--accent-primary);
-      text-decoration: underline;
+  :global(a) {
+    color: var(--accent-primary);
+    text-decoration: underline;
 
-      &:hover {
-        text-decoration: none;
-      }
+    &:hover {
+      text-decoration: none;
     }
+  }
 
-    img {
-      max-width: 100%;
-      height: auto;
-      border-radius: radius(md);
-      margin: space(4) 0;
+  :global(img) {
+    max-width: 100%;
+    height: auto;
+    border-radius: radius(md);
+    margin: space(4) 0;
 
-      @include phone-only {
-        border-radius: radius(sm);
-        margin: space(3) 0;
-      }
+    @include phone-only {
+      border-radius: radius(sm);
+      margin: space(3) 0;
     }
   }
 }

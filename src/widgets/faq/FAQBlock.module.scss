@@ -1,67 +1,152 @@
+@use "shared/styles" as *;
+
 .faqSection {
-  padding: 100px 0;
   width: 100%;
-  background-color: #fff;
+  background-color: var(--bg-primary, #fff);
+  padding: space(20) 0;
+
+  @include tablet-only {
+    padding: space(16) 0;
+  }
+
+  @include phone-only {
+    padding: space(12) 0;
+  }
 }
 
 .faqContainer {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 20px;
+  @include container();
 }
 
 .faqLayout {
   display: grid;
-  grid-template-columns: 350px 1fr; // Фиксированная ширина для заголовка, остальное списку
-  gap: 40px;
+  grid-template-columns: max-content 1fr;
+  gap: space(16);
   align-items: start;
+
+  @include below-desktop {
+    grid-template-columns: 1fr;
+    gap: space(8);
+  }
 }
 
 .faqTitle {
-  font-family: var(--heading-1-font);
+  font-family: var(--font-manrope);
   font-weight: 500;
-  font-size: 48px;
-  line-height: 1.1;
-  color: #000;
-  position: sticky;
-  top: 100px;
+  font-size: fluid(28px, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #000);
   margin: 0;
+  position: sticky;
+  top: 120px;
+  white-space: nowrap;
+
+  @include below-desktop {
+    position: static;
+  }
+
+  @include phone-only {
+    font-size: fluid(24px, 30px);
+  }
 }
 
 .faqList {
   display: flex;
   flex-direction: column;
-  gap: 12px; // Расстояние между "плашками"
+  gap: space(3);
 }
 
-/* Стили для внутренностей аккордеона */
-.accordionItem {
-  background-color: #f7f7f7; // Серый фон как на макете
-  border-radius: 12px;
-  border: none; // Убираем стандартные рамки, если они есть
-  transition: background-color 0.3s ease;
+.card {
+  background-color: #f4f4f4;
+  border-radius: radius(md);
+  transition: background-color 0.25s ease;
 
-  &:hover {
-    background-color: #f0f0f0;
+  &:hover:not(.cardOpen) {
+    background-color: #ececec;
   }
 }
 
-.faqAnswer {
-  font-size: 18px;
-  line-height: 1.5;
-  color: #444;
-  padding-bottom: 24px; // Отступ снизу внутри раскрытого текста
-  max-width: 90%;
+.cardHeader {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: space(6);
+  padding: space(6) space(8);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+
+  @include phone-only {
+    padding: space(5) space(5);
+    gap: space(4);
+  }
 }
 
-@media (max-width: 1024px) {
-  .faqLayout {
-    grid-template-columns: 1fr; // В один столбец на планшетах
-    gap: 40px;
-  }
+.cardQuestion {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-primary, #000);
+  flex: 1;
+  padding-top: 2px;
+  word-break: break-word;
+}
 
-  .faqTitle {
-    position: static;
-    font-size: 36px;
+.cardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cardIconOpen {
+  color: var(--accent-primary, #e92d0a);
+}
+
+.cardIconClosed {
+  color: #9c9c9c;
+}
+
+.card:hover .cardIconClosed {
+  color: #6f6f6f;
+  transform: translate(2px, 2px);
+}
+
+.cardBody {
+  overflow: hidden;
+  animation: faqBodyReveal 0.25s ease;
+}
+
+.cardAnswer {
+  padding: 0 space(8) space(6);
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary, #6f6f6f);
+  max-width: 720px;
+
+  @include phone-only {
+    padding: 0 space(5) space(5);
+    font-size: 14px;
+  }
+}
+
+@keyframes faqBodyReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import classNames from "classnames";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useBurgerMenuStore } from "@/shared/lib";
 import { ArrowRightIcon, BurgerIcon, CloseIcon, LogoAnimation } from "@/shared/ui";
 import { NAV_LINKS, SOCIAL_LINKS } from "./config";
 import { useBodyScrollLock } from "./useBodyScrollLock";
@@ -18,16 +19,20 @@ export const Header: React.FC = () => {
   const isCasesPage = pathname.startsWith("/cases");
 
   const isFull = useHeaderFullState(pathname);
-  const [isBurgerOpen, setIsBurgerOpen] = useState(false);
+  const isBurgerOpen = useBurgerMenuStore((s) => s.isOpen);
+  const setBurgerOpen = useBurgerMenuStore((s) => s.setOpen);
+  const toggleBurger = useBurgerMenuStore((s) => s.toggle);
 
   useBodyScrollLock(isBurgerOpen);
 
-  const handleNavClick = () => {
-    setIsBurgerOpen(false);
-  };
+  // При смене страницы автоматически закрываем бургер-меню,
+  // чтобы состояние стора не оставалось «висеть» при навигации.
+  useEffect(() => {
+    setBurgerOpen(false);
+  }, [pathname, setBurgerOpen]);
 
-  const toggleBurger = () => {
-    setIsBurgerOpen((prevState) => !prevState);
+  const handleNavClick = () => {
+    setBurgerOpen(false);
   };
 
   return (

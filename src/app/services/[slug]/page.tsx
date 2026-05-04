@@ -127,7 +127,7 @@ const MainContent = ({ service }: MainContentProps) => {
       <section id="principles" className={styles.section}>
         <h2 className={styles.sectionTitle}>ПРИНЦИПЫ</h2>
         {principlesContent ? (
-          <div className={styles.serviceContent} dangerouslySetInnerHTML={{ __html: principlesContent }} />
+          <SafeHTML html={principlesContent} className={styles.serviceContent} />
         ) : (
           <p className={styles.sectionText}>Контент не найден</p>
         )}
@@ -136,7 +136,7 @@ const MainContent = ({ service }: MainContentProps) => {
       <section id="approach" className={styles.section}>
         <h2 className={styles.sectionTitle}>ПОДХОД</h2>
         {approachContent ? (
-          <div className={styles.serviceContent} dangerouslySetInnerHTML={{ __html: approachContent }} />
+          <SafeHTML html={approachContent} className={styles.serviceContent} />
         ) : (
           <p className={styles.sectionText}>Контент не найден</p>
         )}
@@ -145,7 +145,7 @@ const MainContent = ({ service }: MainContentProps) => {
       <section id="process" className={styles.section}>
         <h2 className={styles.sectionTitle}>ПРОЦЕСС РАБОТЫ</h2>
         {processContent ? (
-          <div className={styles.serviceContent} dangerouslySetInnerHTML={{ __html: processContent }} />
+          <SafeHTML html={processContent} className={styles.serviceContent} />
         ) : (
           <p className={styles.sectionText}>Контент не найден</p>
         )}
