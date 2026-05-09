@@ -14,6 +14,7 @@ export {
   getCaseById,
   getCaseBySlug,
   getCasesFilters,
+  getCasesCounts,
   type GetCasesParams,
 } from "./api";
 

@@ -1,6 +1,12 @@
+import classNames from "classnames";
 import Link from "next/link";
 import { publicImages } from "@/shared/assets";
 import styles from "./ContactFooterText.module.scss";
+
+export interface ContactFooterTextProps {
+  /** Кнопка «работать с REDCAT» — на странице контактов включена, на подходе можно скрыть */
+  showButton?: boolean;
+}
 
 const AVATAR = {
   src: publicImages.irina,
@@ -43,9 +49,9 @@ const Decoration = ({ position }: { position: "top" | "bottom" }) => (
   </div>
 );
 
-export const ContactFooterText = () => {
+export const ContactFooterText = ({ showButton = true }: ContactFooterTextProps) => {
   return (
-    <section className={styles.contactFooterText}>
+    <section className={classNames(styles.contactFooterText, !showButton && styles.withoutButton)}>
       <div className={styles.avatarSection}>
         <div className={styles.avatarCircle}>
           <div className={styles.avatarImage}>
@@ -62,11 +68,13 @@ export const ContactFooterText = () => {
         <Decoration position="bottom" />
       </div>
 
-      <div className={styles.buttonWrapper}>
-        <Link href={BUTTON.href} className={styles.button}>
-          {BUTTON.text}
-        </Link>
-      </div>
+      {showButton ? (
+        <div className={styles.buttonWrapper}>
+          <Link href={BUTTON.href} className={styles.button}>
+            {BUTTON.text}
+          </Link>
+        </div>
+      ) : null}
     </section>
   );
 };

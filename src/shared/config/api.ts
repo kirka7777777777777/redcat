@@ -22,6 +22,7 @@ export const API_ENDPOINTS = {
     list: "/api/cmsCases",
     byId: (id: number | string) => `/api/cmsCases/${id}`,
     filters: "/api/cmsCases/filters",
+    counts: "/api/cmsCases/counts",
   },
   faqs: "/api/faqs",
   services: {

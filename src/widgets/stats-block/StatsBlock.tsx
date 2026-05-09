@@ -3,29 +3,45 @@
 import { useRef, useEffect, useState } from "react";
 import styles from "./StatsBlock.module.scss";
 import { StatCard } from "@/shared/ui";
+import { getCasesCounts } from "@/entities/cases";
 
-const STATS = [
+/** Ключи совпадают с полями ответа GET /api/cmsCases/counts */
+const STATS_CONFIG = [
   {
-    count: "8 проектов",
+    apiKey: "Зарегистрирован в Минцифры",
     description: "Зарегистрированы в Минцифры",
     variant: "black" as const,
     hasPattern: false,
   },
   {
-    count: "13 проектов",
+    apiKey: "Передан в инхауз",
     description: "Передано в инхауз",
     variant: "red" as const,
     hasPattern: true,
     patternType: "red" as const,
   },
   {
-    count: "23 проекта",
-    description: "Поддерживаются независимо",
+    apiKey: "Сложная разработка",
+    description: "Сложная разработка",
     variant: "gray" as const,
     hasPattern: true,
     patternType: "gray" as const,
   },
 ] as const;
+
+function pluralizeProject(n: number): string {
+  const nAbs = Math.abs(Math.trunc(n));
+  const mod100 = nAbs % 100;
+  if (mod100 >= 11 && mod100 <= 14) return "проектов";
+  const mod10 = nAbs % 10;
+  if (mod10 === 1) return "проект";
+  if (mod10 >= 2 && mod10 <= 4) return "проекта";
+  return "проектов";
+}
+
+function formatProjectCount(n: number): string {
+  return `${n} ${pluralizeProject(n)}`;
+}
 
 const INITIAL_OFFSETS = [700, -300, 800];
 const TARGET_OFFSETS = [65, -5, 90];
@@ -52,6 +68,22 @@ const PatternSvg = ({ type }: { type: "red" | "gray" }) => (
 export const StatsBlock = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [countsByKey, setCountsByKey] = useState<Record<string, number> | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const data = await getCasesCounts();
+        if (!cancelled) setCountsByKey(data);
+      } catch {
+        if (!cancelled) setCountsByKey({});
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -68,15 +100,21 @@ export const StatsBlock = () => {
     <section ref={sectionRef} className={styles.section}>
       <div className={styles.container}>
         <div className={styles.grid}>
-          {STATS.map((item, index) => (
-            <div key={index} className={`${styles.cardWrapper} ${item.hasPattern ? styles.hasPattern : ""}`}>
+          {STATS_CONFIG.map((item, index) => (
+            <div key={item.apiKey} className={`${styles.cardWrapper} ${item.hasPattern ? styles.hasPattern : ""}`}>
               {item.hasPattern && (
                 <div className={styles.patternBackground}>
                   <PatternSvg type={item.patternType!} />
                 </div>
               )}
               <StatCard
-                count={item.count}
+                count={
+                  countsByKey === null
+                    ? "…"
+                    : formatProjectCount(
+                        typeof countsByKey[item.apiKey] === "number" ? countsByKey[item.apiKey] : 0,
+                      )
+                }
                 description={item.description}
                 variant={item.variant}
                 style={{ transform: `translateY(${calculateOffset(index, scrollProgress)}px)` }}

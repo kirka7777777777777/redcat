@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ContactFooterText } from "@/features";
 import {
   Header,
   Footer,
@@ -23,6 +24,7 @@ export default function ApproachPage() {
       <main className="page-container">
         <ApproachText />
         <HeritageGrid />
+        <ContactFooterText showButton={false} />
         <WorkStages />
         <WorkflowBlock />
         <FAQBlock />

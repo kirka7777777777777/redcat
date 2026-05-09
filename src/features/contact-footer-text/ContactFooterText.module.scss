@@ -9,6 +9,10 @@
   align-items: center;
 }
 
+.withoutButton {
+  padding-bottom: 140px;
+}
+
 .avatarSection {
   display: flex;
   flex-direction: column;
@@ -167,6 +171,10 @@
     margin-top: -80px;
   }
 
+  .withoutButton {
+    padding-bottom: 80px;
+  }
+
   .avatarSection {
     margin-bottom: 40px;
   }
@@ -208,6 +216,10 @@
   .contactFooterText {
     width: 100%;
     padding: 0 20px 120px; // Увеличенный отступ снизу
+  }
+
+  .withoutButton {
+    padding-bottom: 80px;
   }
 
   .avatarSection {

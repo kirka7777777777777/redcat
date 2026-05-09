@@ -105,3 +105,16 @@ export async function getCasesFilters(): Promise<FiltersResponse> {
     throw error;
   }
 }
+
+/**
+ * Агрегированные счётчики кейсов по статусам (ключи — подписи с бэкенда).
+ */
+export async function getCasesCounts(): Promise<Record<string, number>> {
+  try {
+    const response = await apiInstance.get<Record<string, number>>(API_ENDPOINTS.cases.counts);
+    return response.data;
+  } catch (error) {
+    console.error("Ошибка при получении счётчиков кейсов:", error);
+    throw error;
+  }
+}
