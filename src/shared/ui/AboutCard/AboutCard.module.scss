@@ -70,6 +70,11 @@ $flower-position: 80px;
 
 .avatarSvg {
   display: block;
+
+  // Растровое фото внутри SVG: без лишнего сглаживания при масштабе
+  image {
+    image-rendering: auto;
+  }
 }
 
 .aboutCard__title {

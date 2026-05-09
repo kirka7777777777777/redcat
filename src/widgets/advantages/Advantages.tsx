@@ -2,45 +2,55 @@
 
 import { useRef, useEffect, useState } from "react";
 import styles from "./Advantages.module.scss";
-import whiteIcon from '@/shared/assets/images/white-icon.svg?url';
-import whiteIcon2 from '@/shared/assets/images/white-icon-2.svg?url';
-import redIcon from '@/shared/assets/images/red-icon.svg?url';
-import redIcon2 from '@/shared/assets/images/red-icon-2.svg?url';
+import whiteIcon from "@/shared/assets/images/white-icon.svg?url";
+import whiteIcon2 from "@/shared/assets/images/white-icon-2.svg?url";
+import redIcon from "@/shared/assets/images/red-icon.svg?url";
+import redIcon2 from "@/shared/assets/images/red-icon-2.svg?url";
 
-const ADVANTAGES = [
+export type AdvantageItem = {
+  imageUrl: string;
+  title: string;
+  content: string;
+};
+
+const FALLBACK_ADVANTAGES_RAW = [
   {
-    id: 1,
     title: "ДОЛГОЖИВУЧЕСТЬ",
-    mainText: "Продукт, который ваша команда сможет поддерживать через 3 года –",
-    secondaryText: "даже если вы забудете, как он работает.",
-    variant: "light",
+    content:
+      "Продукт, который ваша команда сможет поддерживать через 3 года – даже если вы забудете, как он работает.",
+    variant: "light" as const,
     icon: redIcon,
   },
   {
-    id: 2,
     title: "ГЛУБИНА ПРОРАБОТКИ",
-    mainText: "От рекомендательных систем до управления оборудованием –",
-    secondaryText: "берёмся за сложное, где другие отказываются.",
-    variant: "red",
+    content:
+      "От рекомендательных систем до управления оборудованием – берёмся за сложное, где другие отказываются.",
+    variant: "red" as const,
     icon: whiteIcon2,
   },
   {
-    id: 3,
     title: "ПАРТНЁРСТВО БЕЗ ГРАНИЦ",
-    mainText: "Даже если задачи нет в нашем списке – всё равно спросите.",
-    secondaryText: "Мы найдём путь.",
-    variant: "dark",
+    content: "Даже если задачи нет в нашем списке – всё равно спросите. Мы найдём путь.",
+    variant: "dark" as const,
     icon: whiteIcon,
   },
   {
-    id: 4,
     title: "ЦЕЛОСТНОСТЬ ПРОЦЕССА",
-    mainText: "Анализ → финмодель → дизайн → разработка → регистрация → передача.",
-    secondaryText: "Всё под одной ответственностью.",
-    variant: "light",
+    content:
+      "Анализ → финмодель → дизайн → разработка → регистрация → передача. Всё под одной ответственностью.",
+    variant: "light" as const,
     icon: redIcon2,
   },
 ] as const;
+
+const VARIANT_CYCLE = ["light", "red", "dark", "light"] as const;
+
+const FALLBACK_ITEMS = FALLBACK_ADVANTAGES_RAW.map((row) => ({
+  imageUrl: row.icon,
+  title: row.title,
+  content: row.content,
+  variant: row.variant,
+}));
 
 const SECTION_TITLE = "Почему предприниматели выбирают REDCAT?";
 const BREAKPOINT = 1200;
@@ -54,18 +64,29 @@ const calculateScrollProgress = (element: HTMLElement, windowHeight: number): nu
 };
 
 const calculateOffset = (index: number, progress: number): number =>
-  INITIAL_OFFSETS[index] * (1 - progress) + TARGET_OFFSETS[index] * progress;
+  INITIAL_OFFSETS[index % INITIAL_OFFSETS.length] * (1 - progress) +
+  TARGET_OFFSETS[index % TARGET_OFFSETS.length] * progress;
 
-type Advantage = (typeof ADVANTAGES)[number];
+type ResolvedAdvantage = AdvantageItem & {
+  variant: (typeof VARIANT_CYCLE)[number] | (typeof FALLBACK_ADVANTAGES_RAW)[number]["variant"];
+};
 
 type AdvantageCardProps = {
-  advantage: Advantage;
+  advantage: ResolvedAdvantage;
   index: number;
   scrollProgress: number;
   isTabletOrMobile: boolean;
+  /** true для картинок с бэка — без фильтра инверсии на красных/тёмных карточках */
+  naturalIconColors: boolean;
 };
 
-const AdvantageCard = ({ advantage, index, scrollProgress, isTabletOrMobile }: AdvantageCardProps) => {
+const AdvantageCard = ({
+  advantage,
+  index,
+  scrollProgress,
+  isTabletOrMobile,
+  naturalIconColors,
+}: AdvantageCardProps) => {
   const transformStyle = !isTabletOrMobile
     ? { transform: `translateY(${calculateOffset(index, scrollProgress)}px)` }
     : undefined;
@@ -73,20 +94,36 @@ const AdvantageCard = ({ advantage, index, scrollProgress, isTabletOrMobile }: A
   return (
     <div className={`${styles.card} ${styles[advantage.variant]}`} style={transformStyle}>
       <div className={styles.cardHeader}>
-        {advantage.icon && <img src={advantage.icon} alt="" className={styles.cardIcon} />}
+        {advantage.imageUrl ? (
+          <img
+            src={advantage.imageUrl}
+            alt=""
+            className={`${styles.cardIcon}${naturalIconColors ? ` ${styles.cardIconNatural}` : ""}`}
+          />
+        ) : null}
         <h3 className={styles.cardTitle}>{advantage.title}</h3>
       </div>
       <div className={styles.cardContent}>
-        <p className={styles.cardMainText}>
-          {advantage.mainText}{" "}
-          <span className={styles.cardSecondaryText}>{advantage.secondaryText}</span>
-        </p>
+        <p className={styles.cardMainText}>{advantage.content}</p>
       </div>
     </div>
   );
 };
 
-export const Advantages = () => {
+export type AdvantagesProps = {
+  items?: AdvantageItem[];
+};
+
+export const Advantages = ({ items }: AdvantagesProps) => {
+  const fromCms = Boolean(items?.length);
+  const resolved: ResolvedAdvantage[] =
+    fromCms && items
+      ? items.map((item, index) => ({
+          ...item,
+          variant: VARIANT_CYCLE[index % VARIANT_CYCLE.length],
+        }))
+      : FALLBACK_ITEMS;
+
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isTabletOrMobile, setIsTabletOrMobile] = useState(false);
@@ -116,13 +153,14 @@ export const Advantages = () => {
       <div className={styles.container}>
         <h2 className={styles.sectionTitle}>{SECTION_TITLE}</h2>
         <div className={styles.grid}>
-          {ADVANTAGES.map((advantage, index) => (
+          {resolved.map((advantage, index) => (
             <AdvantageCard
-              key={advantage.id}
+              key={`${advantage.title}-${advantage.imageUrl}-${index}`}
               advantage={advantage}
               index={index}
               scrollProgress={scrollProgress}
               isTabletOrMobile={isTabletOrMobile}
+              naturalIconColors={fromCms}
             />
           ))}
         </div>

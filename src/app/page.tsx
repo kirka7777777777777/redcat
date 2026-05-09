@@ -17,14 +17,51 @@ import {
 } from "@/widgets";
 import { AboutCard } from "@/shared/ui";
 import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
+import { getMainPage, splitHeroSubtitle } from "@/entities/main-page";
+import { buildStorageUrl } from "@/shared/config";
 import styles from "./page.module.scss";
 
-export const metadata: Metadata = {
-  title: "REDCAT - цифровые продукты",
-  description: "Создаем цифровые продукты, которые масштабируют и поддерживают бизнес.",
+const SITE_TITLE = "REDCAT - цифровые продукты";
+const SITE_DESCRIPTION = "Создаем цифровые продукты, которые масштабируют и поддерживают бизнес.";
+
+const DEFAULT_META: Metadata = {
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 };
 
-export default function HomePage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const main = await getMainPage();
+  if (!main) return DEFAULT_META;
+
+  const title = main.meta_title?.trim();
+  const description = main.meta_description?.trim();
+
+  return {
+    title: title || SITE_TITLE,
+    description: description || SITE_DESCRIPTION,
+  };
+}
+
+export default async function HomePage() {
+  const main = await getMainPage();
+
+  const hero =
+    main?.hero_subtitle?.trim() ? splitHeroSubtitle(main.hero_subtitle) : null;
+
+  const advantageItems =
+    main?.advantages && main.advantages.length > 0
+      ? main.advantages.map((a) => ({
+          imageUrl: buildStorageUrl(a.image),
+          title: a.title,
+          content: a.content?.trim() ?? "",
+        }))
+      : undefined;
+
+  const rawPhoto1 = main?.image_block_photo_1_url?.trim();
+  const rawPhoto2 = main?.image_block_photo_2_url?.trim();
+  const photo1 = rawPhoto1 ? buildStorageUrl(rawPhoto1) : undefined;
+  const photo2 = rawPhoto2 ? buildStorageUrl(rawPhoto2) : undefined;
+
   return (
     <>
       <Header />
@@ -49,9 +86,14 @@ export default function HomePage() {
 
         <section className={styles.runningSection}>
           <RunningLine />
-          <AutoWriteTextMain />
+          <AutoWriteTextMain
+            staticText={hero?.staticPart ?? undefined}
+            typewriterPhrases={
+              hero === null ? undefined : hero.phrases.length > 0 ? hero.phrases : []
+            }
+          />
           <StatsBlock />
-          <Advantages />
+          <Advantages items={advantageItems} />
         </section>
 
         <CasesSlider />
@@ -66,7 +108,11 @@ export default function HomePage() {
           <DiscussForm />
         </div>
 
-        <AboutCard />
+        <AboutCard
+          photo1Url={photo1 || undefined}
+          photo2Url={photo2 || undefined}
+          caption={main?.image_block_caption}
+        />
       </main>
       <Footer />
     </>

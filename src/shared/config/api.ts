@@ -15,6 +15,7 @@ export const STORAGE_PREFIX = "/storage";
  * Эндпоинты API. Все пути собираем здесь, чтобы не дублировать строки по проекту.
  */
 export const API_ENDPOINTS = {
+  mainPage: "/api/mainPage",
   applications: {
     create: "/api/applications/create",
   },

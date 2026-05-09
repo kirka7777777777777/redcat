@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./AutoWriteTextMain.module.scss";
 
-const MAIN_TEXT = "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
-const ACCENT_PHRASES = ["Без технического мусора. С чистым  кодом и живой документацией."] as const;
+const DEFAULT_MAIN_TEXT =
+  "Полный цикл R&D-разработки — от идеи до регистрации в Минцифры и передачи в инхауз. ";
+const DEFAULT_ACCENT_PHRASES = ["Без технического мусора. С чистым  кодом и живой документацией."] as const;
 
 const TYPE_SPEED = 100;
 const DELETE_SPEED = 50;
@@ -27,7 +28,9 @@ const useTypewriter = (phrases: readonly string[]) => {
   });
 
   useEffect(() => {
-    const currentPhrase = phrases[state.phraseIndex];
+    if (phrases.length === 0) return;
+
+    const currentPhrase = phrases[state.phraseIndex % phrases.length];
     let timeout: NodeJS.Timeout;
 
     if (state.isPaused) {
@@ -55,7 +58,7 @@ const useTypewriter = (phrases: readonly string[]) => {
     return () => clearTimeout(timeout);
   }, [state, phrases]);
 
-  return state.displayedText;
+  return phrases.length === 0 ? "" : state.displayedText;
 };
 
 const DecorativeStick = ({ position }: { position: "left" | "right" }) => {
@@ -67,8 +70,20 @@ const DecorativeStick = ({ position }: { position: "left" | "right" }) => {
   );
 };
 
-export const AutoWriteTextMain = () => {
-  const displayedText = useTypewriter(ACCENT_PHRASES);
+export type AutoWriteTextMainProps = {
+  /** Статическая часть заголовка (обычно первое предложение с пробелом после точки). */
+  staticText?: string;
+  /** Если не передано — используются фразы по умолчанию; передайте `[]`, чтобы отключить блок с печатью. */
+  typewriterPhrases?: readonly string[];
+};
+
+export const AutoWriteTextMain = ({
+  staticText = DEFAULT_MAIN_TEXT,
+  typewriterPhrases,
+}: AutoWriteTextMainProps) => {
+  const resolvedPhrases = typewriterPhrases ?? DEFAULT_ACCENT_PHRASES;
+  const displayedText = useTypewriter(resolvedPhrases);
+  const showAccent = resolvedPhrases.length > 0;
 
   return (
     <section className={styles.section}>
@@ -77,12 +92,14 @@ export const AutoWriteTextMain = () => {
           <span className={styles.desktopIndent} aria-hidden="true">
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           </span>
-          {MAIN_TEXT}
-          <span className={styles.accentText}>
-            <DecorativeStick position="left" />
-            {displayedText}
-            <DecorativeStick position="right" />
-          </span>
+          {staticText}
+          {showAccent ? (
+            <span className={styles.accentText}>
+              <DecorativeStick position="left" />
+              {displayedText}
+              <DecorativeStick position="right" />
+            </span>
+          ) : null}
         </h1>
       </div>
     </section>
