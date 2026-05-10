@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactFooterText } from "@/features";
+import { getFAQs } from "@/entities/faq";
 import {
   getStagesOfWork,
   mapStagesOfWorkForView,
@@ -22,7 +23,11 @@ export const metadata: Metadata = {
 };
 
 export default async function ApproachPage() {
-  const workStages = mapStagesOfWorkForView(await getStagesOfWork());
+  const [stagesRaw, faqItems] = await Promise.all([
+    getStagesOfWork(),
+    getFAQs(),
+  ]);
+  const workStages = mapStagesOfWorkForView(stagesRaw);
 
   return (
     <>
@@ -33,7 +38,7 @@ export default async function ApproachPage() {
         <ContactFooterText showButton={false} />
         <WorkStages stages={workStages} />
         <WorkflowBlock />
-        <FAQBlock />
+        <FAQBlock items={faqItems} />
         <div id="discuss-form" className={styles.discussAnchor}>
           <DiscussForm />
         </div>

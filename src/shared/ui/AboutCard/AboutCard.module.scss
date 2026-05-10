@@ -20,7 +20,8 @@ $flower-position: 80px;
 
 .aboutCard {
   width: $card-width;
-  max-width: 100%;
+  // Как CasesGrid / ctaBlock: 80px поля с каждой стороны на desktop
+  max-width: calc(100% - 160px);
   height: $card-height;
   background: var(--accent-primary);
   border-radius: $card-radius;
@@ -28,6 +29,7 @@ $flower-position: 80px;
   overflow: hidden;
   padding: $card-padding;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
 .aboutCard__decorationLeft {
@@ -114,9 +116,10 @@ $flower-position: 80px;
 @media (max-width: 1920px) and (min-width: 1201px) {
   .aboutCard {
     width: 1760px;
-    max-width: 100%;
+    max-width: calc(100% - 160px);
     height: 788px;
     padding: 80px;
+    box-sizing: border-box;
   }
 
   // Декорации: дизайнерская ширина 880px рассчитана на карточку 1760px
@@ -254,30 +257,39 @@ $flower-position: 80px;
 
 @media (max-width: 640px) and (min-width: 320px) {
   .aboutCard {
-    width: calc(100% - 40px);
+    width: 100%;
+    max-width: calc(100% - 32px);
     margin: 20px auto;
     height: auto;
-    min-height: 500px;
-    padding: 24px 20px 180px;
+    min-height: 580px;
+    padding: 20px 16px 130px;
+    box-sizing: border-box;
   }
 
+  /* Та же схема, что на планшете, но ниже полосы — компактнее по высоте */
   .aboutCard__decorationLeft,
   .aboutCard__decorationRight {
+    position: absolute;
+    left: 0;
     width: 100%;
-    height: 320px;
+    height: 340px;
+    z-index: 1;
+    transform: none;
+    border-radius: 0;
   }
 
   .aboutCard__decorationLeft {
-    top: auto;
-    bottom: 0;
-    border-radius: 0 180px 0 0;
-    transform: none;
+    top: 50%;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .aboutCard__decorationRight {
     top: 0;
-    border-radius: 0 0 180px 0;
-    transform: none;
+    border-bottom-right-radius: 1026px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 
   .aboutCard__title {
@@ -285,7 +297,7 @@ $flower-position: 80px;
     top: 0;
     left: 0;
     width: 100%;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     white-space: nowrap;
     text-align: center;
     font-size: clamp(18px, 5.6vw, 28px);
@@ -305,17 +317,20 @@ $flower-position: 80px;
     line-height: 1.5;
   }
 
-  .flowerWrapper {
-    left: 12px;
-    bottom: 12px;
-    transform: scale(0.56);
+  .flowerWrapper,
+  .flowerWrapperSecond {
+    position: absolute;
+    bottom: 28px;
+    z-index: 3;
+    transform: scale(0.72);
     transform-origin: bottom left;
   }
 
+  .flowerWrapper {
+    left: 52px;
+  }
+
   .flowerWrapperSecond {
-    left: 72px;
-    bottom: 10px;
-    transform: scale(0.56);
-    transform-origin: bottom left;
+    left: 158px;
   }
 }

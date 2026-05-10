@@ -1,8 +1,9 @@
 .root {
-  width: 1760px;
-  max-width: calc(100% - 160px);
+  width: 100%;
+  max-width: min(1760px, calc(100% - 160px));
   margin: 130px auto 0;
   padding: 0 80px;
+  box-sizing: border-box;
 }
 
 .grid {
@@ -16,6 +17,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
+  width: 100%;
 }
 
 .small {
@@ -28,6 +31,7 @@
 
 .preview {
   position: relative;
+  min-width: 0;
   border-radius: 18px;
   overflow: hidden;
   background: #dfe3e6;
@@ -55,6 +59,32 @@
       content: "";
       display: block;
       padding-top: 62.5%; // 10/16 = 0.625
+    }
+  }
+}
+
+// На 10% ниже при той же ширине: h' = 0.9 × h ⇒ другой aspect-ratio
+// small 4:3 → 40/27; large 16:10 → 16/9
+.previewSmallShorter {
+  aspect-ratio: 40 / 27;
+
+  @supports not (aspect-ratio: 40 / 27) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 67.5%; // 27/40 = 0.675
+    }
+  }
+}
+
+.previewLargeShorter {
+  aspect-ratio: 16 / 9;
+
+  @supports not (aspect-ratio: 16 / 9) {
+    &::before {
+      content: "";
+      display: block;
+      padding-top: 56.25%; // 9/16
     }
   }
 }
@@ -194,18 +224,6 @@
   color: rgba(0, 0, 0, 0.85);
 }
 
-// Список услуг — теперь под превью, а не оверлеем на картинке.
-.services {
-  font-family: var(--font-inter);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  color: #767676;
-  text-align: center;
-  margin-top: 4px;
-}
-
 .title {
   text-align: center;
   color: var(--text-primary);
@@ -223,9 +241,9 @@
     padding: 0 32px;
   }
 
-  // Все кейсы в одну колонку
+  // Все кейсы в одну колонку (minmax(0,1fr) — иначе широкий контент ломает ширину колонки)
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .small,
@@ -241,7 +259,7 @@
   }
 
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .small,

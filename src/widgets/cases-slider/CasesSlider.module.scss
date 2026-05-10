@@ -24,6 +24,7 @@
   white-space: nowrap;
   scrollbar-width: none;
   -ms-overflow-style: none;
+  -webkit-user-drag: none;
 }
 
 .track::-webkit-scrollbar {
@@ -32,19 +33,44 @@
 
 .inner {
   display: flex;
+  align-items: flex-start;
   gap: 24px;
   padding-bottom: 0;
+  /* Высота ряда от первого (полного) слайда; компактные цепляются сверху/снизу */
+  white-space: normal;
 }
 
 .slide {
-  flex: 0 0 560px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  white-space: normal;
+}
+
+/* Полный размер */
+.slideHero {
+  flex: 0 0 560px;
+  max-width: 560px;
+}
+
+/* Меньше на 30% по ширине ⇒ 70% от базы (подписи те же, что у полного слайда) */
+.slideCompact {
+  flex: 0 0 392px;
+  max-width: 392px;
+}
+
+.slideCompactBottom {
+  align-self: flex-end;
+}
+
+.slideCompactTop {
+  align-self: flex-start;
 }
 
 .preview {
   position: relative;
+  min-width: 0;
   border-radius: 18px;
   overflow: hidden;
   background-color: #111111;
@@ -62,8 +88,9 @@
 
 .image {
   object-fit: cover;
+  -webkit-user-drag: none;
+  user-select: none;
 
-  // Фолбэк для браузеров без поддержки object-fit
   @supports not (object-fit: cover) {
     position: absolute;
     top: 50%;
@@ -94,6 +121,8 @@
     width: 14px;
     height: 14px;
     object-fit: contain;
+    -webkit-user-drag: none;
+    user-select: none;
     /* Конвертируем иконку в accent-primary (#e92d0a) */
     filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
   }
@@ -103,13 +132,9 @@
   }
 }
 
-.meta {
-  font-family: var(--font-inter);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #6f7076;
+.metaLine {
+  min-width: 0;
+  margin-top: 0;
 }
 
 .caption {
@@ -121,7 +146,9 @@
   text-decoration: none;
   transition: color 0.2s ease;
   cursor: pointer;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  text-align: center;
 
   &:hover {
     color: #ff0000;
@@ -129,12 +156,13 @@
 }
 
 .dragCursor {
-  position: absolute;
-  top: 0;
+  position: fixed;
+  z-index: 100;
   left: 0;
+  top: 0;
   width: 90px;
   height: 90px;
-  margin: -45px 0 0 -45px;
+  margin: 0;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.4);
   display: flex;
@@ -153,6 +181,8 @@
   backdrop-filter: invert(1);
   opacity: 0;
   transition: opacity 0.15s ease-out;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
 }
 
 .dragCursorActive {
@@ -168,8 +198,14 @@
     padding: 0 32px;
   }
 
-  .slide {
-    flex-basis: 420px;
+  .slideHero {
+    flex: 0 0 420px;
+    max-width: 420px;
+  }
+
+  .slideCompact {
+    flex: 0 0 294px;
+    max-width: 294px;
   }
 }
 
@@ -182,7 +218,13 @@
     padding: 0 16px;
   }
 
-  .slide {
-    flex-basis: 80vw;
+  .slideHero {
+    flex: 0 0 80vw;
+    max-width: 80vw;
+  }
+
+  .slideCompact {
+    flex: 0 0 56vw;
+    max-width: 56vw;
   }
 }
