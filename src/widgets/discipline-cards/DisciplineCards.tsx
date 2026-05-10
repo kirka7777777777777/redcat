@@ -1,31 +1,25 @@
 import React from "react";
 import styles from "./DisciplineCards.module.scss";
 
-const CARDS = [
-  {
-    id: 1,
-    mainText: "в чистом коде",
-    secondaryText: "вместо «быстро сдать»",
-    decorations: { left: "flipped", right: "flipped" },
-  },
-  {
-    id: 2,
-    mainText: "в живой документации",
-    secondaryText: "вместо «PDF в архиве»",
-    decorations: { left: null, right: null },
-  },
-  {
-    id: 3,
-    mainText: "в глубоком анализе",
-    secondaryText: "вместо «сделаем как все»",
-    decorations: { left: "reverse", right: "reverse" },
-  },
-] as const;
-
 const TITLE = "Мы не верим в случайную удачу";
 const SUBTITLE = "Мы верим в удачу, построенную на дисциплине";
 
-export const DisciplineCards: React.FC = () => {
+const DECORATION_PATTERNS = [
+  { left: "flipped" as const, right: "flipped" as const },
+  { left: null, right: null },
+  { left: "reverse" as const, right: "reverse" as const },
+] as const;
+
+export type DisciplineCardItem = {
+  title: string;
+  content: string;
+};
+
+export type DisciplineCardsProps = {
+  items: DisciplineCardItem[];
+};
+
+export const DisciplineCards: React.FC<DisciplineCardsProps> = ({ items }) => {
   return (
     <section className={styles.disciplineSection}>
       <div className={styles.container}>
@@ -33,8 +27,13 @@ export const DisciplineCards: React.FC = () => {
         <p className={styles.subtitle}>{SUBTITLE}</p>
 
         <div className={styles.cards}>
-          {CARDS.map((card) => (
-            <DisciplineCard key={card.id} card={card} />
+          {items.map((card, index) => (
+            <DisciplineCard
+              key={`${card.title}-${index}`}
+              mainText={card.title}
+              secondaryText={card.content}
+              decorations={DECORATION_PATTERNS[index % DECORATION_PATTERNS.length]}
+            />
           ))}
         </div>
       </div>
@@ -42,19 +41,25 @@ export const DisciplineCards: React.FC = () => {
   );
 };
 
-type DisciplineCardData = (typeof CARDS)[number];
+type Decorations = (typeof DECORATION_PATTERNS)[number];
 
 type DisciplineCardProps = {
-  card: DisciplineCardData;
+  mainText: string;
+  secondaryText: string;
+  decorations: Decorations;
 };
 
-const DisciplineCard = ({ card }: DisciplineCardProps) => {
-  const leftClass = card.decorations.left
-    ? `${styles.cardDecorationLeft} ${styles[`cardDecorationLeft${capitalize(card.decorations.left)}`]}`
+const DisciplineCard = ({
+  mainText,
+  secondaryText,
+  decorations,
+}: DisciplineCardProps) => {
+  const leftClass = decorations.left
+    ? `${styles.cardDecorationLeft} ${styles[`cardDecorationLeft${capitalize(decorations.left)}`]}`
     : styles.cardDecorationLeft;
 
-  const rightClass = card.decorations.right
-    ? `${styles.cardDecorationRight} ${styles[`cardDecorationRight${capitalize(card.decorations.right)}`]}`
+  const rightClass = decorations.right
+    ? `${styles.cardDecorationRight} ${styles[`cardDecorationRight${capitalize(decorations.right)}`]}`
     : styles.cardDecorationRight;
 
   return (
@@ -62,8 +67,8 @@ const DisciplineCard = ({ card }: DisciplineCardProps) => {
       <div className={leftClass} />
       <div className={rightClass} />
       <div className={styles.cardContent}>
-        <p className={styles.cardMainText}>{card.mainText}</p>
-        <p className={styles.cardSecondaryText}>{card.secondaryText}</p>
+        <p className={styles.cardMainText}>{mainText}</p>
+        <p className={styles.cardSecondaryText}>{secondaryText}</p>
       </div>
     </div>
   );

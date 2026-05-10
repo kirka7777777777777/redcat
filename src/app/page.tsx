@@ -17,6 +17,10 @@ import {
 } from "@/widgets";
 import { AboutCard } from "@/shared/ui";
 import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
+import {
+  getStagesOfWork,
+  mapStagesOfWorkForView,
+} from "@/entities/stages-of-work";
 import { getMainPage, splitHeroSubtitle } from "@/entities/main-page";
 import { buildStorageUrl } from "@/shared/config";
 import styles from "./page.module.scss";
@@ -43,7 +47,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const main = await getMainPage();
+  const [main, stagesRaw] = await Promise.all([
+    getMainPage(),
+    getStagesOfWork(),
+  ]);
+  const workStages = mapStagesOfWorkForView(stagesRaw);
 
   const hero =
     main?.hero_subtitle?.trim() ? splitHeroSubtitle(main.hero_subtitle) : null;
@@ -101,7 +109,7 @@ export default async function HomePage() {
 
         {}
         <RunningLineCases />
-        <WorkStages />
+        <WorkStages stages={workStages} />
         <HeroImage />
 
         <div id="discuss-form" className={styles.discussAnchor}>

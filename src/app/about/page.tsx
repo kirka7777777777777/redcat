@@ -1,44 +1,193 @@
 import styles from "./page.module.scss";
 import type { Metadata } from "next";
+import { Fragment, type FC } from "react";
 import { publicImages } from "@/shared/assets";
+import { buildStorageUrl } from "@/shared/config";
+import { getAboutPage } from "@/entities/about";
+import type { DisciplineCardItem } from "@/widgets/discipline-cards";
 import { DisciplineCards } from "@/widgets/discipline-cards";
 import { QuoteBlock } from "@/features/quote-block";
 import { AboutInfo } from "@/features/about-info";
 import { Header, Footer, DiscussForm, PracticeCards } from "@/widgets";
+import type { PracticeCardsItem } from "@/widgets/practice-cards";
 
-export const metadata: Metadata = {
-  title: "О компании - REDCAT",
-  description: "История REDCAT, принципы команды и опыт в цифровых продуктах.",
+const SITE_TITLE = "О компании - REDCAT";
+const SITE_DESCRIPTION =
+  "История REDCAT, принципы команды и опыт в цифровых продуктах.";
+
+const DEFAULT_META: Metadata = {
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
 };
 
-const SUBTITLE = (
-  <>
-    Или как рыжий кот научил нас
-    <br />
-    строить бизнес, который остаётся.
-  </>
-);
+const DEFAULT_INTRO_SUBTITLE =
+  "Или как рыжий кот научил нас\nстроить бизнес, который остаётся.";
 
-const STORY_PART_1 =
-  "У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». " +
-  "Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. " +
-  "Я даже начала в шутку говорить: «Это заслуга кота».";
+const STORY_FALLBACK_HTML = `<p>У меня была рыжая кошка. Одна знакомая сказала: «Рыжие коты в доме привлекают деньги». Я восприняла это как шутку. Но с тех пор — правда или нет — моё благосостояние росло. Я даже начала в шутку говорить: «Это заслуга кота».</p><p>Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового. Того, кто будет помогать не только мне, но и моим клиентам строить продукты, которые приносят стабильный рост, а не краткосрочную вспышку.</p>`;
 
-const STORY_PART_2 =
-  "Сейчас её уже нет. Но я решила завести другого «кота» — не настоящего, а цифрового. " +
-  "Того, кто будет помогать не только мне, но и моим клиентам строить продукты, которые " +
-  "приносят стабильный рост, а не краткосрочную вспышку.";
+const DEFAULT_PHILOSOPHY: DisciplineCardItem[] = [
+  { title: "в чистом коде", content: "вместо «быстро сдать»" },
+  { title: "в живой документации", content: "вместо «PDF в архиве»" },
+  { title: "в глубоком анализе", content: "вместо «сделаем как все»" },
+];
 
-export default function AboutPage() {
+const DEFAULT_QUOTE =
+  "Строй так, чтобы осталось. Работай так, чтобы доверили снова.";
+
+const DEFAULT_WHO_PARAGRAPHS = [
+  "Мы — небольшая, но глубоко экспертизная команда предпринимателей, инженеров и аналитиков. Мы не берёмся за «сайтики за 3 дня». Мы выбираем сложные, осмысленные проекты, где можно применить нашу дисциплину и оставить после себя настоящий цифровой актив. Наши клиенты — такие же предприниматели: с капиталом, опытом и нетерпением к хаосу.",
+];
+
+const DEFAULT_WHY_HTML = `<p>Я прошла через:</p><ul>
+<li>проекты, которые «умирали» через год после запуска,</li>
+<li>команды, которые оставляли после себя «чёрные ящики»,</li>
+<li>клиентов, которые боялись передавать продукт в инхауз.</li>
+</ul><p>Поэтому в REDCAT мы меняем правила игры.</p>`;
+
+const DEFAULT_PRACTICE_ITEMS: PracticeCardsItem[] = [
+  {
+    title: "ИСТОРИЯ, А НЕ РЕЗЮМЕ",
+    description:
+      "Мы не пишем «основана в 2020». Мы рассказываем, зачем вообще появился REDCAT и что за этим стоит.",
+    imageUrl: null,
+  },
+  {
+    title: "СВЯЗЬ С ЦЕННОСТЯМИ",
+    description:
+      "Каждое решение — от выбора стека до структуры документации — ведёт к одному: продукт должен жить после нас.",
+    imageUrl: null,
+  },
+  {
+    title: "ИСКРЕННОСТЬ, А НЕ МАРКЕТИНГ",
+    description:
+      "Мы говорим о своих ошибках и провалах. Именно это даёт клиентам понять: мы знаем цену плохого проекта.",
+    imageUrl: null,
+  },
+  {
+    title: "МЕТАФОРА, А НЕ МЕМ",
+    description:
+      "Рыжий кот — не маскот для соцсетей. Это напоминание: удача приходит к тем, кто строит на совесть.",
+    imageUrl: null,
+  },
+];
+
+export async function generateMetadata(): Promise<Metadata> {
+  const about = await getAboutPage();
+  if (!about) return DEFAULT_META;
+
+  const title = about.meta_title?.trim();
+  const description = about.meta_description?.trim();
+
+  return {
+    title: title || SITE_TITLE,
+    description: description || SITE_DESCRIPTION,
+  };
+}
+
+function splitIntroLines(text: string): string[] {
+  return text
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+function splitWhoWeAreParagraphs(text: string): string[] {
+  return text
+    .split(/\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+export default async function AboutPage() {
+  const about = await getAboutPage();
+
+  const introSubtitle = about?.intro_subtitle?.trim() || DEFAULT_INTRO_SUBTITLE;
+  const introLines = splitIntroLines(introSubtitle);
+
+  const storyHtml =
+    about?.story_content?.trim() || STORY_FALLBACK_HTML;
+
+  const storyImage1 =
+    about?.story_image_url?.trim()
+      ? buildStorageUrl(about.story_image_url)
+      : publicImages.catFlow;
+  const storyImage2 =
+    about?.story_image_2_url?.trim()
+      ? buildStorageUrl(about.story_image_2_url)
+      : publicImages.irina;
+
+  const philosophyItems: DisciplineCardItem[] = (() => {
+    if (!about?.philosophy_content?.length) return DEFAULT_PHILOSOPHY;
+    const items = about.philosophy_content
+      .map((i) => ({
+        title: i.title?.trim() ?? "",
+        content: i.content?.trim() ?? "",
+      }))
+      .filter((i) => i.title || i.content);
+    return items.length > 0 ? items : DEFAULT_PHILOSOPHY;
+  })();
+
+  const quoteText = about?.quote_text?.trim() || DEFAULT_QUOTE;
+
+  const whoParagraphs = about?.who_we_are_content?.trim()
+    ? splitWhoWeAreParagraphs(about.who_we_are_content)
+    : DEFAULT_WHO_PARAGRAPHS;
+
+  const whyHtml =
+    about?.why_exactly_content?.trim() || DEFAULT_WHY_HTML;
+
+  const practiceItems: PracticeCardsItem[] = (() => {
+    if (!about?.values_content?.length) return DEFAULT_PRACTICE_ITEMS;
+    const items = about.values_content.map((v) => ({
+      title: v.title?.trim() ?? "",
+      description: v.content?.trim() ?? "",
+      imageUrl: v.image?.trim() ? buildStorageUrl(v.image) : null,
+    }));
+    const ok = items.filter((i) => i.title || i.description);
+    return ok.length > 0 ? ok : DEFAULT_PRACTICE_ITEMS;
+  })();
+
   return (
     <>
       <Header />
       <main className={styles.aboutMain}>
-        <AboutHero />
-        <DisciplineCards />
-        <QuoteBlock />
-        <AboutInfo />
-        <PracticeCards />
+        <div className={styles.aboutBlock}>
+          <h1 className={styles.aboutBlock__title}>О REDCAT</h1>
+          <p className={styles.aboutBlock__subtitle}>
+            {introLines.map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
+          </p>
+
+          <div className={styles.avatarsGroup}>
+            <FlowerAvatar src={storyImage1} size={200} alt="" />
+            <FlowerAvatarStroke
+              src={storyImage2}
+              size={196}
+              alt=""
+              stroke="#ffffff"
+              strokeWidth={8}
+            />
+          </div>
+
+          <div className={styles.storyText}>
+            <div
+              className={styles.storyRichHtml}
+              dangerouslySetInnerHTML={{ __html: storyHtml }}
+            />
+          </div>
+        </div>
+
+        <DisciplineCards items={philosophyItems} />
+        <QuoteBlock quoteText={quoteText} />
+        <AboutInfo
+          whoWeAreParagraphs={whoParagraphs}
+          whyExactlyHtml={whyHtml}
+        />
+        <PracticeCards items={practiceItems} />
         <div className={styles.aboutFormWrapper}>
           <DiscussForm
             heading="Первый шаг — за вами"
@@ -51,30 +200,7 @@ export default function AboutPage() {
   );
 }
 
-const AboutHero = () => (
-  <div className={styles.aboutBlock}>
-    <h1 className={styles.aboutBlock__title}>О REDCAT</h1>
-    <p className={styles.aboutBlock__subtitle}>{SUBTITLE}</p>
-
-    <div className={styles.avatarsGroup}>
-      <FlowerAvatar src={publicImages.catFlow} size={200} alt="REDCAT story" />
-      <FlowerAvatarStroke
-        src={publicImages.irina}
-        size={196}
-        alt="Ирина"
-        stroke="#ffffff"
-        strokeWidth={8}
-      />
-    </div>
-
-    <div className={styles.storyText}>
-      <p className={styles.aboutBlock__text}>{STORY_PART_1}</p>
-      <p className={styles.aboutBlock__textSecond}>{STORY_PART_2}</p>
-    </div>
-  </div>
-);
-
-const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
+const FlowerAvatar: FC<{ src: string; size?: number; alt?: string }> = ({
   src,
   size = 120,
   alt = "",
@@ -98,10 +224,10 @@ const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
         </defs>
         <image
           href={src}
-          x="-120"
-          y="-100"
-          width="600"
-          height="600"
+          x="0"
+          y="0"
+          width="180"
+          height="180"
           preserveAspectRatio="xMidYMid slice"
           clipPath={`url(#${clipId})`}
         />
@@ -110,7 +236,7 @@ const FlowerAvatar: React.FC<{ src: string; size?: number; alt?: string }> = ({
   );
 };
 
-const FlowerAvatarStroke: React.FC<{
+const FlowerAvatarStroke: FC<{
   src: string;
   size?: number;
   alt?: string;
@@ -138,8 +264,8 @@ const FlowerAvatarStroke: React.FC<{
         </defs>
         <image
           href={src}
-          x="-10"
-          y="8"
+          x="0"
+          y="0"
           width="196"
           height="196"
           preserveAspectRatio="xMidYMid slice"

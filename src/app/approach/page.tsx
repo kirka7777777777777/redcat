@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ContactFooterText } from "@/features";
 import {
+  getStagesOfWork,
+  mapStagesOfWorkForView,
+} from "@/entities/stages-of-work";
+import {
   Header,
   Footer,
   HeritageGrid,
@@ -17,7 +21,9 @@ export const metadata: Metadata = {
   description: "Подход REDCAT к запуску и развитию цифровых продуктов.",
 };
 
-export default function ApproachPage() {
+export default async function ApproachPage() {
+  const workStages = mapStagesOfWorkForView(await getStagesOfWork());
+
   return (
     <>
       <Header />
@@ -25,7 +31,7 @@ export default function ApproachPage() {
         <ApproachText />
         <HeritageGrid />
         <ContactFooterText showButton={false} />
-        <WorkStages />
+        <WorkStages stages={workStages} />
         <WorkflowBlock />
         <FAQBlock />
         <div id="discuss-form" className={styles.discussAnchor}>
