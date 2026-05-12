@@ -88,7 +88,7 @@ export const AutoWriteTextMain = ({
   return (
     <section className={styles.section}>
       <div className={styles.container}>
-        <h1 className={classNames(styles.mainText, "heading-1")}>
+        <h2 className={classNames(styles.mainText, "heading-1")}>
           <span className={styles.desktopIndent} aria-hidden="true">
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
           </span>
@@ -100,7 +100,7 @@ export const AutoWriteTextMain = ({
               <DecorativeStick position="right" />
             </span>
           ) : null}
-        </h1>
+        </h2>
       </div>
     </section>
   );

@@ -16,6 +16,8 @@ export const STORAGE_PREFIX = "/storage";
  */
 export const API_ENDPOINTS = {
   about: "/api/about",
+  approaches: "/api/approaches",
+  contact: "/api/contact",
   mainPage: "/api/mainPage",
   applications: {
     create: "/api/applications/create",

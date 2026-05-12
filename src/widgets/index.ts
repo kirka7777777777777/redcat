@@ -11,7 +11,11 @@ export { StatsBlock } from "./stats-block";
 export { HeroImage } from "./hero-image";
 export { WorkStages } from "./work-stages";
 export { RunningLineCases } from "./running-line-cases";
-export { HeritageGrid } from "./heritage-grid";
+export {
+  HeritageGrid,
+  ApproachHeritageSection,
+  mapApproachPrinciplesToHeritageCards,
+} from "./heritage-grid";
 export { WorkflowBlock } from "./workflow-block";
 export { ApproachText } from "./approach-text";
 export { FAQBlock } from "./faq";

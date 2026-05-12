@@ -38,53 +38,52 @@
 }
 
 .previewSmall {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
 
   // Фолбэк для браузеров без поддержки aspect-ratio
-  @supports not (aspect-ratio: 4 / 3) {
+  @supports not (aspect-ratio: 1 / 1) {
     &::before {
       content: "";
       display: block;
-      padding-top: 75%; // 3/4 = 0.75
+      padding-top: 100%;
     }
   }
 }
 
 .previewLarge {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 1 / 1;
 
   // Фолбэк для браузеров без поддержки aspect-ratio
-  @supports not (aspect-ratio: 16 / 10) {
+  @supports not (aspect-ratio: 1 / 1) {
     &::before {
       content: "";
       display: block;
-      padding-top: 62.5%; // 10/16 = 0.625
+      padding-top: 100%;
     }
   }
 }
 
-// На 10% ниже при той же ширине: h' = 0.9 × h ⇒ другой aspect-ratio
-// small 4:3 → 40/27; large 16:10 → 16/9
+// На 10% ниже при той же ширине: h' = 0.9 × h ⇒ соотношение (1:1)/(0.9) = 10/9
 .previewSmallShorter {
-  aspect-ratio: 40 / 27;
+  aspect-ratio: 10 / 9;
 
-  @supports not (aspect-ratio: 40 / 27) {
+  @supports not (aspect-ratio: 10 / 9) {
     &::before {
       content: "";
       display: block;
-      padding-top: 67.5%; // 27/40 = 0.675
+      padding-top: 90%; // 9/10
     }
   }
 }
 
 .previewLargeShorter {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 10 / 9;
 
-  @supports not (aspect-ratio: 16 / 9) {
+  @supports not (aspect-ratio: 10 / 9) {
     &::before {
       content: "";
       display: block;
-      padding-top: 56.25%; // 9/16
+      padding-top: 90%;
     }
   }
 }

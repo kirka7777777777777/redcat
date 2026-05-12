@@ -82,11 +82,11 @@ export default async function HomePage() {
         </section>
 
         <section className={styles.ctaBlock}>
-          <p className={classNames(styles.ctaText, "heading-hero")}>
+          <h1 className={classNames(styles.ctaText, "heading-hero")}>
             Создаём цифровые продукты,
             <br />
             которые работают, когда мы уходим
-          </p>
+          </h1>
           <Link href="/discuss" className={classNames(styles.ctaButton, "text-button")}>
             обсудить проект <ArrowRightIcon size={22} className={styles.ctaIcon} />
           </Link>

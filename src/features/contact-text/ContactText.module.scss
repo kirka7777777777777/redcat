@@ -27,6 +27,14 @@
   margin: 0;
 }
 
+.desktopIndent {
+  display: inline;
+
+  @media (max-width: 640px) {
+    display: none;
+  }
+}
+
 .accentText {
   color: var(--accent-primary);
   white-space: pre-line;
@@ -40,6 +48,10 @@
     #ffeae6 100%,
     transparent 100%
   );
+
+  @media (max-width: 640px) {
+    white-space: normal;
+  }
 }
 
 .stick {
@@ -80,7 +92,6 @@
 .remainingText {
   color: var(--text-primary);
 }
-
 
 @media (max-width: 1200px) {
   .contactText {

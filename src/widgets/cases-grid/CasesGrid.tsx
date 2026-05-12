@@ -12,6 +12,7 @@ import {
   getCaseCardLineItems,
   getBusinessStatusIcon,
   hasMediaLink,
+  type Case,
   type CaseServiceLineItem,
 } from "@/entities/cases";
 import { CameraIcon, MicrophoneIcon } from "@/shared/ui";
@@ -58,7 +59,7 @@ const isShorterPreview = (index: number): boolean => {
   return p === 1 || p === 4;
 };
 
-const transformCaseToCard = (caseItem: any, index: number): CaseCard => ({
+const transformCaseToCard = (caseItem: Case, index: number): CaseCard => ({
   id: String(caseItem.id),
   slug: caseItem.slug,
   badge: caseItem.businessStatus?.name || "Кейс",
@@ -72,7 +73,7 @@ const transformCaseToCard = (caseItem: any, index: number): CaseCard => ({
   hasPodcast: hasMediaLink(caseItem.podcastUrl),
 });
 
-const sortCases = (cases: any[], sortBy?: "new" | null) => {
+const sortCases = (cases: Case[], sortBy?: "new" | null) => {
   if (sortBy === "new") {
     return [...cases].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()

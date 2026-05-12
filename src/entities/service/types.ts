@@ -1,3 +1,20 @@
+/** Тег услуги в списке (`GET /api/service`). */
+export interface ServiceTag {
+  id: number;
+  name: string;
+}
+
+/** Элемент списка услуг (`GET /api/service`). */
+export interface ServiceListItem {
+  id: number;
+  name: string;
+  slug: string;
+  sort_order: number;
+  short_description: string;
+  tags: ServiceTag[];
+}
+
+/** Полная карточка услуги (`GET /api/service/:slug`). */
 export interface Service {
   id: number;
   name: string;
@@ -13,5 +30,5 @@ export interface Service {
 }
 
 export interface ServicesResponse {
-  services: Service[];
+  services: ServiceListItem[];
 }

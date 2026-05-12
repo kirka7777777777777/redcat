@@ -1,11 +1,14 @@
+"use client";
+
 import styles from "./HeritageGrid.module.scss";
 import circlesIcon from "@/shared/assets/images/approach/circles.svg?url";
 import flashIcon from "@/shared/assets/images/approach/flash-icon.svg?url";
 import flowerIcon from "@/shared/assets/images/approach/flower-icon.svg?url";
 import plateIcon from "@/shared/assets/images/approach/plate.svg?url";
 import squaresIcon from "@/shared/assets/images/approach/squares.svg?url";
+import type { HeritageCardData } from "./types";
 
-const HERITAGE_CARDS = [
+const DEFAULT_HERITAGE_CARDS: HeritageCardData[] = [
   {
     id: "legacy",
     title: "ПРОДУКТ КАК НАСЛЕДИЕ",
@@ -61,18 +64,26 @@ const HERITAGE_CARDS = [
     column: "right",
     isLarge: true,
   },
-] as const;
+];
 
 const COLUMNS = ["left", "center", "right"] as const;
-type ColumnType = typeof COLUMNS[number];
+type ColumnType = (typeof COLUMNS)[number];
 
-export const HeritageGrid = () => {
+export type { HeritageCardData } from "./types";
+
+export interface HeritageGridProps {
+  cards?: HeritageCardData[] | null;
+}
+
+export const HeritageGrid = ({ cards }: HeritageGridProps) => {
+  const resolved = cards?.length ? cards : DEFAULT_HERITAGE_CARDS;
+
   return (
     <section className={styles.section}>
       <div className={styles.container}>
         <div className={styles.grid}>
           {COLUMNS.map((column) => (
-            <Column key={column} column={column} cards={HERITAGE_CARDS} />
+            <Column key={column} column={column} cards={resolved} />
           ))}
         </div>
       </div>
@@ -82,7 +93,7 @@ export const HeritageGrid = () => {
 
 type ColumnProps = {
   column: ColumnType;
-  cards: typeof HERITAGE_CARDS;
+  cards: HeritageCardData[];
 };
 
 const Column = ({ column, cards }: ColumnProps) => {
@@ -97,15 +108,13 @@ const Column = ({ column, cards }: ColumnProps) => {
   );
 };
 
-type HeritageCardData = (typeof HERITAGE_CARDS)[number];
-
 type HeritageCardProps = {
   card: HeritageCardData;
 };
 
 const HeritageCard = ({ card }: HeritageCardProps) => {
-  const isLarge = "isLarge" in card && card.isLarge;
-  const listItems = "listItems" in card ? card.listItems : undefined;
+  const isLarge = Boolean(card.isLarge);
+  const listItems = card.listItems;
   const cardClass = `${styles.card} ${styles[card.variant]} ${isLarge ? styles.largeCard : ""}`;
 
   return (
@@ -151,8 +160,6 @@ const CardContent = ({ mainText, secondaryText, listItems }: CardContentProps) =
       </ul>
     )}
 
-    {secondaryText && !listItems && (
-      <p className={styles.cardSecondaryText}>{secondaryText}</p>
-    )}
+    {secondaryText ? <p className={styles.cardSecondaryText}>{secondaryText}</p> : null}
   </div>
 );
