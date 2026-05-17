@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useDiscussModalStore } from "@/shared/lib";
 import type { WorkStagesViewItem } from "@/entities/stages-of-work";
 import styles from "./WorkStages.module.scss";
 
@@ -32,12 +32,12 @@ const StageCard = ({ stage, index, total, isActive }: StageCardProps) => (
 );
 
 export const WorkStages = ({ stages }: WorkStagesProps) => {
-  const router = useRouter();
+  const openDiscussModal = useDiscussModalStore((s) => s.open);
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const count = stages.length;
 
-  const handleCtaClick = () => router.push("/discuss");
+  const handleCtaClick = () => openDiscussModal();
 
   useEffect(() => {
     const section = sectionRef.current;

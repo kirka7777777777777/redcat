@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Header, Footer, DiscussForm } from "@/widgets";
-import styles from "./page.module.scss";
+import { DiscussPageRedirect } from "./DiscussPageRedirect";
 
 export const metadata: Metadata = {
   title: "Обсудить проект - REDCAT",
@@ -8,13 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function DiscussPage() {
-  return (
-    <>
-      <Header />
-      <main className={styles.discussMain}>
-        <DiscussForm />
-      </main>
-      <Footer className={styles.footerNoPadding} />
-    </>
-  );
+  return <DiscussPageRedirect />;
 }

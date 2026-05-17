@@ -1,5 +1,4 @@
 import classNames from "classnames";
-import Link from "next/link";
 import type { Metadata } from "next";
 import {
   Header,
@@ -16,7 +15,8 @@ import {
   Advantages,
 } from "@/widgets";
 import { AboutCard } from "@/shared/ui";
-import { ArrowRightIcon, LogoAnimation } from "@/shared/ui";
+import { LogoAnimation } from "@/shared/ui";
+import { HomeDiscussCta } from "./page/HomeDiscussCta";
 import {
   getStagesOfWork,
   mapStagesOfWorkForView,
@@ -87,9 +87,7 @@ export default async function HomePage() {
             <br />
             которые работают, когда мы уходим
           </h1>
-          <Link href="/discuss" className={classNames(styles.ctaButton, "text-button")}>
-            обсудить проект <ArrowRightIcon size={22} className={styles.ctaIcon} />
-          </Link>
+          <HomeDiscussCta />
         </section>
 
         <section className={styles.runningSection}>

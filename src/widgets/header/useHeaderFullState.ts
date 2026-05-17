@@ -13,14 +13,7 @@ const DEFAULT_FULL_STATE_PATH_PREFIXES = [
 
 export function useHeaderFullState(pathname: string): boolean {
   const [isFull, setIsFull] = useState(false);
-  const isDiscussPage = pathname === "/discuss";
-
   useEffect(() => {
-    if (isDiscussPage) {
-      setIsFull(true);
-      return;
-    }
-
     const isAlwaysFull = DEFAULT_FULL_STATE_PATH_PREFIXES.some((prefix) =>
       pathname.startsWith(prefix)
     );
@@ -50,7 +43,7 @@ export function useHeaderFullState(pathname: string): boolean {
         window.cancelAnimationFrame(frameId);
       }
     };
-  }, [isDiscussPage, pathname]);
+  }, [pathname]);
 
   return isFull;
 }

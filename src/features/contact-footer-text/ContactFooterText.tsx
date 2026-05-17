@@ -1,5 +1,7 @@
+"use client";
+
 import classNames from "classnames";
-import Link from "next/link";
+import { useDiscussModalStore } from "@/shared/lib";
 import { publicImages } from "@/shared/assets";
 import { buildStorageUrl } from "@/shared/config";
 import styles from "./ContactFooterText.module.scss";
@@ -22,10 +24,7 @@ const AVATAR_FALLBACK = {
 const FOOTER_TEXT_FALLBACK =
   "ㅤㅤㅤㅤㅤㅤДаже если задача выходит за рамки наших услуг — всё равно напишите. Мы либо возьмёмся, либо честно скажем «нет» и посоветуем, куда обратиться.";
 
-const BUTTON = {
-  href: "/discuss",
-  text: "работать с REDCAT",
-};
+const BUTTON_TEXT = "работать с REDCAT";
 
 function splitQuoteCaption(caption: string): { name: string; title: string } {
   const trimmed = caption.trim();
@@ -72,6 +71,7 @@ export const ContactFooterText = ({
   quoteCaption,
   quoteHtml,
 }: ContactFooterTextProps) => {
+  const openDiscussModal = useDiscussModalStore((s) => s.open);
   const rawImg = quoteImageUrl?.trim();
   const avatarSrc = rawImg ? buildStorageUrl(rawImg) : AVATAR_FALLBACK.src;
 
@@ -112,9 +112,9 @@ export const ContactFooterText = ({
 
       {showButton ? (
         <div className={styles.buttonWrapper}>
-          <Link href={BUTTON.href} className={styles.button}>
-            {BUTTON.text}
-          </Link>
+          <button type="button" className={styles.button} onClick={openDiscussModal}>
+            {BUTTON_TEXT}
+          </button>
         </div>
       ) : null}
     </section>

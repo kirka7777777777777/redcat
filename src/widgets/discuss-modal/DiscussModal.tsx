@@ -50,8 +50,14 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
 
   return (
     <ModalPortal>
-      <div className={styles.overlay} onClick={onClose}>
-        <div className={styles.content} onClick={(e) => e.stopPropagation()}>
+      <div className={styles.overlay} onClick={onClose} role="presentation">
+        <div
+          className={styles.content}
+          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="discuss-modal-heading"
+        >
           <button
             type="button"
             className={styles.closeButton}
@@ -62,7 +68,7 @@ export function DiscussModal({ isOpen, onClose }: DiscussModalProps) {
           </button>
 
           <div className={styles.leftSection}>
-            <h2 className={classNames(styles.heading, "heading-1")}>
+            <h2 id="discuss-modal-heading" className={classNames(styles.heading, "heading-1")}>
               Готовы создать продукт, который останется?
             </h2>
             <p className={styles.subheading}>
