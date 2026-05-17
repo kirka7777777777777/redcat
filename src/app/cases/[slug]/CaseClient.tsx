@@ -9,10 +9,9 @@ import {
   getCaseBySlug,
   getCasePreviewImage,
   getVideoEmbedUrl,
-  getPodcastEmbed,
   hasMediaLink,
 } from "@/entities/cases";
-import type { Case, PodcastEmbed } from "@/entities/cases";
+import type { Case } from "@/entities/cases";
 import { DiscussForm, Footer, Header } from "@/widgets";
 import { BottomNav } from "./BottomNav";
 
@@ -178,13 +177,17 @@ export default function CaseClient() {
               </button>
 
               <nav className={styles.navigation}>
+                <a href="#introduction" className={styles.navLink}>
+                  <span className={styles.navTitle}>ВВЕДЕНИЕ</span>
+                  <span className={styles.navTime}>Читать: 2 мин.</span>
+                </a>
                 <a href="#problem" className={styles.navLink}>
                   <span className={styles.navTitle}>ПРОБЛЕМА</span>
-                  <span className={styles.navTime}>Читать: 2 мин.</span>
+                  <span className={styles.navTime}>Читать: 3 мин.</span>
                 </a>
                 <a href="#solution" className={styles.navLink}>
                   <span className={styles.navTitle}>РЕШЕНИЕ</span>
-                  <span className={styles.navTime}>Читать: 3 мин.</span>
+                  <span className={styles.navTime}>Читать: 5 мин.</span>
                 </a>
               </nav>
 
@@ -222,9 +225,24 @@ export default function CaseClient() {
             </aside>
 
             <div className={styles.mainContent}>
+              {showPodcast && (
+                <section id="introduction" className={styles.podcastSection}>
+                  <h2 className={styles.sectionTitle}>Коротко о главном</h2>
+                  <PodcastPlayer 
+                    url={data.podcastUrl as string}
+                    title="Как создавалась платформа управления лабораторным оборудованием? Обсуждаем самое интересное"
+                    speakers={[
+                      { name: "Иван Иванович", role: "ПРЕДСТАВИТЕЛЬ ЗАКАЗЧИКА GOLAB.RU", avatar: "/avatars/cat.jpg" },
+                      { name: "Ирина", role: "SEO КОМПАНИИ RED CAT", avatar: "/avatars/irina.jpg" }
+                    ]}
+                    duration="28:00"
+                  />
+                </section>
+              )}
+
               {showVideo && (
                 <section className={styles.videoSection}>
-                  <h2 className={styles.sectionTitle}>Демонстрация работы</h2>
+                  <h2 className={styles.sectionTitle}>Как платформа решает проблемы в реальных условиях? Демонстрация работы</h2>
                   <div className={styles.videoContainer}>
                     <iframe
                       src={getVideoEmbedUrl(data.videoUrl as string)}
@@ -237,13 +255,6 @@ export default function CaseClient() {
                 </section>
               )}
 
-              {showPodcast && (
-                <section className={styles.podcastSection}>
-                  <h2 className={styles.sectionTitle}>Подкаст по кейсу</h2>
-                  <PodcastPlayer url={data.podcastUrl as string} />
-                </section>
-              )}
-
               {data.content && (
                 <div
                   className={styles.richContent}
@@ -253,6 +264,7 @@ export default function CaseClient() {
             </div>
           </div>
         </div>
+        
         <DiscussForm />
         <BottomNav />
         <div className={styles.bottomNavSpacer} />
@@ -262,43 +274,112 @@ export default function CaseClient() {
   );
 }
 
-interface PodcastPlayerProps {
-  url: string;
+interface PodcastSpeaker {
+  name: string;
+  role: string;
+  avatar: string;
 }
 
-function PodcastPlayer({ url }: PodcastPlayerProps) {
-  const embed: PodcastEmbed = getPodcastEmbed(url);
+interface PodcastPlayerProps {
+  url: string;
+  title: string;
+  speakers: PodcastSpeaker[];
+  duration: string;
+}
 
-  if (embed.platform === "audio") {
-    return (
-      <div className={styles.podcastAudioWrapper}>
-        <audio controls preload="metadata" src={embed.src} className={styles.podcastAudio}>
-          Ваш браузер не поддерживает воспроизведение аудио.
-        </audio>
-        <a href={embed.src} target="_blank" rel="noopener noreferrer" className={styles.podcastLink}>
-          Скачать аудиофайл →
-        </a>
-      </div>
-    );
-  }
+function PodcastPlayer({ url, title, speakers, duration }: PodcastPlayerProps) {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState("01:38");
+  const [playbackSpeed, setPlaybackSpeed] = useState("1x");
 
-  if (embed.platform === "link") {
-    return (
-      <a href={embed.src} target="_blank" rel="noopener noreferrer" className={styles.podcastFallback}>
-        Слушать подкаст на внешней платформе →
-      </a>
-    );
-  }
+  const togglePlay = () => setIsPlaying(!isPlaying);
+
+  const toggleSpeed = () => {
+    const speeds = ["0.5x", "1x", "1.5x", "2x"];
+    const currentIndex = speeds.indexOf(playbackSpeed);
+    const nextIndex = (currentIndex + 1) % speeds.length;
+    setPlaybackSpeed(speeds[nextIndex]);
+  };
 
   return (
-    <div className={styles.podcastFrameWrapper}>
-      <iframe
-        src={embed.src}
-        title="Подкаст"
-        allow="autoplay; clipboard-write; encrypted-media"
-        loading="lazy"
-        className={styles.podcastFrame}
-        style={{ height: embed.height }}
+    <div className={styles.podcastPlayer}>
+      <div className={styles.podcastHeader}>
+        <p className={styles.podcastTitle}>{title}</p>
+      </div>
+
+      <div className={styles.podcastSpeakers}>
+        {speakers.map((speaker, index) => (
+          <div key={index} className={styles.speaker}>
+            <div className={styles.speakerAvatar}>
+              <Image
+                src={speaker.avatar}
+                alt={speaker.name}
+                width={80}
+                height={80}
+                className={styles.speakerAvatarImg}
+              />
+              <div className={styles.speakerWave}>
+                {[...Array(3)].map((_, i) => (
+                  <div key={i} className={styles.waveLine} />
+                ))}
+              </div>
+            </div>
+            <div className={styles.speakerInfo}>
+              <p className={styles.speakerName}>{speaker.name}</p>
+              <p className={styles.speakerRole}>{speaker.role}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className={styles.podcastControls}>
+        <button className={styles.playButton} onClick={togglePlay}>
+          {isPlaying ? (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <rect x="6" y="4" width="4" height="16" />
+              <rect x="14" y="4" width="4" height="16" />
+            </svg>
+          ) : (
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          )}
+        </button>
+
+        <div className={styles.waveform}>
+          {[...Array(50)].map((_, i) => (
+            <div
+              key={i}
+              className={`${styles.waveBar} ${isPlaying ? styles.playing : ''}`}
+              style={{
+                height: `${Math.random() * 100}%`,
+                animationDelay: `${i * 0.05}s`
+              }}
+            />
+          ))}
+        </div>
+
+        <div className={styles.podcastMeta}>
+          <span className={styles.currentTime}>{currentTime}</span>
+          <span className={styles.duration}>/ {duration}</span>
+          <button className={styles.speedButton} onClick={toggleSpeed}>
+            {playbackSpeed}
+          </button>
+        </div>
+      </div>
+
+      <audio 
+        src={url} 
+        ref={(audio) => {
+          if (audio) {
+            audio.addEventListener('timeupdate', () => {
+              const mins = Math.floor(audio.currentTime / 60);
+              const secs = Math.floor(audio.currentTime % 60);
+              setCurrentTime(`${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`);
+            });
+          }
+        }}
+        style={{ display: 'none' }}
       />
     </div>
   );

@@ -1,9 +1,8 @@
 .root {
-  width: 100%;
-  max-width: min(1760px, calc(100% - 160px));
+  width: 1760px;
+  max-width: calc(100% - 160px);
   margin: 130px auto 0;
   padding: 0 80px;
-  box-sizing: border-box;
 }
 
 .grid {
@@ -17,8 +16,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  min-width: 0;
-  width: 100%;
 }
 
 .small {
@@ -31,59 +28,33 @@
 
 .preview {
   position: relative;
-  min-width: 0;
   border-radius: 18px;
   overflow: hidden;
   background: #dfe3e6;
 }
 
 .previewSmall {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 3;
 
   // Фолбэк для браузеров без поддержки aspect-ratio
-  @supports not (aspect-ratio: 1 / 1) {
+  @supports not (aspect-ratio: 4 / 3) {
     &::before {
       content: "";
       display: block;
-      padding-top: 100%;
+      padding-top: 75%; // 3/4 = 0.75
     }
   }
 }
 
 .previewLarge {
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 16 / 10;
 
   // Фолбэк для браузеров без поддержки aspect-ratio
-  @supports not (aspect-ratio: 1 / 1) {
+  @supports not (aspect-ratio: 16 / 10) {
     &::before {
       content: "";
       display: block;
-      padding-top: 100%;
-    }
-  }
-}
-
-// На 10% ниже при той же ширине: h' = 0.9 × h ⇒ соотношение (1:1)/(0.9) = 10/9
-.previewSmallShorter {
-  aspect-ratio: 10 / 9;
-
-  @supports not (aspect-ratio: 10 / 9) {
-    &::before {
-      content: "";
-      display: block;
-      padding-top: 90%; // 9/10
-    }
-  }
-}
-
-.previewLargeShorter {
-  aspect-ratio: 10 / 9;
-
-  @supports not (aspect-ratio: 10 / 9) {
-    &::before {
-      content: "";
-      display: block;
-      padding-top: 90%;
+      padding-top: 62.5%; // 10/16 = 0.625
     }
   }
 }
@@ -223,6 +194,18 @@
   color: rgba(0, 0, 0, 0.85);
 }
 
+// Список услуг — теперь под превью, а не оверлеем на картинке.
+.services {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #767676;
+  text-align: center;
+  margin-top: 4px;
+}
+
 .title {
   text-align: center;
   color: var(--text-primary);
@@ -240,9 +223,9 @@
     padding: 0 32px;
   }
 
-  // Все кейсы в одну колонку (minmax(0,1fr) — иначе широкий контент ломает ширину колонки)
+  // Все кейсы в одну колонку
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .small,
@@ -258,7 +241,7 @@
   }
 
   .grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 1fr;
   }
 
   .small,

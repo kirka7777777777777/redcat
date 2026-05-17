@@ -61,8 +61,8 @@ export function normalizeCase(apiCase: ApiCase): Case {
     businessStatus: apiCase.business_status
       ? normalizeBusinessStatus(apiCase.business_status)
       : null,
-    services: (apiCase.services ?? []).map(normalizeService),
-    tags: (apiCase.tags ?? []).map(normalizeTag),
+    services: apiCase.services.map(normalizeService),
+    tags: apiCase.tags.map(normalizeTag),
     createdAt: apiCase.created_at,
     updatedAt: apiCase.updated_at,
   };

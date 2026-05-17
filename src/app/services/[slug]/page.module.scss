@@ -200,9 +200,9 @@
 
 .serviceTitle {
   font-family: var(--font-manrope);
-  font-weight: 500;
+  font-weight: 600;        
   font-size: fluid(32px, 52px);
-  line-height: 1.5;
+  line-height: 1.35;     
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin: 0 0 space(6) 0;
@@ -278,6 +278,7 @@
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin: 0 0 space(8) 0;
+  text-transform: none;    
 
   @include tablet-only {
     font-size: fluid(24px, 28px);
@@ -288,7 +289,6 @@
     margin-bottom: space(6);
   }
 }
-
 .sectionText {
   font-family: var(--font-inter);
   font-weight: 400;
@@ -917,5 +917,55 @@
 
   @include below-desktop {
     display: block;
+  }
+}
+.servicePage {
+  padding-top: space(40);  
+
+  @include tablet-only {
+    padding-top: space(6);
+  }
+
+  @include phone-only {
+    padding-top: space(4);
+  }
+}
+.headerLeft {
+  flex: 1;
+}
+.serviceIconRight {
+  flex-shrink: 0;
+  width: 100px;
+  height: 100px;
+  
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  @include tablet-only {
+    width: 70px;
+    height: 70px;
+  }
+
+  @include phone-only {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+
+.servicePageForm {
+  
+  :global([class*="DiscussForm_content"]) {
+    gap: space(24);
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  
+  :global(.discussForm) {
+    padding-left: 0;
+    padding-right: 0;
   }
 }

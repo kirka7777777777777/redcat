@@ -1,11 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { ServiceListItem } from "@/entities/service";
+import type { Service } from "@/entities/service";
 import styles from "./ServicesGrid.module.scss";
 
 interface ServicesGridProps {
-  services: ServiceListItem[];
+  services: Service[];
 }
 
 const DesignIcon = () => (
@@ -132,23 +132,15 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({ services }) => {
 };
 
 type ServiceCardProps = {
-  service: ServiceListItem;
+  service: Service;
   index: number;
   onClick: () => void;
-};
-
-const getDisplayTagLabels = (service: ServiceListItem, tagsKey: keyof typeof SERVICE_TAGS) => {
-  if (service.tags?.length) {
-    return service.tags.map((t) => t.name.trim().toUpperCase());
-  }
-  return SERVICE_TAGS[tagsKey];
 };
 
 const ServiceCard = ({ service, index, onClick }: ServiceCardProps) => {
   const iconKey = getServiceIconKey(service.name);
   const tagsKey = getServiceTagsKey(service.name);
   const variant = getCardVariant(index);
-  const tagLabels = getDisplayTagLabels(service, tagsKey);
 
   return (
     <div
@@ -167,8 +159,8 @@ const ServiceCard = ({ service, index, onClick }: ServiceCardProps) => {
       </div>
 
       <div className={styles.cardTags}>
-        {tagLabels.map((tag, tagIndex) => (
-          <span key={`${tag}-${tagIndex}`} className={styles.tag}>
+        {SERVICE_TAGS[tagsKey].map((tag, tagIndex) => (
+          <span key={tagIndex} className={styles.tag}>
             {tag}
           </span>
         ))}

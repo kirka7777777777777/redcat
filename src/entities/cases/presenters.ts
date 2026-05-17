@@ -28,9 +28,7 @@ export function getCaseTagLineItems(caseItem: Case): CaseServiceLineItem[] {
   }));
 }
 
-/**
- * Лейблы под карточкой кейса: приоритет тегам, иначе услуги (как раньше).
- */
+/** Лейблы под карточкой: приоритет тегам, иначе услуги. */
 export function getCaseCardLineItems(caseItem: Case): CaseServiceLineItem[] {
   const fromTags = getCaseTagLineItems(caseItem);
   if (fromTags.length > 0) return fromTags;

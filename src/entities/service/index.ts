@@ -1,2 +1,2 @@
 export { getServices, getServiceBySlug } from "./api";
-export type { Service, ServiceListItem, ServiceTag, ServicesResponse } from "./types";
+export type { Service, ServiceTag, ServicesResponse } from "./types";

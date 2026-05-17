@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header, Footer, DiscussForm, ServicesGrid } from "@/widgets";
 import { ServiceText } from "@/features";
-import { getServices, type ServiceListItem } from "@/entities/service";
+import { getServices, type Service } from "@/entities/service";
 import styles from "./page.module.scss";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  let services: ServiceListItem[] = [];
+  let services: Service[] = [];
 
   try {
     const response = await getServices();

@@ -1,5 +1,6 @@
 import { Header, Footer, DiscussForm, ServiceSidebar, ServiceLogo } from "@/widgets";
 import { getServiceBySlug, getServices, type Service } from "@/entities/service";
+import { OtherServices } from "@/widgets/other-services/OtherServices";
 import Link from "next/link";
 import styles from "./page.module.scss";
 import { BottomNav } from "./BottomNav";
@@ -27,6 +28,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const service = await getServiceData(slug);
 
+  let allServices: Service[] = [];
+  try {
+    const response = await getServices();
+    allServices = response.services;
+  } catch (error) {
+    console.error("Failed to fetch services:", error);
+  }
+
   if (!service) {
     return <ServiceNotFound />;
   }
@@ -42,16 +51,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </div>
 
           <section className={styles.formSection}>
-            <DiscussForm
-              heading="Напишите нам. Даже если не знаете, с чего начать."
-              submitButtonText="Обсудить ваш проект"
-            />
+            <div className={styles.servicePageForm}>
+              <DiscussForm
+                heading="Напишите нам. Даже если не знаете, с чего начать."
+                submitButtonText="Обсудить ваш проект"
+              />
+            </div>
           </section>
 
-          <section className={styles.otherServices}>
-            <h2 className={styles.sectionTitleCenter}>Другие услуги</h2>
-            <div className={styles.servicesGrid} />
-          </section>
+          <OtherServices services={allServices} currentSlug={slug} />
 
           <BottomNav />
           <div className={styles.bottomNavSpacer} />
@@ -125,7 +133,7 @@ const MainContent = ({ service }: MainContentProps) => {
       </section>
       
       <section id="principles" className={styles.section}>
-        <h2 className={styles.sectionTitle}>ПРИНЦИПЫ</h2>
+        <h2 className={styles.sectionTitle}>Принципы</h2>
         {principlesContent ? (
           <SafeHTML html={principlesContent} className={styles.serviceContent} />
         ) : (
@@ -134,7 +142,7 @@ const MainContent = ({ service }: MainContentProps) => {
       </section>
       
       <section id="approach" className={styles.section}>
-        <h2 className={styles.sectionTitle}>ПОДХОД</h2>
+        <h2 className={styles.sectionTitle}>Подход</h2>
         {approachContent ? (
           <SafeHTML html={approachContent} className={styles.serviceContent} />
         ) : (
@@ -143,7 +151,7 @@ const MainContent = ({ service }: MainContentProps) => {
       </section>
       
       <section id="process" className={styles.section}>
-        <h2 className={styles.sectionTitle}>ПРОЦЕСС РАБОТЫ</h2>
+        <h2 className={styles.sectionTitle}>Процесс работы</h2>
         {processContent ? (
           <SafeHTML html={processContent} className={styles.serviceContent} />
         ) : (

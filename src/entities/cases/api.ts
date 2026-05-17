@@ -107,7 +107,7 @@ export async function getCasesFilters(): Promise<FiltersResponse> {
 }
 
 /**
- * Агрегированные счётчики кейсов по статусам (ключи — подписи с бэкенда).
+ * Счётчики кейсов по бизнес-статусам (главная страница).
  */
 export async function getCasesCounts(): Promise<Record<string, number>> {
   try {
