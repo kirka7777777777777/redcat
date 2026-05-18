@@ -9,11 +9,14 @@ import styles from "./CasesGrid.module.scss";
 import {
   getCases,
   getCasePreviewImage,
-  getCaseServicesLabel,
+  getCaseCardLineItems,
   getBusinessStatusIcon,
   hasMediaLink,
+  type Case,
+  type CaseServiceLineItem,
 } from "@/entities/cases";
 import { CameraIcon, MicrophoneIcon } from "@/shared/ui";
+import { CaseLineMarquee } from "@/widgets/case-line-marquee";
 
 type CaseCardSize = "small" | "large";
 
@@ -22,9 +25,10 @@ interface CaseCard {
   slug: string;
   badge: string;
   badgeIcon: string | null;
-  services: string;
+  serviceLineItems: CaseServiceLineItem[];
   title: string;
   size: CaseCardSize;
+  shorterPreview: boolean;
   imageSrc: string;
   hasVideo: boolean;
   hasPodcast: boolean;
@@ -45,23 +49,31 @@ const LARGE_CARD_COUNT = 2;
 const SMALL_CARD_COUNT = 3;
 const PATTERN_LENGTH = LARGE_CARD_COUNT + SMALL_CARD_COUNT;
 
+/** Первый ряд — 3 «small» (span 4), второй — 2 «large» (span 6). */
 const getCardSize = (index: number): CaseCardSize =>
-  index % PATTERN_LENGTH < LARGE_CARD_COUNT ? "large" : "small";
+  index % PATTERN_LENGTH < SMALL_CARD_COUNT ? "small" : "large";
 
-const transformCaseToCard = (caseItem: any, index: number): CaseCard => ({
+/** Второй в ряду из трёх и второй в ряду из двух — превью ниже на 10%. */
+const isShorterPreview = (index: number): boolean => {
+  const p = index % PATTERN_LENGTH;
+  return p === 1 || p === 4;
+};
+
+const transformCaseToCard = (caseItem: Case, index: number): CaseCard => ({
   id: String(caseItem.id),
   slug: caseItem.slug,
   badge: caseItem.businessStatus?.name || "Кейс",
   badgeIcon: getBusinessStatusIcon(caseItem.businessStatus?.id),
-  services: getCaseServicesLabel(caseItem),
+  serviceLineItems: getCaseCardLineItems(caseItem),
   title: caseItem.name,
   size: getCardSize(index),
+  shorterPreview: isShorterPreview(index),
   imageSrc: getCasePreviewImage(caseItem),
   hasVideo: hasMediaLink(caseItem.videoUrl),
   hasPodcast: hasMediaLink(caseItem.podcastUrl),
 });
 
-const sortCases = (cases: any[], sortBy?: "new" | null) => {
+const sortCases = (cases: Case[], sortBy?: "new" | null) => {
   if (sortBy === "new") {
     return [...cases].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -123,13 +135,20 @@ const CaseCardLink = ({ item }: { item: CaseCard }) => (
     className={classNames(styles.card, item.size === "small" ? styles.small : styles.large)}
   >
     <CaseCardPreview item={item} />
-    <div className={styles.services}>{item.services}</div>
+    <CaseLineMarquee items={item.serviceLineItems} />
     <div className={classNames(styles.title, "text-body")}>{item.title}</div>
   </Link>
 );
 
 const CaseCardPreview = ({ item }: { item: CaseCard }) => (
-  <div className={classNames(styles.preview, item.size === "small" ? styles.previewSmall : styles.previewLarge)}>
+  <div
+    className={classNames(
+      styles.preview,
+      item.size === "small" ? styles.previewSmall : styles.previewLarge,
+      item.shorterPreview &&
+        (item.size === "small" ? styles.previewSmallShorter : styles.previewLargeShorter)
+    )}
+  >
     <Image src={item.imageSrc} alt={item.title} fill className={styles.previewImage} unoptimized />
     <div className={styles.badgeRow}>
       <CaseCardBadge icon={item.badgeIcon} text={item.badge} />
