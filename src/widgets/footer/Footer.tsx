@@ -62,7 +62,10 @@ export const Footer: React.FC<FooterProps> = ({ className }) => {
             <a href={`tel:${PHONE}`} className={styles.contactLink}>
               {PHONE}
             </a>
-            <a href={`mailto:${EMAIL}`} className={styles.contactLink}>
+            <a
+              href={`mailto:${EMAIL}`}
+              className={classNames(styles.contactLink, styles.contactLinkEmail)}
+            >
               {EMAIL}
             </a>
           </div>
