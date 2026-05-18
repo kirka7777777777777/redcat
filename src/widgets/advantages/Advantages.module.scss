@@ -123,6 +123,15 @@
   height: 48px;
   flex-shrink: 0;
   display: block;
+  object-fit: cover;
+  object-position: center center;
+  border-radius: 8px;
+  image-rendering: auto;
+}
+
+/* Картинки с CMS: не применять invert — иначе фото выглядят «мутными» */
+.cardIconNatural {
+  filter: none !important;
 }
 
 .cardTitle {
@@ -249,7 +258,7 @@
   .cardHeader {
     margin-bottom: 16px;
   }
-  
+
   .cardIcon {
     width: 36px;
     height: 36px;

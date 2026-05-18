@@ -169,6 +169,37 @@
   margin-top: 0;
 }
 
+.storyRichHtml {
+  font-family: var(--font-inter);
+  font-weight: 400;
+  font-size: fluid(16px, 22px, $phone-min, $canvas-max);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #000000;
+  margin: 0;
+  width: 100%;
+  max-width: 62ch;
+  overflow-wrap: break-word;
+  word-break: break-word;
+
+  ul {
+    margin: 0;
+    padding-left: 1.25em;
+  }
+
+  li {
+    margin-bottom: space(3);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  strong {
+    font-weight: 600;
+  }
+}
+
 .footerNoPadding {
   // пусто — совместимость с Footer
 }

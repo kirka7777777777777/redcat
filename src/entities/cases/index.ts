@@ -14,10 +14,18 @@ export {
   getCaseById,
   getCaseBySlug,
   getCasesFilters,
+  getCasesCounts,
   type GetCasesParams,
 } from "./api";
 
-export { getCasePreviewImage, getCaseServicesLabel } from "./presenters";
+export {
+  getCasePreviewImage,
+  getCaseServicesLabel,
+  getCaseServiceLineItems,
+  getCaseTagLineItems,
+  getCaseCardLineItems,
+} from "./presenters";
+export type { CaseServiceLineItem } from "./presenters";
 export {
   getBusinessStatusIcon,
   BUSINESS_STATUS_ICONS,

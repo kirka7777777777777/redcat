@@ -24,7 +24,7 @@ export const HeroImage = () => {
       <div className={styles.overlay}>
         <div className={styles.content}>
           <div className={styles.leftSection}>
-            <h1 className={styles.heading}>{HEADING}</h1>
+            <h2 className={styles.heading}>{HEADING}</h2>
           </div>
           <div className={styles.rightSection}>
             <Link href={ANCHOR} className={styles.button}>

@@ -9,6 +9,10 @@
   align-items: center;
 }
 
+.withoutButton {
+  padding-bottom: 140px;
+}
+
 .avatarSection {
   display: flex;
   flex-direction: column;
@@ -18,8 +22,10 @@
 
 .textBlock {
   width: 100%;
+  max-width: 100%;
   position: relative;
-  padding: 60px 0;
+  padding: 60px 24px;
+  box-sizing: border-box;
 }
 
 .avatarCircle {
@@ -88,7 +94,7 @@
 .decorationTop {
   position: absolute;
   top: 40px;
-  left: 0;
+  left: 16px;
   display: flex;
   gap: 6px;
   z-index: 1;
@@ -124,7 +130,22 @@
   text-transform: var(--heading-1-case);
   color: var(--text-primary);
   margin: 0;
-  padding: 0 60px;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  /* Запас под пару декоративных «кавычек» слева (~96px + отступ) */
+  padding: 0 48px 0 112px;
+}
+
+.quoteRichHtml {
+  :global(p) {
+    margin: 0;
+
+    &:not(:last-child) {
+      margin-bottom: 0.35em;
+    }
+  }
 }
 
 .buttonWrapper {
@@ -167,12 +188,16 @@
     margin-top: -80px;
   }
 
+  .withoutButton {
+    padding-bottom: 80px;
+  }
+
   .avatarSection {
     margin-bottom: 40px;
   }
 
   .textBlock {
-    padding: 40px 0;
+    padding: 40px 20px;
   }
 
   .avatarCircle {
@@ -183,7 +208,11 @@
   .text {
     font-size: var(--tablet-heading-1-size);
     line-height: var(--tablet-heading-1-line-height);
-    padding: 0 40px;
+    padding: 0 32px 0 88px;
+  }
+
+  .decorationTop {
+    left: 12px;
   }
 
   .comma {
@@ -210,12 +239,16 @@
     padding: 0 20px 120px; // Увеличенный отступ снизу
   }
 
+  .withoutButton {
+    padding-bottom: 80px;
+  }
+
   .avatarSection {
     margin-bottom: 24px;
   }
 
   .textBlock {
-    padding: 24px 0;
+    padding: 24px 16px;
   }
 
   .avatarCircle {
@@ -234,7 +267,7 @@
 
   .text {
     font-size: clamp(20px, 5vw, 28px);
-    padding: 0 20px;
+    padding: 0 12px 0 56px;
   }
 
   .decorationTop {

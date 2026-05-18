@@ -21,6 +21,8 @@ export function handleApiError(error: unknown): string {
     message = error.message;
   }
 
-  useErrorStore.getState().addError(message, "error");
+  if (typeof window !== "undefined") {
+    useErrorStore.getState().addError(message, "error");
+  }
   return message;
 }

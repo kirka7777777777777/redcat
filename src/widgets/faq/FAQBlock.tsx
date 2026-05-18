@@ -1,11 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import classNames from "classnames";
-import { getFAQs, type FAQItem } from "@/entities/faq";
+import type { FAQItem } from "@/entities/faq";
 import styles from "./FAQBlock.module.scss";
 
 const DEFAULT_TITLE = "Частые вопросы";
+
+export type FAQBlockProps = {
+  items: FAQItem[];
+};
 
 const ArrowOpenIcon = () => (
   <svg
@@ -103,38 +107,13 @@ const FAQCard: React.FC<FAQCardProps> = ({
   );
 };
 
-export const FAQBlock = () => {
-  const [faqs, setFaqs] = useState<FAQItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    let mounted = true;
-
-    const fetchFAQs = async () => {
-      try {
-        const data = await getFAQs();
-        if (mounted) {
-          setFaqs(data.sort((a, b) => a.sort_order - b.sort_order));
-        }
-      } catch (error) {
-        console.error("Failed to fetch FAQs:", error);
-      } finally {
-        if (mounted) setLoading(false);
-      }
-    };
-
-    fetchFAQs();
-    return () => {
-      mounted = false;
-    };
-  }, []);
-
+export const FAQBlock = ({ items }: FAQBlockProps) => {
   const sortedFAQs = useMemo(
-    () => [...faqs].sort((a, b) => a.sort_order - b.sort_order),
-    [faqs]
+    () => [...items].sort((a, b) => a.sort_order - b.sort_order),
+    [items]
   );
 
-  if (loading || sortedFAQs.length === 0) return null;
+  if (sortedFAQs.length === 0) return null;
 
   return (
     <section className={styles.faqSection}>

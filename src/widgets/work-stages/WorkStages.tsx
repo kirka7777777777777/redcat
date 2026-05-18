@@ -1,68 +1,29 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useDiscussModalStore } from "@/shared/lib";
+import type { WorkStagesViewItem } from "@/entities/stages-of-work";
 import styles from "./WorkStages.module.scss";
 
-const STAGES = [
-  {
-    title: "Стратегический анализ и валидация",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Проработка концепции и архитектуры",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Дизайн и прототипирование",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "R&D-разработка (с фокусом на чистоту кода)",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Техническая документация (Living Docs)",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Ввод в эксплуатацию и обучение",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Регистрация в Минцифры / Роспатенте",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-  {
-    title: "Передача в инхауз-команду",
-    description:
-      "Лорем Ипсум — это тип текста-заполнителя, обычно используемый в дизайне и издательском деле для заполнения пространства на странице и создания впечатления о том, как будет выглядеть конечный контент. Лорем Ипсум на русском языке происходит от латинского текста римского философа Цицерона и используется с 1960-х годов.",
-  },
-] as const;
-
-type Stage = (typeof STAGES)[number];
+export type WorkStagesProps = {
+  stages: WorkStagesViewItem[];
+};
 
 type StageCardProps = {
-  stage: Stage;
+  stage: WorkStagesViewItem;
   index: number;
+  total: number;
   isActive: boolean;
 };
 
-const StageCard = ({ stage, index, isActive }: StageCardProps) => (
+const StageCard = ({ stage, index, total, isActive }: StageCardProps) => (
   <div
     className={`${styles.stageBlock} ${isActive ? styles.stageBlockVisible : ""}`}
   >
     <div className={styles.stageHeader}>
       <div className={styles.stageNumber}>
         <span className={styles.stageNumberCurrent}>{index + 1}</span>
-        <span className={styles.stageNumberTotal}> / {STAGES.length}</span>
+        <span className={styles.stageNumberTotal}> / {total}</span>
       </div>
       <h3 className={styles.stageTitle}>{stage.title}</h3>
     </div>
@@ -70,22 +31,17 @@ const StageCard = ({ stage, index, isActive }: StageCardProps) => (
   </div>
 );
 
-export const WorkStages = () => {
-  const router = useRouter();
+export const WorkStages = ({ stages }: WorkStagesProps) => {
+  const openDiscussModal = useDiscussModalStore((s) => s.open);
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const count = stages.length;
 
-  const handleCtaClick = () => router.push("/discuss");
+  const handleCtaClick = () => openDiscussModal();
 
-  // Активная карточка определяется ТОЛЬКО по scroll-позиции центра вьюпорта
-  // относительно секции. Никаких IntersectionObserver и измерений по конкретным
-  // карточкам — это ключевое решение против "дёрганых" переключений:
-  // высота секции стабильна (карточки имеют фиксированную min-height и
-  // переключаются opacity, а не высотой), поэтому прогресс не пляшет.
-  // rAF-throttle гарантирует один пересчёт за кадр, scroll listener — passive.
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section) return undefined;
+    if (!section || count === 0) return undefined;
 
     let rafId: number | null = null;
 
@@ -94,21 +50,19 @@ export const WorkStages = () => {
       const rect = section.getBoundingClientRect();
       const viewportCenter = window.innerHeight / 2;
 
-      // Секция ещё ниже центра вьюпорта → активна первая карточка.
       if (rect.top > viewportCenter) {
         setActiveIndex(0);
         return;
       }
-      // Секция уже выше центра вьюпорта → активна последняя.
       if (rect.bottom < viewportCenter) {
-        setActiveIndex(STAGES.length - 1);
+        setActiveIndex(count - 1);
         return;
       }
 
       const progress = (viewportCenter - rect.top) / rect.height;
       const idx = Math.min(
-        STAGES.length - 1,
-        Math.max(0, Math.floor(progress * STAGES.length))
+        count - 1,
+        Math.max(0, Math.floor(progress * count))
       );
       setActiveIndex(idx);
     };
@@ -127,7 +81,9 @@ export const WorkStages = () => {
       window.removeEventListener("resize", onScroll);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [count]);
+
+  if (count === 0) return null;
 
   return (
     <section className={styles.workStages} ref={sectionRef}>
@@ -156,11 +112,12 @@ export const WorkStages = () => {
         </div>
 
         <div className={styles.stagesList}>
-          {STAGES.map((stage, index) => (
+          {stages.map((stage, index) => (
             <StageCard
-              key={index}
+              key={stage.id}
               stage={stage}
               index={index}
+              total={count}
               isActive={activeIndex === index}
             />
           ))}

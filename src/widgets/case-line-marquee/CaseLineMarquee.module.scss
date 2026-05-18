@@ -1,0 +1,85 @@
+.root {
+  overflow: hidden;
+  width: 100%;
+  margin-top: 4px;
+  font-family: var(--font-inter);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: #767676;
+  text-align: center;
+}
+
+.staticCenter {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.innerStatic {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.lineSegment {
+  display: inline;
+  white-space: nowrap;
+}
+
+.sep {
+  opacity: 0.85;
+}
+
+.tag {
+  white-space: nowrap;
+}
+
+.marquee {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  will-change: transform;
+  animation: caseLineMarquee var(--case-line-marquee-duration, 45s) linear infinite;
+}
+
+.chunk {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 2.5rem;
+}
+
+@keyframes caseLineMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+    max-width: 100%;
+  }
+
+  .chunk {
+    padding-right: 0;
+  }
+
+  .chunk:last-child {
+    display: none;
+  }
+}

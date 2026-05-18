@@ -1,3 +1,8 @@
+export interface ServiceTag {
+  id: number;
+  name: string;
+}
+
 export interface Service {
   id: number;
   name: string;
@@ -10,6 +15,7 @@ export interface Service {
   status_published: "published" | "draft";
   created_at: string;
   updated_at: string;
+  tags?: ServiceTag[];
 }
 
 export interface ServicesResponse {

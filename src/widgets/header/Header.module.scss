@@ -461,10 +461,12 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    border: none;
     border-radius: 12px;
     background: var(--accent-primary);
     color: var(--text-primary-on-accent);
     text-decoration: none;
+    cursor: pointer;
     text-transform: uppercase;
     font-family: var(--font-inter);
     font-size: 14px;

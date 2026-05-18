@@ -105,3 +105,16 @@ export async function getCasesFilters(): Promise<FiltersResponse> {
     throw error;
   }
 }
+
+/**
+ * Счётчики кейсов по бизнес-статусам (главная страница).
+ */
+export async function getCasesCounts(): Promise<Record<string, number>> {
+  try {
+    const response = await apiInstance.get<Record<string, number>>(API_ENDPOINTS.cases.counts);
+    return response.data;
+  } catch (error) {
+    console.error("Ошибка при получении счётчиков кейсов:", error);
+    throw error;
+  }
+}

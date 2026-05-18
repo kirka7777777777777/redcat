@@ -112,6 +112,15 @@
   display: block;
 }
 
+.cardIconImg {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
 .cardTitle {
   font-family: var(--font-inter);
   font-weight: 500;
@@ -181,7 +190,8 @@
     margin-bottom: 16px;
   }
 
-  .cardHeader svg {
+  .cardHeader svg,
+  .cardIconImg {
     width: 40px;
     height: 40px;
   }

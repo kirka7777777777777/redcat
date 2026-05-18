@@ -27,36 +27,9 @@ const MetaphorIcon = () => (
   </svg>
 );
 
-const PRACTICE_CARDS = [
-  {
-    id: 1,
-    title: "ИСТОРИЯ, А НЕ РЕЗЮМЕ",
-    description: "Мы не пишем «основана в 2020». Мы рассказываем, зачем вообще появился REDCAT и что за этим стоит.",
-    variant: "light",
-    icon: <HistoryIcon />,
-  },
-  {
-    id: 2,
-    title: "СВЯЗЬ С ЦЕННОСТЯМИ",
-    description: "Каждое решение — от выбора стека до структуры документации — ведёт к одному: продукт должен жить после нас.",
-    variant: "red",
-    icon: <ValuesIcon />,
-  },
-  {
-    id: 3,
-    title: "ИСКРЕННОСТЬ, А НЕ МАРКЕТИНГ",
-    description: "Мы говорим о своих ошибках и провалах. Именно это даёт клиентам понять: мы знаем цену плохого проекта.",
-    variant: "dark",
-    icon: <SincerityIcon />,
-  },
-  {
-    id: 4,
-    title: "МЕТАФОРА, А НЕ МЕМ",
-    description: "Рыжий кот — не маскот для соцсетей. Это напоминание: удача приходит к тем, кто строит на совесть.",
-    variant: "light",
-    icon: <MetaphorIcon />,
-  },
-] as const;
+const FALLBACK_ICONS = [<HistoryIcon key="h" />, <ValuesIcon key="v" />, <SincerityIcon key="s" />, <MetaphorIcon key="m" />];
+
+const VARIANTS = ["light", "red", "dark", "light"] as const;
 
 const INITIAL_OFFSETS = [200, -200, 100, -80];
 const TARGET_OFFSETS = [20, 60, 22, 62];
@@ -66,34 +39,59 @@ const calculateScrollProgress = (element: HTMLElement, windowHeight: number): nu
   const rect = element.getBoundingClientRect();
   const blockTop = rect.top;
   const blockHeight = rect.height;
-  let progress = 1 - blockTop / (windowHeight + blockHeight);
+  const progress = 1 - blockTop / (windowHeight + blockHeight);
   return Math.max(0, Math.min(1, progress));
 };
 
-const calculateCurrentOffset = (index: number, progress: number): number =>
-  INITIAL_OFFSETS[index] * (1 - progress) + TARGET_OFFSETS[index] * progress;
+const calculateCurrentOffset = (index: number, progress: number): number => {
+  const initial = INITIAL_OFFSETS[index % INITIAL_OFFSETS.length];
+  const target = TARGET_OFFSETS[index % TARGET_OFFSETS.length];
+  return initial * (1 - progress) + target * progress;
+};
 
-type PracticeCardData = (typeof PRACTICE_CARDS)[number];
+export type PracticeCardsItem = {
+  title: string;
+  description: string;
+  imageUrl?: string | null;
+};
+
+export type PracticeCardsProps = {
+  items: PracticeCardsItem[];
+};
 
 type PracticeCardProps = {
-  card: PracticeCardData;
+  card: PracticeCardsItem;
   index: number;
   scrollProgress: number;
   isTabletOrMobile: boolean;
+  variant: (typeof VARIANTS)[number];
 };
 
-const PracticeCard = ({ card, index, scrollProgress, isTabletOrMobile }: PracticeCardProps) => {
+const PracticeCard = ({
+  card,
+  index,
+  scrollProgress,
+  isTabletOrMobile,
+  variant,
+}: PracticeCardProps) => {
   const transformStyle = !isTabletOrMobile
     ? { transform: `translateY(${calculateCurrentOffset(index, scrollProgress)}px)` }
     : undefined;
 
+  const icon = card.imageUrl?.trim() ? (
+    // eslint-disable-next-line @next/next/no-img-element -- CMS URLs from our API
+    <img src={card.imageUrl} alt="" className={styles.cardIconImg} width={48} height={48} />
+  ) : (
+    FALLBACK_ICONS[index % FALLBACK_ICONS.length]
+  );
+
   return (
     <div
-      className={`${styles.card} ${styles[card.variant]}`}
+      className={`${styles.card} ${styles[variant]}`}
       style={transformStyle}
     >
       <div className={styles.cardHeader}>
-        {card.icon}
+        {icon}
         <h3 className={styles.cardTitle}>{card.title}</h3>
       </div>
       <div className={styles.cardContent}>
@@ -103,7 +101,7 @@ const PracticeCard = ({ card, index, scrollProgress, isTabletOrMobile }: Practic
   );
 };
 
-export const PracticeCards = () => {
+export const PracticeCards = ({ items }: PracticeCardsProps) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [isTabletOrMobile, setIsTabletOrMobile] = useState(false);
@@ -131,19 +129,22 @@ export const PracticeCards = () => {
     };
   }, []);
 
+  if (!items.length) return null;
+
   return (
     <section ref={sectionRef} className={styles.section}>
       <div className={styles.container}>
         <h2 className={styles.sectionTitle}>Как это выглядит на практике</h2>
 
         <div className={styles.grid}>
-          {PRACTICE_CARDS.map((card, index) => (
+          {items.map((card, index) => (
             <PracticeCard
-              key={card.id}
+              key={`${card.title}-${index}`}
               card={card}
               index={index}
               scrollProgress={scrollProgress}
               isTabletOrMobile={isTabletOrMobile}
+              variant={VARIANTS[index % VARIANTS.length]}
             />
           ))}
         </div>

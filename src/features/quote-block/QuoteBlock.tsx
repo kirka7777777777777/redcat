@@ -4,48 +4,52 @@ import { useEffect, useState } from "react";
 import classNames from "classnames";
 import styles from "./QuoteBlock.module.scss";
 
-const QUOTE_TEXT = "Строй так, чтобы осталось. Работай так, чтобы доверили снова.";
 const ANIMATION_DELAY = 60;
 
-export const QuoteBlock = () => {
+export type QuoteBlockProps = {
+  quoteText: string;
+};
+
+export const QuoteBlock = ({ quoteText }: QuoteBlockProps) => {
   const [displayedText, setDisplayedText] = useState("");
   const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    if (hasAnimated) return undefined;
+    setDisplayedText("");
+    setHasAnimated(false);
+  }, [quoteText]);
 
-    if (displayedText.length < QUOTE_TEXT.length) {
+  useEffect(() => {
+    if (hasAnimated || !quoteText) return undefined;
+
+    if (displayedText.length < quoteText.length) {
       const timeout = setTimeout(() => {
-        setDisplayedText(QUOTE_TEXT.slice(0, displayedText.length + 1));
+        setDisplayedText(quoteText.slice(0, displayedText.length + 1));
       }, ANIMATION_DELAY);
       return () => clearTimeout(timeout);
     }
 
     setHasAnimated(true);
     return undefined;
-  }, [displayedText, hasAnimated]);
+  }, [displayedText, hasAnimated, quoteText]);
+
+  if (!quoteText.trim()) return null;
 
   return (
     <section className={styles.quoteBlock}>
       <div className={styles.container}>
         <h2 className={styles.heading}>
-          <DecorativeStick position="left" />
+          <span
+            className={classNames(styles.decorRail, styles.decorRailLeft)}
+            aria-hidden
+          />
           <span className={styles.accentText}>{displayedText}</span>
-          <DecorativeStick position="right" />
+          <span
+            className={classNames(styles.decorRail, styles.decorRailRight)}
+            aria-hidden
+          />
         </h2>
       </div>
     </section>
-  );
-};
-
-type StickPosition = "left" | "right";
-
-const DecorativeStick = ({ position }: { position: StickPosition }) => {
-  const stickClass = position === "left" ? styles.stickLeft : styles.stickRight;
-
-  return (
-    <span className={classNames(styles.stick, stickClass)}>
-      <span className={styles.dot} />
-    </span>
   );
 };
