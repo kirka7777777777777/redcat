@@ -7,7 +7,6 @@ import { buildStorageUrl } from "@/shared/config";
 import styles from "./ContactFooterText.module.scss";
 
 export interface ContactFooterTextProps {
-  /** Кнопка «работать с REDCAT» — на странице контактов включена, на подходе можно скрыть */
   showButton?: boolean;
   quoteImageUrl?: string | null;
   quoteCaption?: string | null;
@@ -40,10 +39,7 @@ function splitQuoteCaption(caption: string): { name: string; title: string } {
 }
 
 const QuoteIcon = ({ className }: { className?: string }) => (
-  // Базовый класс `styles.comma` задаёт размеры и цвет (#ffeae6) — он должен
-  // применяться ВСЕГДА. Доп. `className` (например, `commaSecond` с отступом)
-  // лишь дополняет его, а не заменяет — иначе `fill="currentColor"` берёт
-  // унаследованный чёрный текстовый цвет, и декорация чернеет.
+  // styles.comma must always apply; extra className is layout-only (avoids black fill from inherited color)
   <svg
     className={[styles.comma, className].filter(Boolean).join(" ")}
     width="45"

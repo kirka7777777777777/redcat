@@ -49,25 +49,21 @@ const DEFAULT_PRACTICE_ITEMS: PracticeCardsItem[] = [
     title: "ИСТОРИЯ, А НЕ РЕЗЮМЕ",
     description:
       "Мы не пишем «основана в 2020». Мы рассказываем, зачем вообще появился REDCAT и что за этим стоит.",
-    imageUrl: null,
   },
   {
     title: "СВЯЗЬ С ЦЕННОСТЯМИ",
     description:
       "Каждое решение — от выбора стека до структуры документации — ведёт к одному: продукт должен жить после нас.",
-    imageUrl: null,
   },
   {
     title: "ИСКРЕННОСТЬ, А НЕ МАРКЕТИНГ",
     description:
       "Мы говорим о своих ошибках и провалах. Именно это даёт клиентам понять: мы знаем цену плохого проекта.",
-    imageUrl: null,
   },
   {
     title: "МЕТАФОРА, А НЕ МЕМ",
     description:
       "Рыжий кот — не маскот для соцсетей. Это напоминание: удача приходит к тем, кто строит на совесть.",
-    imageUrl: null,
   },
 ];
 
@@ -141,7 +137,6 @@ export default async function AboutPage() {
     const items = about.values_content.map((v) => ({
       title: v.title?.trim() ?? "",
       description: v.content?.trim() ?? "",
-      imageUrl: v.image?.trim() ? buildStorageUrl(v.image) : null,
     }));
     const ok = items.filter((i) => i.title || i.description);
     return ok.length > 0 ? ok : DEFAULT_PRACTICE_ITEMS;

@@ -21,7 +21,6 @@
   gap: 30px;
   flex-wrap: wrap;
 
-  // Десктоп (>1200px): три карточки в одном ряду
   @media (min-width: 1201px) {
     justify-content: center;
 
@@ -35,19 +34,16 @@
     gap: 20px;
   }
 
-  // Планшет (640px-1200px): red первый на 100%, gray и black по 50% (поменяны местами)
   @media (max-width: 1200px) and (min-width: 640px) {
     justify-content: center;
     flex-wrap: wrap;
 
-    // Red (индекс 1) — первый, 100% ширины
     .cardWrapper:nth-child(2) {
       order: -1;
       flex: 0 0 100%;
       max-width: 100%;
     }
 
-    // Gray (индекс 2) — слева, black (индекс 0) — справа
     .cardWrapper:nth-child(3) {
       order: 0;
       flex: 0 0 calc(50% - 10px);
@@ -61,7 +57,6 @@
     }
   }
 
-  // Мобильные (320px-640px): все карточки в один столбец
   @media (max-width: 640px) {
     justify-content: stretch;
     gap: 16px;
@@ -87,7 +82,6 @@
   }
 }
 
-// 🔴 Контейнер для фонового паттерна
 .patternBackground {
   position: absolute;
   top: 0;
@@ -97,34 +91,30 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
-  opacity: 0.4; // 🔴 Прозрачность паттерна (настройте по вкусу)
+  opacity: 0.4;
 }
 
-// 🔴 SVG паттерн
 .patternSvg {
   width: 100%;
   height: 100%;
   object-fit: cover;
 
-  // Для красного паттерна
   .hasPattern &:first-of-type {
-    color: rgba(211, 40, 8, 0.6); // 🔴 Красный с прозрачностью
+    color: rgba(211, 40, 8, 0.6);
   }
 
-  // Для серого паттерна
   .hasPattern &:last-of-type {
-    color: rgba(255, 255, 255, 0.5); // ⚪ Белый с прозрачностью
+    color: rgba(255, 255, 255, 0.5);
   }
 }
 
 .cardItem {
   position: relative;
-  z-index: 1; // Карточка поверх паттерна
+  z-index: 1;
   transition: transform 0.2s ease-out;
   width: 100%;
 }
 
-// Отключаем трансформацию на планшете и ниже
 .noTransform {
   @media (max-width: 1200px) {
     transform: none !important;

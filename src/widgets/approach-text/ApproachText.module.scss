@@ -17,8 +17,6 @@
 .container {
   width: 1760px;
   max-width: 100%;
-  // Фикс. высоты больше нет — содержимое само определяет высоту блока,
-  // иначе на узких экранах текст обрезался / накладывался на соседей.
   margin: 0 auto;
   padding: 0 80px;
 
@@ -86,7 +84,7 @@
   display: inline-block;
   position: relative;
   width: 3px;
-  height: 1.2em; // высота в em — масштабируется вместе со шрифтом автоматически
+  height: 1.2em;
   background-color: var(--accent-primary);
   vertical-align: middle;
   margin: 0;

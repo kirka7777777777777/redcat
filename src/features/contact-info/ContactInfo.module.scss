@@ -111,9 +111,6 @@
   margin: 0;
 }
 
-// Промежуточный десктоп (1200-1500px): заголовок переносится наверх,
-// карточки остаются в ряд, добавляем верхний/нижний паддинг чтобы заголовок
-// не был «приклеен» к секции выше.
 @media (min-width: 1200px) and (max-width: 1500px) {
   .contactInfo {
     width: 100%;
@@ -141,7 +138,6 @@
   }
 }
 
-// Адаптивность для tablet (640-1199px)
 @media (max-width: 1199px) and (min-width: 640px) {
   .contactInfo {
     width: 100%;
@@ -163,7 +159,7 @@
     flex-direction: column;
     gap: 40px;
     width: 100%;
-    margin-left: 0; // Смещаем блоки к левому краю
+    margin-left: 0;
   }
 
   .card {
@@ -172,7 +168,6 @@
   }
 }
 
-// Адаптив для мобильных (320-640px)
 @media (max-width: 640px) {
   .contactInfo {
     width: 100%;
@@ -194,7 +189,7 @@
     flex-direction: column;
     gap: 32px;
     width: 100%;
-    margin-left: 0; // Смещаем блоки к левому краю
+    margin-left: 0;
   }
 
   .card {

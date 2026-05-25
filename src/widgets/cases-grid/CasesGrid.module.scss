@@ -22,11 +22,11 @@
 }
 
 .small {
-  grid-column: span 4; // 3 маленьких = 12 колонок (4*3)
+  grid-column: span 4;
 }
 
 .large {
-  grid-column: span 6; // 2 больших = 12 колонок (6*2)
+  grid-column: span 6;
 }
 
 .preview {
@@ -40,7 +40,6 @@
 .previewSmall {
   aspect-ratio: 1 / 1;
 
-  // Фолбэк для браузеров без поддержки aspect-ratio
   @supports not (aspect-ratio: 1 / 1) {
     &::before {
       content: "";
@@ -53,7 +52,6 @@
 .previewLarge {
   aspect-ratio: 1 / 1;
 
-  // Фолбэк для браузеров без поддержки aspect-ratio
   @supports not (aspect-ratio: 1 / 1) {
     &::before {
       content: "";
@@ -63,7 +61,6 @@
   }
 }
 
-// На 10% ниже при той же ширине: h' = 0.9 × h ⇒ соотношение (1:1)/(0.9) = 10/9
 .previewSmallShorter {
   aspect-ratio: 10 / 9;
 
@@ -71,7 +68,7 @@
     &::before {
       content: "";
       display: block;
-      padding-top: 90%; // 9/10
+      padding-top: 90%;
     }
   }
 }
@@ -91,7 +88,6 @@
 .previewImage {
   object-fit: cover;
 
-  // Фолбэк для браузеров без поддержки object-fit
   @supports not (object-fit: cover) {
     position: absolute;
     top: 50%;
@@ -108,7 +104,6 @@
   background: linear-gradient(135deg, #d7d9db 0%, #c9ced2 45%, #aeb6bc 100%);
 }
 
-// Контейнер со статусом и медиа-индикаторами
 .badgeRow {
   position: absolute;
   top: 16px;
@@ -135,7 +130,6 @@
   width: 14px;
   height: 14px;
   object-fit: contain;
-  /* Конвертируем иконку в accent-primary (#e92d0a) */
   filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
 }
 
@@ -148,9 +142,6 @@
   white-space: nowrap;
 }
 
-// Бейдж с медиа-иконкой (микрофон / камера). По умолчанию — круглая
-// «таблетка» 32×32 с одной иконкой; на ховере раскрывается и показывает
-// подпись «Есть подкаст / Есть видео» рядом с иконкой.
 .mediaBadge {
   position: relative;
   display: inline-flex;
@@ -167,8 +158,6 @@
   transition: background-color 0.2s ease;
 }
 
-// Ровно 32×32 для абсолютно позиционированных SVG из ТЗ — иконка остаётся
-// строго по центру «круглого» состояния и не съезжает при раскрытии.
 .mediaIconBox {
   position: relative;
   flex: 0 0 32px;
@@ -176,8 +165,6 @@
   height: 32px;
 }
 
-// Подпись справа от иконки. По умолчанию схлопнута (max-width: 0),
-// на ховере/фокусе раскрывается до auto.
 .mediaLabel {
   display: inline-block;
   font-family: var(--font-inter);
@@ -204,7 +191,6 @@
   opacity: 1;
 }
 
-// Размеры SVG (уменьшены ~70% от исходных значений ТЗ), отцентрованы в 32×32.
 .iconCamera {
   position: absolute;
   width: 21.23px;
@@ -240,7 +226,6 @@
     padding: 0 32px;
   }
 
-  // Все кейсы в одну колонку (minmax(0,1fr) — иначе широкий контент ломает ширину колонки)
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }

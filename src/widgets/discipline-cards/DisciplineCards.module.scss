@@ -118,7 +118,7 @@ $discipline-card-height-phone: 240px;
     .cardDecorationRightFlipped,
     .cardDecorationLeftReverse,
     .cardDecorationRightReverse {
-      background-color: #d32808; // 🔴 Тёмно-красный при наведении
+      background-color: #d32808;
     }
 
     .cardMainText,
@@ -243,7 +243,6 @@ $discipline-card-height-phone: 240px;
   border-radius: 0 0 0 1026px;
 }
 
-/* Адаптив */
 @media (max-width: 1200px) {
   .disciplineSection {
     padding: 0 48px 60px;

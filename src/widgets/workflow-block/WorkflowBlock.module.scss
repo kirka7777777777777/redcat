@@ -44,7 +44,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 100px; // 🔴 Увеличил с 60px до 100px (больше отступ)
+  margin-bottom: 100px;
   flex-wrap: wrap;
   gap: 0;
 
@@ -52,7 +52,7 @@
     flex-direction: column;
     align-items: center;
     gap: 10px;
-    margin-bottom: 60px; // 🔴 На мобильных тоже увеличил
+    margin-bottom: 60px;
   }
 }
 
@@ -122,7 +122,7 @@
 .conveyor {
   position: relative;
   width: 100%;
-  margin: 60px 0 80px; // 🔴 Отступ конвейера (можно увеличить первое значение)
+  margin: 60px 0 80px;
   aspect-ratio: 1921 / 535;
   border-radius: 16px;
   transition: all 0.3s ease;
@@ -141,7 +141,6 @@
   pointer-events: none;
 }
 
-// 🔴 Трапециевидное свечение ПОД платформами (одно, плавное)
 .blockGlow {
   position: absolute;
   z-index: 1;
@@ -158,10 +157,10 @@
     height: 130%;
     background: radial-gradient(
       ellipse at center bottom,
-      rgb(255, 40, 0) 0%,      // 🔴 Очень яркий красный
+      rgb(255, 40, 0) 0%,
       rgba(255, 38, 0, 0.93) 15%,
       rgba(220, 56, 25, 0.71) 35%,
-      rgba(255, 255, 255, 0.15) 55%,   // 🟡 Тёплый переход к белому
+      rgba(255, 255, 255, 0.15) 55%,
       rgb(255, 255, 255) 75%,
       transparent 100%
     );
@@ -221,9 +220,6 @@
 
 .infoBox {
   position: absolute;
-  // Размещаем облако НАД конвейером (16px зазор), чтобы текст никогда
-  // не перекрывал картинку. Хвостик-треугольник снизу указывает вниз —
-  // на нужный планшет на конвейере.
   bottom: calc(100% + 16px);
   transform: translateX(-50%);
   width: 524px;
@@ -256,8 +252,6 @@
     width: 90%;
     left: 5% !important;
     transform: none;
-    // На мобильных оставляем над конвейером, но без хвостика
-    // (после flex-стека этапов хвостик визуально некорректен).
     bottom: calc(100% + 8px);
 
     &::before {
@@ -314,10 +308,6 @@
     transform: translateY(0);
   }
 }
-
-// .infoBox теперь всегда позиционируется НАД конвейером через
-// `bottom: calc(100% + ...)` (см. блок выше), поэтому ручных переопределений
-// `bottom: <px>` по медиа-брейкпоинтам здесь не делаем.
 
 @media (max-width: 1200px) {
   .conveyor {

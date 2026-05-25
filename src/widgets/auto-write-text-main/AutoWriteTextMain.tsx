@@ -71,9 +71,7 @@ const DecorativeStick = ({ position }: { position: "left" | "right" }) => {
 };
 
 export type AutoWriteTextMainProps = {
-  /** Статическая часть заголовка (обычно первое предложение с пробелом после точки). */
   staticText?: string;
-  /** Если не передано — используются фразы по умолчанию; передайте `[]`, чтобы отключить блок с печатью. */
   typewriterPhrases?: readonly string[];
 };
 

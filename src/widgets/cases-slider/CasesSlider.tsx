@@ -16,7 +16,6 @@ import {
 import { CaseLineMarquee } from "@/widgets/case-line-marquee";
 
 const DRAG_SENSITIVITY = 1.2;
-/** Повтор каждые 3: полный → компакт снизу → компакт сверху. */
 const SLIDE_LAYOUT_CYCLE = 3;
 
 interface Slide {
@@ -32,7 +31,6 @@ interface Slide {
 
 type CasesSliderProps = {
   className?: string;
-  /** Максимальное количество кейсов для отображения */
   limit?: number;
 };
 

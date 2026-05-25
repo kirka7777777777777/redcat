@@ -1,7 +1,3 @@
-// ============================================================================
-// API Response Types (как приходит с бэкенда)
-// ============================================================================
-
 export interface ApiCaseService {
   id: number;
   name: string;
@@ -60,11 +56,7 @@ export interface ApiCase {
   content: string;
   implementation_date: string | null;
   video_url: string | null;
-  /**
-   * В Swagger-контракте бэкенда поле называется именно `podcat_url`
-   * (с опечаткой). Поддерживаем оба варианта: при появлении правильного
-   * `podcast_url` на стороне API код продолжит работать.
-   */
+  // API contract uses podcat_url (typo); podcast_url supported when backend adds it
   podcat_url?: string | null;
   podcast_url?: string | null;
   video_preview: string | null;
@@ -81,10 +73,6 @@ export interface ApiCase {
 export interface ApiCasesResponse {
   cases: ApiCase[];
 }
-
-// ============================================================================
-// Normalized Types (как используем на фронте)
-// ============================================================================
 
 export interface CaseService {
   id: number;
@@ -140,10 +128,6 @@ export interface Case {
 export interface CasesListResponse {
   cases: Case[];
 }
-
-// ============================================================================
-// Filters
-// ============================================================================
 
 export interface FilterTag {
   id: number;

@@ -41,12 +41,11 @@ const LAYOUTS: Omit<HeritageCardData, "title" | "mainText" | "secondaryText" | "
     },
   ];
 
-/** Убирает хвост из цифр в заголовке из CMS (например «…НАСЛЕДИЕ1»). */
+// Strip trailing digits from CMS titles (e.g. "НАСЛЕДИЕ1")
 export function cleanPrincipleTitle(title: string): string {
   return title.replace(/\d+$/u, "").trim();
 }
 
-/** Убирает теги и лишние пробелы из текста принципа (если CMS отдаёт HTML). */
 function stripTagsForCard(raw: string): string {
   return raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 }

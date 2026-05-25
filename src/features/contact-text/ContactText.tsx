@@ -13,9 +13,7 @@ const FALLBACK_REST =
   "Ваше письмо прочитает либо аналитик, либо технический директор — и ответим в течение 24 часов.";
 
 export interface ContactTextProps {
-  /** Первое предложение до точки (plain), набирается как акцент на главной */
   introFirstSentence?: string | null;
-  /** Остальной текст после первого предложения (plain) */
   introRest?: string | null;
 }
 

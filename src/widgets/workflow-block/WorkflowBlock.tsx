@@ -61,7 +61,6 @@ export const WorkflowBlock = () => {
       <div className={styles.container}>
         <h2 className={styles.title}>Цикл работы в REDCAT</h2>
 
-        {/* Этапы со стрелками */}
         <div className={styles.stages}>
           {STAGES.map((stage, index) => (
             <Fragment key={stage.id}>
@@ -75,11 +74,9 @@ export const WorkflowBlock = () => {
           ))}
         </div>
 
-        {/* Конвейер */}
         <div className={styles.conveyor}>
           <img src={conveyorImage} alt="Конвейер" className={styles.conveyorImage} />
 
-          {/* Свечение под платформами */}
           {STAGE_ORDER.map((stageId) => (
             <GlowElement
               key={`glow-${stageId}`}
@@ -89,7 +86,6 @@ export const WorkflowBlock = () => {
             />
           ))}
 
-          {/* Планшеты на конвейере */}
           {STAGE_ORDER.map((stageId) => {
             const stage = STAGES.find((s) => s.id === stageId);
             if (!stage) return null;
@@ -105,7 +101,6 @@ export const WorkflowBlock = () => {
           })}
         </div>
 
-        {/* Информационный блок */}
         {activeStage && (
           <InfoBubble
             description={getStageDescription(activeStage)}

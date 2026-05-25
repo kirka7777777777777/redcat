@@ -4,15 +4,9 @@ import { API_ENDPOINTS } from "@/shared/config";
 import { normalizeCasesData } from "./normalize";
 import type { Case, FiltersResponse } from "./types";
 
-/**
- * Параметры для получения списка кейсов.
- */
 export interface GetCasesParams {
-  /** Массив id тегов для фильтрации */
   tags?: number[];
-  /** id бизнес-статуса */
   businessStatus?: number;
-  /** Статус публикации */
   status?: "published" | "draft" | "archived";
 }
 
@@ -34,9 +28,6 @@ function buildCasesQuery(params?: GetCasesParams): Record<string, unknown> | und
   return Object.keys(query).length > 0 ? query : undefined;
 }
 
-/**
- * Получить список всех кейсов с фильтрацией.
- */
 export async function getCases(params?: GetCasesParams): Promise<Case[]> {
   try {
     const response = await apiInstance.get(API_ENDPOINTS.cases.list, {
@@ -50,9 +41,6 @@ export async function getCases(params?: GetCasesParams): Promise<Case[]> {
   }
 }
 
-/**
- * Получить один кейс по id.
- */
 export async function getCaseById(id: number | string): Promise<Case | null> {
   try {
     const response = await apiInstance.get(API_ENDPOINTS.cases.byId(id));
@@ -67,10 +55,7 @@ export async function getCaseById(id: number | string): Promise<Case | null> {
   }
 }
 
-/**
- * Получить кейс по slug. Если в списке нашли укороченный объект без podcastUrl,
- * добираем полный кейс по id.
- */
+// List response may omit podcast fields; refetch by id when needed
 export async function getCaseBySlug(slug: string): Promise<Case | null> {
   try {
     const allCases = await getCases();
@@ -98,9 +83,6 @@ export async function getCaseBySlug(slug: string): Promise<Case | null> {
   }
 }
 
-/**
- * Получить доступные фильтры для кейсов (теги и бизнес-статусы).
- */
 export async function getCasesFilters(): Promise<FiltersResponse> {
   try {
     const response = await apiInstance.get<FiltersResponse>(API_ENDPOINTS.cases.filters);
@@ -111,9 +93,6 @@ export async function getCasesFilters(): Promise<FiltersResponse> {
   }
 }
 
-/**
- * Счётчики кейсов по бизнес-статусам (главная страница).
- */
 export async function getCasesCounts(): Promise<Record<string, number>> {
   try {
     const response = await apiInstance.get<Record<string, number>>(API_ENDPOINTS.cases.counts);

@@ -36,7 +36,6 @@
   align-items: flex-start;
   gap: 24px;
   padding-bottom: 0;
-  /* Высота ряда от первого (полного) слайда; компактные цепляются сверху/снизу */
   white-space: normal;
 }
 
@@ -48,13 +47,11 @@
   white-space: normal;
 }
 
-/* Полный размер */
 .slideHero {
   flex: 0 0 560px;
   max-width: 560px;
 }
 
-/* Меньше на 30% по ширине ⇒ 70% от базы (подписи те же, что у полного слайда) */
 .slideCompact {
   flex: 0 0 392px;
   max-width: 392px;
@@ -76,7 +73,6 @@
   background-color: #111111;
   aspect-ratio: 1 / 1;
 
-  // Фолбэк для браузеров без поддержки aspect-ratio
   @supports not (aspect-ratio: 1 / 1) {
     &::before {
       content: "";
@@ -123,7 +119,6 @@
     object-fit: contain;
     -webkit-user-drag: none;
     user-select: none;
-    /* Конвертируем иконку в accent-primary (#e92d0a) */
     filter: invert(27%) sepia(85%) saturate(1974%) hue-rotate(358deg) brightness(96%) contrast(96%);
   }
 

@@ -4,15 +4,7 @@ import { handleApiError } from "@/shared/lib/handleApiError";
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
-/**
- * Базовый URL для axios.
- *
- * - В браузере в dev-режиме — пустая строка: запросы идут относительными путями
- *   (`/api/...`) и попадают в `rewrites` из `next.config.js`, который проксирует
- *   их на бекенд. Это обходит CORS, который в проде закрыт для localhost.
- * - На сервере (SSR / `generateStaticParams`) и в prod-сборке (статический
- *   экспорт под nginx) используем абсолютный `API_HOST`.
- */
+// Browser dev: relative /api/* via next rewrites (CORS). SSR/prod: absolute API_HOST
 const isBrowser = typeof window !== "undefined";
 const isDev = process.env.NODE_ENV !== "production";
 const baseURL = isBrowser && isDev ? "" : API_HOST;

@@ -105,20 +105,11 @@
   margin-bottom: 24px;
 }
 
-.cardHeader svg {
+.cardIcon {
   width: 48px;
   height: 48px;
   flex-shrink: 0;
   display: block;
-}
-
-.cardIconImg {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  display: block;
-  object-fit: cover;
-  border-radius: 8px;
 }
 
 .cardTitle {
@@ -190,8 +181,7 @@
     margin-bottom: 16px;
   }
 
-  .cardHeader svg,
-  .cardIconImg {
+  .cardIcon {
     width: 40px;
     height: 40px;
   }

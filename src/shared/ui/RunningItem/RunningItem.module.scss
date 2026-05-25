@@ -24,13 +24,10 @@
   }
 }
 
-// Сосед справа при hover — закруглённый край слева (не острый)
 .item:hover + .item {
   border-radius: 32px 16px 16px 32px;
 }
 
-// Сосед слева при hover — закруглённый край справа
-// Используем @supports для браузеров с поддержкой :has()
 @supports selector(:has(+ .item:hover)) {
   .item:has(+ .item:hover) {
     border-radius: 16px 32px 32px 16px;

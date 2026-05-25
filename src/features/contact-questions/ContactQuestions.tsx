@@ -84,7 +84,6 @@ const capitalize = (str: string | null) =>
   str ? str.charAt(0).toUpperCase() + str.slice(1) : "";
 
 export interface ContactQuestionsProps {
-  /** Поле CMS `hint_content` */
   hints?: { content: string }[] | null;
 }
 

@@ -49,11 +49,9 @@ const LARGE_CARD_COUNT = 2;
 const SMALL_CARD_COUNT = 3;
 const PATTERN_LENGTH = LARGE_CARD_COUNT + SMALL_CARD_COUNT;
 
-/** Первый ряд — 3 «small» (span 4), второй — 2 «large» (span 6). */
 const getCardSize = (index: number): CaseCardSize =>
   index % PATTERN_LENGTH < SMALL_CARD_COUNT ? "small" : "large";
 
-/** Второй в ряду из трёх и второй в ряду из двух — превью ниже на 10%. */
 const isShorterPreview = (index: number): boolean => {
   const p = index % PATTERN_LENGTH;
   return p === 1 || p === 4;

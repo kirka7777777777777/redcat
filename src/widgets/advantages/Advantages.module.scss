@@ -26,16 +26,14 @@
   margin-bottom: 80px;
   white-space: nowrap;
 
-  // Планшеты 1025-1200px
   @media (max-width: 1200px) {
     font-size: 46px;
   }
 
-  // Планшеты 640-1024px
   @media (max-width: 1024px) {
     font-size: 38px;
     margin-bottom: 60px;
-    white-space: normal; // разрешаем перенос на планшетах
+    white-space: normal;
   }
 
   @media (max-width: 768px) {
@@ -44,7 +42,6 @@
     white-space: normal;
   }
 
-  // Маленькие планшеты 640-768px
   @media (max-width: 640px) {
     font-size: 28px;
     margin-bottom: 40px;
@@ -57,20 +54,18 @@
   gap: 10px;
 
   @media (max-width: 1200px) {
-    grid-template-columns: 1fr; // В одну колонку
-    display: flex; // Переключаем на flex для работы order
+    grid-template-columns: 1fr;
+    display: flex;
     flex-direction: column;
     gap: 20px;
 
-    // Меняем местами 3-ю и 4-ю карточки
     .card:nth-child(3) {
-      order: 2; // Предпоследняя станет последней
+      order: 2;
     }
     .card:nth-child(4) {
-      order: 1; // Последняя станет предпоследней
+      order: 1;
     }
 
-    // Остальным явно задаем порядок, чтобы не было путаницы
     .card:nth-child(1) {
       order: -2;
     }
@@ -91,7 +86,6 @@
   box-sizing: border-box;
   min-height: 300px;
 
-  // Отключаем эффект всплытия на планшетах и мобилках
   &:hover {
     @media (min-width: 1201px) {
       transform: translateY(-6px);
@@ -100,7 +94,7 @@
   }
 
   @media (max-width: 1200px) {
-    transform: none !important; // Принудительно сбрасываем inline-стили, если JS не успел
+    transform: none !important;
     min-height: auto; 
     padding: 30px;
   }
@@ -110,7 +104,6 @@
   }
 }
 
-/* ---------- Заголовок с иконкой ---------- */
 .cardHeader {
   display: flex;
   align-items: center;
@@ -129,7 +122,6 @@
   image-rendering: auto;
 }
 
-/* Картинки с CMS: не применять invert — иначе фото выглядят «мутными» */
 .cardIconNatural {
   filter: none !important;
 }
@@ -154,10 +146,9 @@
   }
 }
 
-/* ---------- Контент карточки (прижат к низу) ---------- */
 .cardContent {
   width: 100%;
-  margin-top: auto;          /* прижимает контент к низу */
+  margin-top: auto;
   padding-top: 20px;
 }
 
@@ -197,7 +188,6 @@
   }
 }
 
-/* ---------- Варианты цветов ---------- */
 .light {
   background-color: #f5f5f5;
   color: var(--text-primary);
@@ -253,7 +243,6 @@
   }
 }
 
-/* Адаптив для мобильных */
 @media (max-width: 768px) {
   .cardHeader {
     margin-bottom: 16px;

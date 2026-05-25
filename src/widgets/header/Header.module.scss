@@ -137,7 +137,6 @@
   display: inline-flex;
 }
 
-// Бургер-кнопка (скрыта на десктопе)
 .burgerButton {
   display: none;
   background: none;
@@ -164,13 +163,11 @@
   display: none;
 }
 
-// Показываем лого при открытом бургер-меню
 .header.burgerOpen .logo {
   visibility: visible;
   opacity: 1;
 }
 
-// Бургер-меню
 .burgerMenu {
   position: fixed;
   top: 72px;
@@ -330,7 +327,6 @@
   }
 }
 
-// Адаптив для планшетов (640-1200px)
 @media (max-width: 1200px) {
   .burgerButton {
     display: flex;

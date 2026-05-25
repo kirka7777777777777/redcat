@@ -88,7 +88,6 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
 
   const hasActiveFilters = selectedTag !== null || selectedStatus !== null || sortBy !== null;
 
-  // Формируем текст текущего фильтра
   const getCurrentFilterText = () => {
     if (sortBy === "new") return "Новые";
     if (selectedStatus) {
@@ -133,7 +132,6 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
 
             {isOpen && (
               <div className={styles.dropdownMenu}>
-                {/* Сортировка */}
                 <div className={styles.dropdownSection}>
                   <div className={styles.dropdownSectionTitle}>Сортировка</div>
                   <button
@@ -156,7 +154,6 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
                   </button>
                 </div>
 
-                {/* Статусы */}
                 {filtersData?.businessStatuses && filtersData.businessStatuses.length > 0 && (
                   <div className={styles.dropdownSection}>
                     <div className={styles.dropdownSectionTitle}>Статус</div>
@@ -175,7 +172,6 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
                   </div>
                 )}
 
-                {/* Теги */}
                 {filtersData?.tags && filtersData.tags.length > 0 && (
                   <div className={styles.dropdownSection}>
                     <div className={styles.dropdownSectionTitle}>Теги</div>
@@ -194,7 +190,6 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
                   </div>
                 )}
 
-                {/* Кнопка сброса */}
                 {hasActiveFilters && (
                   <>
                     <div className={styles.dropdownDivider} />

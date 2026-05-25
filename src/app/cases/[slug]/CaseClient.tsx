@@ -277,13 +277,10 @@ interface PodcastSpeaker {
 const PODCAST_TITLE = "Обсуждаем самое интересное и важное для вас";
 
 const SPEAKER_WAVE_RADII = [42, 48, 54];
-/** Центр дуг = центр аватара (правый край левого SVG). */
 const SPEAKER_WAVE_ARC_CX = 75;
 const SPEAKER_WAVE_ARC_CY = 40;
-/** Лёгкое вытягивание дуг по вертикали. */
 const SPEAKER_WAVE_RX_SCALE = 1.2;
 const SPEAKER_WAVE_RY_SCALE = 1.25;
-/** viewBox с запасом под вытянутые эллипсы. */
 const SPEAKER_WAVE_VIEWBOX = "-30 -8 56 96";
 
 function speakerWaveArcPath(radius: number): string {
@@ -291,7 +288,6 @@ function speakerWaveArcPath(radius: number): string {
   const ry = radius * SPEAKER_WAVE_RY_SCALE;
   const top = SPEAKER_WAVE_ARC_CY - ry;
   const bottom = SPEAKER_WAVE_ARC_CY + ry;
-  // sweep 0 — левая полуокружность, выпуклость наружу от аватара
   return `M ${SPEAKER_WAVE_ARC_CX} ${top} A ${rx} ${ry} 0 0 0 ${SPEAKER_WAVE_ARC_CX} ${bottom}`;
 }
 

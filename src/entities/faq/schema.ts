@@ -1,8 +1,5 @@
 import { z } from "zod";
 
-/**
- * Минимальный контракт элемента FAQ с CMS. Лишние поля в JSON игнорируются.
- */
 export const faqItemSchema = z.object({
   id: z.number(),
   question: z.string(),
