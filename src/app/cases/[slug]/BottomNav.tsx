@@ -1,9 +1,14 @@
 'use client';
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { toSectionNavItems, type ContentSection } from "@/shared/lib";
 import styles from "./CaseDetail.module.scss";
 
-export const BottomNav = () => {
+type BottomNavProps = {
+  sections?: ContentSection[];
+};
+
+export const BottomNav = ({ sections = [] }: BottomNavProps) => {
   const navRef = useRef<HTMLDivElement>(null);
   const shareButtonRef = useRef<HTMLButtonElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -12,13 +17,11 @@ export const BottomNav = () => {
   const [showCopiedToast, setShowCopiedToast] = useState(false);
   const isScrolling = useRef(false);
 
-  const navItems = [
-    { label: 'ВВЕДЕНИЕ', time: 'Читать: 2 мин.', id: 'introduction' },
-    { label: 'ПРОБЛЕМА', time: 'Читать: 3 мин.', id: 'problem' },
-    { label: 'РЕШЕНИЕ', time: 'Читать: 5 мин.', id: 'solution' },
-  ];
+  const navItems = useMemo(() => toSectionNavItems(sections), [sections]);
 
   useEffect(() => {
+    if (navItems.length === 0) return;
+
     const handleScroll = () => {
       if (isScrolling.current) return;
 
@@ -121,6 +124,10 @@ export const BottomNav = () => {
     }
     setShowShareMenu(false);
   };
+
+  if (navItems.length === 0) {
+    return null;
+  }
 
   return (
     <>

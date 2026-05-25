@@ -1,14 +1,17 @@
+import { normalizeContentSections } from "@/shared/lib";
 import type {
   ApiCase,
   ApiCaseService,
   ApiCaseTag,
   ApiCaseBusinessStatus,
+  ApiCasePodcastParticipant,
   ApiCasesResponse,
   Case,
   CasesListResponse,
   CaseService,
   CaseTag,
   CaseBusinessStatus,
+  CasePodcastParticipant,
 } from "./types";
 
 /**
@@ -41,6 +44,17 @@ export function normalizeBusinessStatus(apiStatus: ApiCaseBusinessStatus): CaseB
   };
 }
 
+export function normalizePodcastParticipant(
+  apiParticipant: ApiCasePodcastParticipant
+): CasePodcastParticipant {
+  return {
+    name: apiParticipant.name,
+    role: apiParticipant.role,
+    image: apiParticipant.image,
+    sortOrder: apiParticipant.sort_order,
+  };
+}
+
 /**
  * Нормализует один кейс из API во внутренний формат
  */
@@ -58,11 +72,14 @@ export function normalizeCase(apiCase: ApiCase): Case {
     videoUrl: apiCase.video_url,
     podcastUrl: apiCase.podcat_url ?? apiCase.podcast_url ?? null,
     videoPreview: apiCase.video_preview,
+    caseImage: apiCase.case_image ?? null,
+    podcastParticipants: (apiCase.podcast_participants ?? []).map(normalizePodcastParticipant),
     businessStatus: apiCase.business_status
       ? normalizeBusinessStatus(apiCase.business_status)
       : null,
     services: apiCase.services.map(normalizeService),
     tags: apiCase.tags.map(normalizeTag),
+    sections: normalizeContentSections(apiCase.sections),
     createdAt: apiCase.created_at,
     updatedAt: apiCase.updated_at,
   };

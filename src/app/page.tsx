@@ -59,7 +59,6 @@ export default async function HomePage() {
   const advantageItems =
     main?.advantages && main.advantages.length > 0
       ? main.advantages.map((a) => ({
-          imageUrl: buildStorageUrl(a.image),
           title: a.title,
           content: a.content?.trim() ?? "",
         }))

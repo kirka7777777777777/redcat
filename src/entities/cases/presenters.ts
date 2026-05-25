@@ -36,11 +36,27 @@ export function getCaseCardLineItems(caseItem: Case): CaseServiceLineItem[] {
 }
 
 export function getCasePreviewImage(caseItem: Case): string {
-  if (!caseItem.videoPreview) {
+  const preview = caseItem.caseImage ?? caseItem.videoPreview;
+  if (!preview) {
     return CASES_DEFAULT_IMAGE;
   }
 
-  return buildStorageUrl(caseItem.videoPreview);
+  return buildStorageUrl(preview);
+}
+
+export function getCasePodcastUrl(caseItem: Case): string | null {
+  if (!caseItem.podcastUrl?.trim()) return null;
+  return buildStorageUrl(caseItem.podcastUrl);
+}
+
+export function getCasePodcastSpeakers(caseItem: Case) {
+  return [...caseItem.podcastParticipants]
+    .sort((a, b) => a.sortOrder - b.sortOrder)
+    .map((participant) => ({
+      name: participant.name,
+      role: participant.role,
+      avatar: buildStorageUrl(participant.image),
+    }));
 }
 
 export function getCaseServicesLabel(caseItem: Case): string {

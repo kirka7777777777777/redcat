@@ -81,7 +81,12 @@ export async function getCaseBySlug(slug: string): Promise<Case | null> {
       return null;
     }
 
-    if (!targetCase.podcastUrl && targetCase.id) {
+    const needsFullCase =
+      targetCase.id &&
+      (!targetCase.podcastUrl ||
+        (Boolean(targetCase.podcastUrl) && targetCase.podcastParticipants.length === 0));
+
+    if (needsFullCase) {
       const fullCase = await getCaseById(targetCase.id);
       return fullCase ?? targetCase;
     }

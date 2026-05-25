@@ -1,10 +1,14 @@
 'use client';
 
-import { useState, useEffect, useRef } from "react";
-import { useBurgerMenuStore } from "@/shared/lib";
+import { useState, useEffect, useRef, useMemo } from "react";
+import { useBurgerMenuStore, toSectionNavItems, type ContentSection } from "@/shared/lib";
 import styles from "./page.module.scss";
 
-export const BottomNav = () => {
+type BottomNavProps = {
+  sections?: ContentSection[];
+};
+
+export const BottomNav = ({ sections = [] }: BottomNavProps) => {
   const navRef = useRef<HTMLDivElement>(null);
   const shareButtonRef = useRef<HTMLButtonElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -14,13 +18,11 @@ export const BottomNav = () => {
   const isScrolling = useRef(false);
   const isBurgerOpen = useBurgerMenuStore((s) => s.isOpen);
 
-  const navItems = [
-    { label: 'ПРИНЦИПЫ', time: 'Читать: 2 мин.', id: 'principles' },
-    { label: 'ПОДХОД', time: 'Читать: 3 мин.', id: 'approach' },
-    { label: 'ПРОЦЕСС РАБОТЫ', time: 'Читать: 5 мин.', id: 'process' },
-  ];
+  const navItems = useMemo(() => toSectionNavItems(sections), [sections]);
 
   useEffect(() => {
+    if (navItems.length === 0) return;
+
     const handleScroll = () => {
       if (isScrolling.current) return;
 
@@ -123,6 +125,10 @@ export const BottomNav = () => {
     }
     setShowShareMenu(false);
   };
+
+  if (navItems.length === 0) {
+    return null;
+  }
 
   return (
     <>

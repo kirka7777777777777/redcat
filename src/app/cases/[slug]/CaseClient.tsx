@@ -1,17 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./CaseDetail.module.scss";
 import {
   getCaseBySlug,
+  getCasePodcastSpeakers,
+  getCasePodcastUrl,
   getCasePreviewImage,
   getVideoEmbedUrl,
   hasMediaLink,
 } from "@/entities/cases";
 import type { Case } from "@/entities/cases";
+import { toSectionNavItems } from "@/shared/lib";
 import { DiscussForm, Footer, Header } from "@/widgets";
 import { BottomNav } from "./BottomNav";
 
@@ -78,7 +81,10 @@ export default function CaseClient() {
   }
 
   const showVideo = hasMediaLink(data.videoUrl);
-  const showPodcast = hasMediaLink(data.podcastUrl);
+  const podcastUrl = getCasePodcastUrl(data);
+  const showPodcast = hasMediaLink(podcastUrl);
+  const podcastSpeakers = getCasePodcastSpeakers(data);
+  const sectionNavItems = toSectionNavItems(data.sections);
 
   return (
     <>
@@ -176,20 +182,16 @@ export default function CaseClient() {
                 <span>НАЗАД</span>
               </button>
 
-              <nav className={styles.navigation}>
-                <a href="#introduction" className={styles.navLink}>
-                  <span className={styles.navTitle}>ВВЕДЕНИЕ</span>
-                  <span className={styles.navTime}>Читать: 2 мин.</span>
-                </a>
-                <a href="#problem" className={styles.navLink}>
-                  <span className={styles.navTitle}>ПРОБЛЕМА</span>
-                  <span className={styles.navTime}>Читать: 3 мин.</span>
-                </a>
-                <a href="#solution" className={styles.navLink}>
-                  <span className={styles.navTitle}>РЕШЕНИЕ</span>
-                  <span className={styles.navTime}>Читать: 5 мин.</span>
-                </a>
-              </nav>
+              {sectionNavItems.length > 0 && (
+                <nav className={styles.navigation}>
+                  {sectionNavItems.map((item) => (
+                    <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+                      <span className={styles.navTitle}>{item.label}</span>
+                      <span className={styles.navTime}>{item.time}</span>
+                    </a>
+                  ))}
+                </nav>
+              )}
 
               <div className={styles.shareSection}>
                 <span className={styles.shareLabel}>ПОДЕЛИТЬСЯ:</span>
@@ -225,18 +227,10 @@ export default function CaseClient() {
             </aside>
 
             <div className={styles.mainContent}>
-              {showPodcast && (
-                <section id="introduction" className={styles.podcastSection}>
+              {showPodcast && podcastUrl && (
+                <section className={styles.podcastSection}>
                   <h2 className={styles.sectionTitle}>Коротко о главном</h2>
-                  <PodcastPlayer 
-                    url={data.podcastUrl as string}
-                    title="Как создавалась платформа управления лабораторным оборудованием? Обсуждаем самое интересное"
-                    speakers={[
-                      { name: "Иван Иванович", role: "ПРЕДСТАВИТЕЛЬ ЗАКАЗЧИКА GOLAB.RU", avatar: "/avatars/cat.jpg" },
-                      { name: "Ирина", role: "SEO КОМПАНИИ RED CAT", avatar: "/avatars/irina.jpg" }
-                    ]}
-                    duration="28:00"
-                  />
+                  <PodcastPlayer url={podcastUrl} speakers={podcastSpeakers} />
                 </section>
               )}
 
@@ -266,7 +260,7 @@ export default function CaseClient() {
         </div>
         
         <DiscussForm />
-        <BottomNav />
+        <BottomNav sections={data.sections} />
         <div className={styles.bottomNavSpacer} />
       </main>
       <Footer />
@@ -280,37 +274,180 @@ interface PodcastSpeaker {
   avatar: string;
 }
 
-interface PodcastPlayerProps {
-  url: string;
-  title: string;
-  speakers: PodcastSpeaker[];
-  duration: string;
+const PODCAST_TITLE = "Обсуждаем самое интересное и важное для вас";
+
+const SPEAKER_WAVE_RADII = [42, 48, 54];
+/** Центр дуг = центр аватара (правый край левого SVG). */
+const SPEAKER_WAVE_ARC_CX = 75;
+const SPEAKER_WAVE_ARC_CY = 40;
+/** Лёгкое вытягивание дуг по вертикали. */
+const SPEAKER_WAVE_RX_SCALE = 1.2;
+const SPEAKER_WAVE_RY_SCALE = 1.25;
+/** viewBox с запасом под вытянутые эллипсы. */
+const SPEAKER_WAVE_VIEWBOX = "-30 -8 56 96";
+
+function speakerWaveArcPath(radius: number): string {
+  const rx = radius * SPEAKER_WAVE_RX_SCALE;
+  const ry = radius * SPEAKER_WAVE_RY_SCALE;
+  const top = SPEAKER_WAVE_ARC_CY - ry;
+  const bottom = SPEAKER_WAVE_ARC_CY + ry;
+  // sweep 0 — левая полуокружность, выпуклость наружу от аватара
+  return `M ${SPEAKER_WAVE_ARC_CX} ${top} A ${rx} ${ry} 0 0 0 ${SPEAKER_WAVE_ARC_CX} ${bottom}`;
 }
 
-function PodcastPlayer({ url, title, speakers, duration }: PodcastPlayerProps) {
+function SpeakerSoundWaves({ mirrored = false }: { mirrored?: boolean }) {
+  return (
+    <svg
+      className={`${styles.speakerWaveSvg}${mirrored ? ` ${styles.speakerWaveSvgMirrored}` : ""}`}
+      viewBox={SPEAKER_WAVE_VIEWBOX}
+      preserveAspectRatio={mirrored ? "xMinYMid meet" : "xMaxYMid meet"}
+      aria-hidden
+    >
+      {SPEAKER_WAVE_RADII.map((radius) => (
+        <path
+          key={radius}
+          d={speakerWaveArcPath(radius)}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+        />
+      ))}
+    </svg>
+  );
+}
+
+interface PodcastPlayerProps {
+  url: string;
+  speakers: PodcastSpeaker[];
+}
+
+const WAVE_BAR_COUNT = 50;
+
+function formatAudioTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "00:00";
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+}
+
+function createWaveHeights(count: number): number[] {
+  return Array.from({ length: count }, (_, index) => {
+    const seed = Math.sin((index + 1) * 12.9898) * 43758.5453;
+    const normalized = seed - Math.floor(seed);
+    return 35 + normalized * 65;
+  });
+}
+
+function PodcastPlayer({ url, speakers }: PodcastPlayerProps) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const waveformRef = useRef<HTMLDivElement>(null);
+  const waveHeights = useMemo(() => createWaveHeights(WAVE_BAR_COUNT), []);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState("01:38");
+  const [currentTime, setCurrentTime] = useState("00:00");
+  const [durationLabel, setDurationLabel] = useState("00:00");
+  const [durationSec, setDurationSec] = useState(0);
+  const [progress, setProgress] = useState(0);
   const [playbackSpeed, setPlaybackSpeed] = useState("1x");
 
-  const togglePlay = () => setIsPlaying(!isPlaying);
+  useEffect(() => {
+    setProgress(0);
+    setCurrentTime("00:00");
+    setDurationLabel("00:00");
+    setDurationSec(0);
+    setIsPlaying(false);
+  }, [url]);
+
+  const seekToRatio = useCallback(
+    (ratio: number) => {
+      const audio = audioRef.current;
+      if (!audio || !Number.isFinite(durationSec) || durationSec <= 0) return;
+
+      const clamped = Math.max(0, Math.min(1, ratio));
+      audio.currentTime = clamped * durationSec;
+      setProgress(clamped);
+      setCurrentTime(formatAudioTime(audio.currentTime));
+    },
+    [durationSec]
+  );
+
+  const handleWaveformPointer = useCallback(
+    (clientX: number) => {
+      const waveform = waveformRef.current;
+      if (!waveform) return;
+
+      const rect = waveform.getBoundingClientRect();
+      if (rect.width <= 0) return;
+
+      seekToRatio((clientX - rect.left) / rect.width);
+    },
+    [seekToRatio]
+  );
+
+  const handleWaveformClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    handleWaveformPointer(event.clientX);
+  };
+
+  const handleWaveformKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!durationSec) return;
+
+    const stepSec = 10;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      seekToRatio(progress + stepSec / durationSec);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      seekToRatio(progress - stepSec / durationSec);
+    }
+  };
+
+  const filledBars = progress * WAVE_BAR_COUNT;
+  const playedBars = Math.floor(filledBars);
+  const activeBarFill = filledBars - playedBars;
+
+  const togglePlay = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+      return;
+    }
+
+    audio.pause();
+    setIsPlaying(false);
+  };
 
   const toggleSpeed = () => {
-    const speeds = ["0.5x", "1x", "1.5x", "2x"];
-    const currentIndex = speeds.indexOf(playbackSpeed);
+    const audio = audioRef.current;
+    const speeds = [0.5, 1, 1.5, 2];
+    const labels = ["0.5x", "1x", "1.5x", "2x"];
+    const currentIndex = labels.indexOf(playbackSpeed);
     const nextIndex = (currentIndex + 1) % speeds.length;
-    setPlaybackSpeed(speeds[nextIndex]);
+    const nextSpeed = speeds[nextIndex];
+    const nextLabel = labels[nextIndex];
+
+    if (audio) audio.playbackRate = nextSpeed;
+    setPlaybackSpeed(nextLabel);
   };
 
   return (
     <div className={styles.podcastPlayer}>
       <div className={styles.podcastHeader}>
-        <p className={styles.podcastTitle}>{title}</p>
+        <p className={styles.podcastTitle}>{PODCAST_TITLE}</p>
       </div>
 
+      {speakers.length > 0 && (
       <div className={styles.podcastSpeakers}>
         {speakers.map((speaker, index) => (
-          <div key={index} className={styles.speaker}>
+          <div key={`${speaker.name}-${index}`} className={styles.speaker}>
             <div className={styles.speakerAvatar}>
+              <SpeakerSoundWaves />
               <Image
                 src={speaker.avatar}
                 alt={speaker.name}
@@ -318,11 +455,7 @@ function PodcastPlayer({ url, title, speakers, duration }: PodcastPlayerProps) {
                 height={80}
                 className={styles.speakerAvatarImg}
               />
-              <div className={styles.speakerWave}>
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className={styles.waveLine} />
-                ))}
-              </div>
+              <SpeakerSoundWaves mirrored />
             </div>
             <div className={styles.speakerInfo}>
               <p className={styles.speakerName}>{speaker.name}</p>
@@ -331,6 +464,7 @@ function PodcastPlayer({ url, title, speakers, duration }: PodcastPlayerProps) {
           </div>
         ))}
       </div>
+      )}
 
       <div className={styles.podcastControls}>
         <button className={styles.playButton} onClick={togglePlay}>
@@ -346,40 +480,73 @@ function PodcastPlayer({ url, title, speakers, duration }: PodcastPlayerProps) {
           )}
         </button>
 
-        <div className={styles.waveform}>
-          {[...Array(50)].map((_, i) => (
-            <div
-              key={i}
-              className={`${styles.waveBar} ${isPlaying ? styles.playing : ''}`}
-              style={{
-                height: `${Math.random() * 100}%`,
-                animationDelay: `${i * 0.05}s`
-              }}
-            />
-          ))}
-        </div>
+        <div className={styles.podcastTimeline}>
+          <div
+            ref={waveformRef}
+            className={styles.waveform}
+            role="slider"
+            tabIndex={0}
+            aria-label="Прогресс подкаста"
+            aria-valuemin={0}
+            aria-valuemax={durationSec || 0}
+            aria-valuenow={progress * (durationSec || 0)}
+            aria-valuetext={`${currentTime} из ${durationLabel}`}
+            onClick={handleWaveformClick}
+            onKeyDown={handleWaveformKeyDown}
+          >
+            {waveHeights.map((height, index) => {
+              const isPlayed = index < playedBars;
+              const isActive = index === playedBars && activeBarFill > 0 && activeBarFill < 1;
 
-        <div className={styles.podcastMeta}>
-          <span className={styles.currentTime}>{currentTime}</span>
-          <span className={styles.duration}>/ {duration}</span>
-          <button className={styles.speedButton} onClick={toggleSpeed}>
-            {playbackSpeed}
-          </button>
+              return (
+                <div
+                  key={index}
+                  className={`${styles.waveBar} ${isPlayed ? styles.waveBarPlayed : ""}`}
+                  style={{
+                    height: `${height}%`,
+                    ...(isActive
+                      ? {
+                          background: `linear-gradient(to right, var(--accent-primary) ${activeBarFill * 100}%, #e3e3e3 ${activeBarFill * 100}%)`,
+                        }
+                      : undefined),
+                  }}
+                />
+              );
+            })}
+          </div>
+
+          <div className={styles.podcastMeta}>
+            <span className={styles.currentTime}>{currentTime}</span>
+            <span className={styles.duration}>/ {durationLabel}</span>
+            <button className={styles.speedButton} onClick={toggleSpeed}>
+              {playbackSpeed}
+            </button>
+          </div>
         </div>
       </div>
 
-      <audio 
-        src={url} 
-        ref={(audio) => {
-          if (audio) {
-            audio.addEventListener('timeupdate', () => {
-              const mins = Math.floor(audio.currentTime / 60);
-              const secs = Math.floor(audio.currentTime % 60);
-              setCurrentTime(`${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`);
-            });
+      <audio
+        ref={audioRef}
+        src={url}
+        preload="metadata"
+        onLoadedMetadata={(event) => {
+          const audio = event.currentTarget;
+          const total = audio.duration;
+          setDurationSec(Number.isFinite(total) ? total : 0);
+          setDurationLabel(formatAudioTime(total));
+        }}
+        onTimeUpdate={(event) => {
+          const audio = event.currentTarget;
+          const total = audio.duration;
+          setCurrentTime(formatAudioTime(audio.currentTime));
+          if (Number.isFinite(total) && total > 0) {
+            setProgress(audio.currentTime / total);
           }
         }}
-        style={{ display: 'none' }}
+        onEnded={() => setIsPlaying(false)}
+        onPause={() => setIsPlaying(false)}
+        onPlay={() => setIsPlaying(true)}
+        style={{ display: "none" }}
       />
     </div>
   );

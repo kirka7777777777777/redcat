@@ -3,6 +3,12 @@ export interface ServiceTag {
   name: string;
 }
 
+export interface ServiceSection {
+  id: number;
+  name: string;
+  reading_time: number;
+}
+
 export interface Service {
   id: number;
   name: string;
@@ -16,6 +22,7 @@ export interface Service {
   created_at: string;
   updated_at: string;
   tags?: ServiceTag[];
+  sections?: ServiceSection[];
 }
 
 export interface ServicesResponse {

@@ -3,8 +3,15 @@
 import type { JSX } from "react";
 
 import styles from "./ServiceSidebar.module.scss";
-import { SIDEBAR_LINKS, SIDEBAR_SHARE_TEXT } from "./constants";
-import { getShareUrl, SHARE_PLATFORMS, type SharePlatform } from "@/shared/lib";
+import { SIDEBAR_SHARE_TEXT } from "./constants";
+import {
+  formatReadingTime,
+  getSectionAnchorId,
+  getShareUrl,
+  SHARE_PLATFORMS,
+  type ContentSection,
+  type SharePlatform,
+} from "@/shared/lib";
 
 const ArrowLeftIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -47,7 +54,11 @@ const CopyIcon = () => (
   </svg>
 );
 
-export const ServiceSidebar = () => {
+type ServiceSidebarProps = {
+  sections?: ContentSection[];
+};
+
+export const ServiceSidebar = ({ sections = [] }: ServiceSidebarProps) => {
   const handleBack = () => window.history.back();
 
   const handleShare = (platform: SharePlatform) => {
@@ -69,14 +80,20 @@ export const ServiceSidebar = () => {
         <span>НАЗАД</span>
       </button>
 
-      <nav className={styles.navigation}>
-        {SIDEBAR_LINKS.map((link) => (
-          <a key={link.href} href={link.href} className={styles.navLink}>
-            <span className={styles.navTitle}>{link.title}</span>
-            {link.time && <span className={styles.navTime}>{link.time}</span>}
-          </a>
-        ))}
-      </nav>
+      {sections.length > 0 && (
+        <nav className={styles.navigation}>
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${getSectionAnchorId(section.id)}`}
+              className={styles.navLink}
+            >
+              <span className={styles.navTitle}>{section.name.toUpperCase()}</span>
+              <span className={styles.navTime}>{formatReadingTime(section.readingTime)}</span>
+            </a>
+          ))}
+        </nav>
+      )}
 
       <div className={styles.shareSection}>
         <span className={styles.shareLabel}>Поделиться:</span>

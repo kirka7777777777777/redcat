@@ -20,6 +20,8 @@ export {
 
 export {
   getCasePreviewImage,
+  getCasePodcastUrl,
+  getCasePodcastSpeakers,
   getCaseServicesLabel,
   getCaseServiceLineItems,
   getCaseTagLineItems,
