@@ -7,8 +7,6 @@
   background: var(--bg-primary);
 }
 
-/* Раньше блок был 2348px + абсолютный текст (1561px ширины) — на любом
-   экране < ~2100px текст уезжал вправо и перекрывал «цветы». */
 
 .aboutBlock {
   position: relative;
@@ -119,7 +117,6 @@
   }
 }
 
-/* Масштаб цветов на узких экранах, чтобы не выталкивать текст */
 @include phone-only {
   .avatarsGroup {
     svg {
@@ -201,7 +198,6 @@
 }
 
 .footerNoPadding {
-  // пусто — совместимость с Footer
 }
 
 .aboutFormWrapper {

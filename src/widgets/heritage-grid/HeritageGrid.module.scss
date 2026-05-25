@@ -67,7 +67,6 @@
   }
 }
 
-/* Основной текст */
 .cardMainText {
   font-family: var(--font-inter);
   font-weight: 400;
@@ -79,7 +78,6 @@
   word-break: break-word;
 }
 
-/* Вторичный текст */
 .cardSecondaryText {
   font-family: var(--font-inter);
   font-weight: 400;
@@ -106,12 +104,10 @@
   }
 }
 
-/* Прижимаем контент в красной карточке к нижнему краю */
 .red .cardContent {
   margin-top: auto;
 }
 
-/* Адаптив */
 @media (max-width: 1024px) {
   .cardMainText,
   .cardSecondaryText,
@@ -128,7 +124,6 @@
   }
 }
 
-/* ---------- Заголовок с иконкой ---------- */
 .cardHeader {
   display: flex;
   align-items: center;
@@ -153,12 +148,10 @@
   margin: 0;
 }
 
-/* Для красной карточки увеличенный отступ */
 .red .cardHeader {
   margin-bottom: 370px;
 }
 
-/* Адаптив для мобильных */
 @media (max-width: 768px) {
   .cardHeader {
     margin-bottom: 40px;
@@ -174,7 +167,6 @@
   }
 }
 
-/* ---------- Варианты цветов ---------- */
 
 .light {
   background-color: #f5f5f5;

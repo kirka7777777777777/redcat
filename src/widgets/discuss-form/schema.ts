@@ -11,9 +11,7 @@ export const discussFormSchema = z.object({
     .min(5, "Укажите корректный email или Telegram")
     .refine(
       (val) => {
-        // Email
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        // Telegram (@username или t.me/username) - от 1 до 32 символов
         const telegramRegex = /^(@[a-zA-Z0-9_]{1,32}|t\.me\/[a-zA-Z0-9_]{1,32})$/;
         return emailRegex.test(val) || telegramRegex.test(val);
       },

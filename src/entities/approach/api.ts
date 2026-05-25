@@ -3,15 +3,12 @@ import { API_HOST, API_ENDPOINTS } from "@/shared/config";
 import type { ApproachPageData } from "./types";
 import { parseApproachesApiJson } from "./normalize";
 
-/**
- * Загрузка через `fetch` к абсолютному URL.
- * `cache: "no-store"` — не кешировать в Data Cache Next (иначе возможны устаревшие/пустые карточки).
- */
 export const getApproachPage = cache(async (): Promise<ApproachPageData | null> => {
   try {
     const url = `${API_HOST}${API_ENDPOINTS.approaches}`;
     const response = await fetch(url, {
       headers: { accept: "application/json" },
+      // no-store: avoid stale approach cards in Next Data Cache
       cache: "no-store",
     });
 

@@ -11,13 +11,13 @@ export async function generateStaticParams() {
     });
 
     if (!response.ok) {
-      console.warn("⚠ Бэкенд не ответил при генерации путей. Используем пустой список.");
+      console.warn("Backend did not respond when generating paths. Using empty list.");
       return [];
     }
 
     const contentType = response.headers.get("content-type");
     if (!contentType?.includes("application/json")) {
-      console.warn("⚠ Бэкенд не отдал JSON. Используем пустой список.");
+      console.warn("Backend did not return JSON when generating paths. Using empty list.");
       return [];
     }
 
@@ -28,7 +28,7 @@ export async function generateStaticParams() {
       slug: item.slug,
     }));
   } catch (error) {
-    console.error(" Ошибка при генерации путей:", error);
+    console.error("Error generating paths:", error);
     return [];
   }
 }

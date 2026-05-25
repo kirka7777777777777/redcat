@@ -25,7 +25,6 @@ function decodeHtmlEntities(html: string): string {
   return s;
 }
 
-/** Убирает теги и схлопывает пробелы — для разбиения intro из CMS. */
 export function splitContactIntroForTypewriter(html: string): { first: string; rest: string } {
   const withoutTags = html.replace(/<[^>]+>/g, " ");
   const plain = decodeHtmlEntities(withoutTags).replace(/\s+/g, " ").trim();

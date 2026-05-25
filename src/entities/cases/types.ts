@@ -1,7 +1,3 @@
-// ============================================================================
-// API Response Types (как приходит с бэкенда)
-// ============================================================================
-
 export interface ApiCaseService {
   id: number;
   name: string;
@@ -35,6 +31,19 @@ export interface ApiCaseBusinessStatus {
   updated_at: string;
 }
 
+export interface ApiCasePodcastParticipant {
+  name: string;
+  role: string;
+  image: string;
+  sort_order: number;
+}
+
+export interface ApiCaseSection {
+  id: number;
+  name: string;
+  reading_time: number;
+}
+
 export interface ApiCase {
   id: number;
   meta_title: string | null;
@@ -47,28 +56,23 @@ export interface ApiCase {
   content: string;
   implementation_date: string | null;
   video_url: string | null;
-  /**
-   * В Swagger-контракте бэкенда поле называется именно `podcat_url`
-   * (с опечаткой). Поддерживаем оба варианта: при появлении правильного
-   * `podcast_url` на стороне API код продолжит работать.
-   */
+  // API contract uses podcat_url (typo); podcast_url supported when backend adds it
   podcat_url?: string | null;
   podcast_url?: string | null;
   video_preview: string | null;
+  case_image?: string | null;
+  podcast_participants?: ApiCasePodcastParticipant[];
   created_at: string;
   updated_at: string;
   business_status: ApiCaseBusinessStatus | null;
   services: ApiCaseService[];
   tags: ApiCaseTag[];
+  sections?: ApiCaseSection[];
 }
 
 export interface ApiCasesResponse {
   cases: ApiCase[];
 }
-
-// ============================================================================
-// Normalized Types (как используем на фронте)
-// ============================================================================
 
 export interface CaseService {
   id: number;
@@ -85,6 +89,19 @@ export interface CaseBusinessStatus {
   name: string;
 }
 
+export interface CasePodcastParticipant {
+  name: string;
+  role: string;
+  image: string;
+  sortOrder: number;
+}
+
+export interface CaseSection {
+  id: number;
+  name: string;
+  readingTime: number;
+}
+
 export interface Case {
   id: number;
   slug: string;
@@ -98,9 +115,12 @@ export interface Case {
   videoUrl: string | null;
   podcastUrl: string | null;
   videoPreview: string | null;
+  caseImage: string | null;
+  podcastParticipants: CasePodcastParticipant[];
   businessStatus: CaseBusinessStatus | null;
   services: CaseService[];
   tags: CaseTag[];
+  sections: CaseSection[];
   createdAt: string;
   updatedAt: string;
 }
@@ -108,10 +128,6 @@ export interface Case {
 export interface CasesListResponse {
   cases: Case[];
 }
-
-// ============================================================================
-// Filters
-// ============================================================================
 
 export interface FilterTag {
   id: number;

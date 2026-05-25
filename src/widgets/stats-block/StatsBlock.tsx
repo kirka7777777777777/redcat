@@ -5,7 +5,6 @@ import styles from "./StatsBlock.module.scss";
 import { StatCard } from "@/shared/ui";
 import { getCasesCounts } from "@/entities/cases";
 
-/** Ключи совпадают с полями ответа GET /api/cmsCases/counts */
 const STATS_CONFIG = [
   {
     apiKey: "Зарегистрирован в Минцифры",

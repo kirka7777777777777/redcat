@@ -8,7 +8,6 @@ import redIcon from "@/shared/assets/images/red-icon.svg?url";
 import redIcon2 from "@/shared/assets/images/red-icon-2.svg?url";
 
 export type AdvantageItem = {
-  imageUrl: string;
   title: string;
   content: string;
 };
@@ -45,6 +44,8 @@ const FALLBACK_ADVANTAGES_RAW = [
 
 const VARIANT_CYCLE = ["light", "red", "dark", "light"] as const;
 
+const STATIC_ICONS = FALLBACK_ADVANTAGES_RAW.map((row) => row.icon);
+
 const FALLBACK_ITEMS = FALLBACK_ADVANTAGES_RAW.map((row) => ({
   imageUrl: row.icon,
   title: row.title,
@@ -68,6 +69,7 @@ const calculateOffset = (index: number, progress: number): number =>
   TARGET_OFFSETS[index % TARGET_OFFSETS.length] * progress;
 
 type ResolvedAdvantage = AdvantageItem & {
+  imageUrl: string;
   variant: (typeof VARIANT_CYCLE)[number] | (typeof FALLBACK_ADVANTAGES_RAW)[number]["variant"];
 };
 
@@ -76,8 +78,6 @@ type AdvantageCardProps = {
   index: number;
   scrollProgress: number;
   isTabletOrMobile: boolean;
-  /** true для картинок с бэка — без фильтра инверсии на красных/тёмных карточках */
-  naturalIconColors: boolean;
 };
 
 const AdvantageCard = ({
@@ -85,7 +85,6 @@ const AdvantageCard = ({
   index,
   scrollProgress,
   isTabletOrMobile,
-  naturalIconColors,
 }: AdvantageCardProps) => {
   const transformStyle = !isTabletOrMobile
     ? { transform: `translateY(${calculateOffset(index, scrollProgress)}px)` }
@@ -98,7 +97,7 @@ const AdvantageCard = ({
           <img
             src={advantage.imageUrl}
             alt=""
-            className={`${styles.cardIcon}${naturalIconColors ? ` ${styles.cardIconNatural}` : ""}`}
+            className={styles.cardIcon}
           />
         ) : null}
         <h3 className={styles.cardTitle}>{advantage.title}</h3>
@@ -119,7 +118,9 @@ export const Advantages = ({ items }: AdvantagesProps) => {
   const resolved: ResolvedAdvantage[] =
     fromCms && items
       ? items.map((item, index) => ({
-          ...item,
+          imageUrl: STATIC_ICONS[index % STATIC_ICONS.length],
+          title: item.title,
+          content: item.content,
           variant: VARIANT_CYCLE[index % VARIANT_CYCLE.length],
         }))
       : FALLBACK_ITEMS;
@@ -160,7 +161,6 @@ export const Advantages = ({ items }: AdvantagesProps) => {
               index={index}
               scrollProgress={scrollProgress}
               isTabletOrMobile={isTabletOrMobile}
-              naturalIconColors={fromCms}
             />
           ))}
         </div>

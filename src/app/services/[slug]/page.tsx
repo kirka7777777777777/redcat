@@ -4,6 +4,7 @@ import { OtherServices } from "@/widgets/other-services/OtherServices";
 import Link from "next/link";
 import styles from "./page.module.scss";
 import { BottomNav } from "./BottomNav";
+import { getSectionAnchorId, normalizeContentSections } from "@/shared/lib";
 
 export async function generateStaticParams() {
   try {
@@ -40,14 +41,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     return <ServiceNotFound />;
   }
 
+  const sections = normalizeContentSections(service.sections);
+
   return (
     <>
       <Header />
       <main className={styles.servicePage}>
         <div className={styles.container}>
           <div className={styles.contentWrapper}>
-            <ServiceSidebar />
-            <MainContent service={service} />
+            <ServiceSidebar sections={sections} />
+            <MainContent service={service} sections={sections} />
           </div>
 
           <section className={styles.formSection}>
@@ -61,7 +64,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
           <OtherServices services={allServices} currentSlug={slug} />
 
-          <BottomNav />
+          <BottomNav sections={sections} />
           <div className={styles.bottomNavSpacer} />
         </div>
       </main>
@@ -85,14 +88,21 @@ const ServiceNotFound = () => (
 
 type MainContentProps = {
   service: Service;
+  sections: ReturnType<typeof normalizeContentSections>;
 };
 
-const extractSectionFromContent = (content: string, sectionName: string): string => {
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const extractSectionFromContent = (
+  content: string,
+  sectionName: string,
+  nextSectionNames: string[]
+): string => {
   const patterns = [
-    new RegExp(`(?:^|<p>|<br>)\\s*${sectionName}\\s*(?:<br>|</p>|\\n)`, 'i'),
-    new RegExp(`<h[23][^>]*>${sectionName}[^<]*</h[23]>`, 'i'),
+    new RegExp(`(?:^|<p>|<br>)\\s*${escapeRegExp(sectionName)}\\s*(?:<br>|</p>|\\n)`, "i"),
+    new RegExp(`<h[23][^>]*>${escapeRegExp(sectionName)}[^<]*</h[23]>`, "i"),
   ];
-  
+
   let matchStart = -1;
   for (const pattern of patterns) {
     const match = content.match(pattern);
@@ -101,63 +111,72 @@ const extractSectionFromContent = (content: string, sectionName: string): string
       break;
     }
   }
-  
-  if (matchStart === -1) return '';
-  
-  const nextSectionPattern = /(?:Принципы|Подход|Процесс\s*работы)/i;
+
+  if (matchStart === -1) return "";
+
   const remaining = content.slice(matchStart);
+  if (nextSectionNames.length === 0) {
+    return remaining.trim();
+  }
+
+  const nextSectionPattern = new RegExp(
+    nextSectionNames.map((name) => escapeRegExp(name)).join("|"),
+    "i"
+  );
   const nextMatch = remaining.match(nextSectionPattern);
-  
-  let sectionContent = nextMatch ? remaining.slice(0, nextMatch.index) : remaining;
-  
-  sectionContent = sectionContent.trim();
-  
-  return sectionContent;
+  const sectionContent = nextMatch ? remaining.slice(0, nextMatch.index) : remaining;
+
+  return sectionContent.trim();
 };
 
 const SafeHTML = ({ html, className }: { html: string; className?: string }) => {
   return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
 };
 
-const MainContent = ({ service }: MainContentProps) => {
-  const principlesContent = extractSectionFromContent(service.content, 'Принципы');
-  const approachContent = extractSectionFromContent(service.content, 'Подход');
-  const processContent = extractSectionFromContent(service.content, 'Процесс работы');
+const MainContent = ({ service, sections }: MainContentProps) => {
+  const hasSections = sections.length > 0;
 
   return (
     <div className={styles.mainContent}>
       <ServiceHeader name={service.name} metaTitle={service.meta_title} />
-      
-      <section id="description" className={styles.section}>
-        <p className={styles.sectionText}>{service.short_description}</p>
-      </section>
-      
-      <section id="principles" className={styles.section}>
-        <h2 className={styles.sectionTitle}>Принципы</h2>
-        {principlesContent ? (
-          <SafeHTML html={principlesContent} className={styles.serviceContent} />
-        ) : (
-          <p className={styles.sectionText}>Контент не найден</p>
-        )}
-      </section>
-      
-      <section id="approach" className={styles.section}>
-        <h2 className={styles.sectionTitle}>Подход</h2>
-        {approachContent ? (
-          <SafeHTML html={approachContent} className={styles.serviceContent} />
-        ) : (
-          <p className={styles.sectionText}>Контент не найден</p>
-        )}
-      </section>
-      
-      <section id="process" className={styles.section}>
-        <h2 className={styles.sectionTitle}>Процесс работы</h2>
-        {processContent ? (
-          <SafeHTML html={processContent} className={styles.serviceContent} />
-        ) : (
-          <p className={styles.sectionText}>Контент не найден</p>
-        )}
-      </section>
+
+      {service.short_description && (
+        <section id="description" className={styles.section}>
+          <p className={styles.sectionText}>{service.short_description}</p>
+        </section>
+      )}
+
+      {hasSections ? (
+        sections.map((section, index) => {
+          const nextSectionNames = sections.slice(index + 1).map((item) => item.name);
+          const sectionContent = extractSectionFromContent(
+            service.content,
+            section.name,
+            nextSectionNames
+          );
+
+          return (
+            <section
+              key={section.id}
+              id={getSectionAnchorId(section.id)}
+              className={styles.section}
+            >
+              <h2 className={styles.sectionTitle}>{section.name}</h2>
+              {sectionContent ? (
+                <SafeHTML html={sectionContent} className={styles.serviceContent} />
+              ) : (
+                <p className={styles.sectionText}>Контент не найден</p>
+              )}
+            </section>
+          );
+        })
+      ) : (
+        service.content && (
+          <section className={styles.section}>
+            <SafeHTML html={service.content} className={styles.serviceContent} />
+          </section>
+        )
+      )}
     </div>
   );
 };

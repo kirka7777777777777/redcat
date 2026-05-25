@@ -468,7 +468,6 @@
   border-radius: radius(md);
   background: var(--surface-card);
 }
-/* ========== PODCAST PLAYER ========== */
 .podcastPlayer {
   background: #F5F5F5;
   border-radius: radius(xl);
@@ -526,55 +525,53 @@
 }
 
 .speakerAvatar {
-  position: relative;
-  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 132px;
   height: 80px;
 
   @include phone-only {
-    width: 60px;
+    width: 104px;
+    height: 60px;
+    gap: 1px;
+  }
+}
+
+.speakerWaveSvg {
+  flex-shrink: 0;
+  width: 26px;
+  height: 80px;
+  overflow: visible;
+  color: rgb(218, 49, 7);
+  pointer-events: none;
+
+  @include phone-only {
+    width: 20px;
     height: 60px;
   }
 }
 
+.speakerWaveSvgMirrored {
+  transform: scaleX(-1);
+}
+
 .speakerAvatarImg {
-  width: 100%;
-  height: 100%;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid var(--bg-primary);
-}
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04);
 
-.speakerWave {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.waveLine {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 160%;
-  height: 0.5px;
-  background: var(--accent-primary);
-  opacity: 0.3;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-
-  &:nth-child(1) {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-
-  &:nth-child(2) {
-    transform: translate(-50%, -50%) rotate(60deg);
-  }
-
-  &:nth-child(3) {
-    transform: translate(-50%, -50%) rotate(120deg);
+  @include phone-only {
+    width: 60px;
+    height: 60px;
+    border-width: 3px;
   }
 }
 
@@ -604,13 +601,21 @@
 .podcastControls {
   display: flex;
   align-items: center;
-  gap: space(4);
+  gap: space(3);
   padding: space(4) 0;
 
   @include phone-only {
     flex-wrap: wrap;
     justify-content: center;
   }
+}
+
+.podcastTimeline {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: space(2);
 }
 
 .playButton {
@@ -639,43 +644,41 @@
 
 .waveform {
   flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 2px;
   height: 60px;
   overflow: hidden;
+  cursor: pointer;
+  border-radius: radius(sm);
+  touch-action: manipulation;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
 
   @include phone-only {
-    order: 3;
     width: 100%;
     height: 30px;
   }
 }
 
 .waveBar {
-  flex: 1;              
-  min-width: 5px;       
-  max-width: 8px; 
-  background: #E3E3E3;
+  flex: 1 1 0;
+  min-width: 2px;
+  background: #e3e3e3;
   border-radius: 8px;
-  transition: height 0.3s ease;
+  transition: background-color 0.15s ease;
 
-  &.playing {
-    animation: waveAnimation 1s ease-in-out infinite;
+  &.waveBarPlayed {
     background: var(--accent-primary);
   }
 }
 
-@keyframes waveAnimation {
-  0%, 100% {
-    transform: scaleY(0.5);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
 .podcastMeta {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: space(2);
@@ -687,6 +690,15 @@
 
   @include phone-only {
     font-size: 11px;
+  }
+}
+
+@include phone-only {
+  .podcastTimeline {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 }
 

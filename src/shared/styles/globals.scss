@@ -1,16 +1,9 @@
-// Глобальные стили приложения. Подключается ровно один раз — в `app/layout.tsx`.
-// Все «системные» вещи (брейкпоинты, миксины, токены) живут в соседних
-// `_*.scss`. В .module.scss-файлы их нужно подключать строкой:
-//
-//     @use "shared/styles" as *;
-//
 @use "sass:map";
 @use "tokens" as *;
 @use "breakpoints" as *;
 @use "mixins" as *;
 @use "typography";
 
-// ─── Reset ───────────────────────────────────────────────────────────────────
 * {
   box-sizing: border-box;
   margin: 0;
@@ -24,15 +17,11 @@ html {
 html,
 body {
   max-width: 100vw;
-  // `overflow-x: clip` обрезает горизонтальный выход контента, но (в отличие
-  // от `hidden`) НЕ создаёт scroll-container — это критично для корректной
-  // работы `position: sticky` у вложенных блоков (см. work-stages).
+  // clip avoids a scroll container so nested position sticky still works (work-stages)
   overflow-x: clip;
   font-family: var(--font-inter);
 }
 
-// На разрешениях шире Full HD контент остаётся в 1920px по центру,
-// а по бокам — пустота. Так договорились.
 body {
   max-width: map.get($breakpoints, max);
   margin: 0 auto;
@@ -45,7 +34,6 @@ a {
   text-decoration: none;
 }
 
-// ─── Шрифты ──────────────────────────────────────────────────────────────────
 @font-face {
   font-family: "Manrope";
   src: url("../assets/fonts/Manrope/Manrope-Regular.woff2") format("woff2");
@@ -103,7 +91,6 @@ a {
   font-display: swap;
 }
 
-// ─── Цветовая палитра (CSS custom properties) ────────────────────────────────
 :root {
   --bg-primary: #ffffff;
   --accent-primary: #e92d0a;
@@ -122,7 +109,6 @@ a {
   --text-secondary-dark: #939596;
 }
 
-// ─── Контейнеры порталов и оверлеев ──────────────────────────────────────────
 #modal-root {
   position: fixed;
   inset: 0;
@@ -149,22 +135,13 @@ a {
   pointer-events: auto;
 }
 
-// ─── Контейнер страницы ──────────────────────────────────────────────────────
-// `.page-container` — это просто «полотно страницы». Он растягивается на всю
-// ширину body (а body уже ограничен 1920 px), без собственных горизонтальных
-// гуттеров и без 1760-капа. Конкретные блоки внутри (виджеты/секции) сами
-// решают, нужен ли им `container()`/фиксированная ширина 1760 px и т. п.
-//
-// Иначе говоря: `.page-container` НЕ должен «обрезать» страницу до 1760 — его
-// задача только дать единую вертикальную раскладку и отступ под фикс-header.
 .page-container {
   width: 100%;
   max-width: map.get($breakpoints, max);
   margin: 0 auto;
-  padding-top: 104px; // отступ под фиксированный header
+  padding-top: 104px;
 }
 
-// ─── Цветовые утилиты ────────────────────────────────────────────────────────
 .text-accent { color: var(--accent-primary); }
 .text-secondary { color: var(--text-secondary); }
 .text-white { color: var(--text-primary-on-accent); }
@@ -173,9 +150,6 @@ a {
 .bg-surface { background-color: var(--surface-card); }
 .bg-contrast { background-color: var(--surface-contrast); }
 
-// ─── Шкала отступов как утилитарные классы (опционально) ─────────────────────
-// Раньше было `.mt-1..mt-4` и т.д. Сохраняем для обратной совместимости,
-// но внутри опираемся на spacing scale.
 .mt-1 { margin-top: space(2); }
 .mt-2 { margin-top: space(4); }
 .mt-3 { margin-top: space(6); }

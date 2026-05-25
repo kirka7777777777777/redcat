@@ -8,7 +8,6 @@
   gap: 6px;
 }
 
-/* Варианты */
 .default {
   color: #767676;
   border-bottom: 1px solid transparent;
@@ -53,7 +52,6 @@
   box-shadow: 0 4px 8px rgba(0, 102, 204, 0.2);
 }
 
-/* Размеры */
 .sm {
   font-size: 12px;
 }
@@ -66,7 +64,6 @@
   font-size: 16px;
 }
 
-/* Иконки */
 .iconLeft,
 .iconRight {
   display: inline-flex;
@@ -82,12 +79,10 @@
   margin-left: 4px;
 }
 
-/* Активное состояние */
 .active {
   font-weight: 600;
 }
 
-/* Отключенное состояние */
 .link[aria-disabled="true"] {
   opacity: 0.5;
   pointer-events: none;

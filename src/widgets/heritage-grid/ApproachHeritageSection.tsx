@@ -28,20 +28,16 @@ async function loadHeritageCardsFromApi(): Promise<HeritageCardData[] | null> {
         return mapApproachPrinciplesToHeritageCards(principles);
       }
     } catch {
-      /* пробуем следующий URL */
+      continue;
     }
   }
   return null;
 }
 
 export interface ApproachHeritageSectionProps {
-  /** Уже смаппированные карточки с сервера (если удалось загрузить в RSC). */
   serverCards: HeritageCardData[] | null;
 }
 
-/**
- * Сетка принципов: данные с сервера, иначе повторный запрос в браузере (обходит пустой RSC / static export без API при сборке).
- */
 export function ApproachHeritageSection({ serverCards }: ApproachHeritageSectionProps) {
   const [cards, setCards] = useState<HeritageCardData[] | null>(() =>
     serverCards?.length ? serverCards : null

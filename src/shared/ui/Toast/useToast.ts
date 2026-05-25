@@ -30,9 +30,6 @@ export const useToastStore = create<ToastStore>((set) => ({
   },
 }));
 
-/**
- * Хук для показа уведомлений
- */
 export function useToast() {
   const addToast = useToastStore((state) => state.addToast);
 

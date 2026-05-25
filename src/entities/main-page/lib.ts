@@ -1,7 +1,3 @@
-/**
- * Первое предложение (до первой точки с пробелом после неё) — статический текст.
- * Остаток строки — фраза для эффекта печати/удаления.
- */
 export function splitHeroSubtitle(text: string): {
   staticPart: string;
   phrases: readonly string[];

@@ -24,17 +24,15 @@
   &::after { right: 6px; }
 }
 
-// Сетка: текст слева, подсветка справа
 .heroInner {
   position: relative;
-  z-index: 1; /* чтобы перекрывать декоративные линии */
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1fr 460px; /* правая колонка фиксированной ширины */
+  grid-template-columns: 1fr 460px;
   gap: 24px;
   align-items: start;
 }
 
-// Левая часть — большой заголовок
 .heroTitle {
   margin: 0;
   font-size: 34px;
@@ -45,10 +43,10 @@
 
 
 .highlight {
-  background: #fff0ec; /* светло-персиковый фон */
-  color: #e33b2b;      /* красно-оранжевый текст */
+  background: #fff0ec;
+  color: #e33b2b;
   padding: 18px 20px;
-  border-left: 6px solid #ff5a3b; /* левый яркий акцент */
+  border-left: 6px solid #ff5a3b;
   font-size: 20px;
   line-height: 1.25;
   font-weight: 600;
@@ -58,7 +56,7 @@
   &::after {
     content: "";
     position: absolute;
-    left: -6px; /* по линии границы */
+    left: -6px;
     bottom: -18px;
     width: 3px;
     height: 18px;

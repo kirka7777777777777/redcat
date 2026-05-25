@@ -12,7 +12,7 @@
   display: flex;
   align-items: flex-end;
   border-radius: 16px;
-  overflow: hidden; // Важно: обрезает края блюра
+  overflow: hidden;
   margin-bottom: 80px;
   margin-top: 150px;
   background-color: #1a1a1a;
@@ -38,7 +38,7 @@
   justify-content: space-between;
   align-items: flex-end;
   position: relative;
-  z-index: 2; // Текст должен быть выше всех слоев
+  z-index: 2;
 }
 
 .leftSection {
@@ -102,7 +102,6 @@
   transition: transform 0.2s ease;
 }
 
-/* --- АДАПТИВ (640-1200px) --- */
 @media (max-width: 1200px) {
   .heroImage {
     padding: 0 40px;

@@ -1,7 +1,4 @@
-/**
- * URL-ы файлов из каталога `public/images/`.
- * Имена и регистр должны совпадать с файлами на диске (на Linux регистр важен).
- */
+// Paths must match filenames in public/images (case-sensitive on Linux)
 export const publicImages = {
   catInHand: "/images/cat_in_heand.png",
   catFlow: "/images/cat_flow.png",

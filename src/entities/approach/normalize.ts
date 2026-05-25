@@ -20,7 +20,7 @@ export function normalizePrinciples(raw: unknown): ApproachPrinciple[] {
     }));
 }
 
-/** Разворачивает Laravel JSON:API `attributes` в плоский объект. */
+// Laravel JSON:API: merge attributes into record
 function flattenApproachRecord(raw: Record<string, unknown>): Record<string, unknown> {
   const attrs = raw.attributes;
   if (attrs && typeof attrs === "object" && !Array.isArray(attrs)) {
@@ -43,7 +43,6 @@ export function normalizeApproachRow(raw: Record<string, unknown>): ApproachPage
   };
 }
 
-/** Разбор тела ответа `GET /api/approaches` (сервер или браузер). */
 export function parseApproachesApiJson(json: unknown): ApproachPageData | null {
   if (!json || typeof json !== "object") return null;
 

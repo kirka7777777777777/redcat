@@ -12,7 +12,6 @@ import { useHeaderFullState } from "./useHeaderFullState";
 import styles from "./Header.module.scss";
 
 type HeaderProps = {
-  /** Всегда показывать CTA и полное состояние шапки (например, на 404) */
   forceFull?: boolean;
 };
 
@@ -30,8 +29,6 @@ export const Header: React.FC<HeaderProps> = ({ forceFull = false }) => {
 
   useBodyScrollLock(isBurgerOpen);
 
-  // При смене страницы автоматически закрываем бургер-меню,
-  // чтобы состояние стора не оставалось «висеть» при навигации.
   useEffect(() => {
     setBurgerOpen(false);
   }, [pathname, setBurgerOpen]);
