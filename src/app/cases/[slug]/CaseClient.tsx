@@ -14,7 +14,14 @@ import {
   hasMediaLink,
 } from "@/entities/cases";
 import type { Case } from "@/entities/cases";
-import { toSectionNavItems } from "@/shared/lib";
+import {
+  cn,
+  extractSectionFromHtml,
+  getSectionAnchorId,
+  toSectionNavItems,
+  useSectionScrollSpy,
+} from "@/shared/lib";
+import type { CaseSection } from "@/entities/cases/types";
 import { DiscussForm, Footer, Header } from "@/widgets";
 import { BottomNav } from "./BottomNav";
 
@@ -23,6 +30,77 @@ function decodeHtmlEntities(html: string): string {
   const txt = document.createElement("textarea");
   txt.innerHTML = html;
   return txt.value;
+}
+
+function CaseRichHtml({ html, className }: { html: string; className?: string }) {
+  return (
+    <div
+      className={className}
+      dangerouslySetInnerHTML={{ __html: decodeHtmlEntities(html) }}
+    />
+  );
+}
+
+function CaseContentSections({
+  sections,
+  content,
+  contentBlocks,
+}: {
+  sections: CaseSection[];
+  content: string | null;
+  contentBlocks: Case["contentBlocks"];
+}) {
+  if (contentBlocks.length > 0) {
+    return (
+      <>
+        {contentBlocks.map((block, index) => {
+          const section = sections[index];
+          const sectionId = getSectionAnchorId(
+            section?.id ?? index + 1,
+            section?.anchorId ?? block.slug
+          );
+
+          return (
+            <section key={block.slug} id={sectionId} className={styles.contentSection}>
+              {block.title && <h2 className={styles.contentSectionTitle}>{block.title}</h2>}
+              {block.rawContent && (
+                <CaseRichHtml html={block.rawContent} className={styles.richContent} />
+              )}
+            </section>
+          );
+        })}
+      </>
+    );
+  }
+
+  if (sections.length > 0 && content) {
+    return (
+      <>
+        {sections.map((section, index) => {
+          const nextSections = sections.slice(index + 1);
+          const sectionHtml = extractSectionFromHtml(content, section, nextSections);
+          const sectionId = getSectionAnchorId(section.id, section.anchorId);
+
+          return (
+            <section key={section.id} id={sectionId} className={styles.contentSection}>
+              <h2 className={styles.contentSectionTitle}>{section.name}</h2>
+              {sectionHtml ? (
+                <CaseRichHtml html={sectionHtml} className={styles.richContent} />
+              ) : (
+                <p className={styles.contentSectionEmpty}>Контент не найден</p>
+              )}
+            </section>
+          );
+        })}
+      </>
+    );
+  }
+
+  if (content) {
+    return <CaseRichHtml html={content} className={styles.richContent} />;
+  }
+
+  return null;
 }
 
 export default function CaseClient() {
@@ -36,6 +114,25 @@ export default function CaseClient() {
     const slug = window.location.pathname.split("/").pop();
     if (slug) setCurrentSlug(slug);
   }, []);
+
+  const sectionNavItems = useMemo(
+    () => (data ? toSectionNavItems(data.sections) : []),
+    [data]
+  );
+  const sectionIds = useMemo(() => sectionNavItems.map((item) => item.id), [sectionNavItems]);
+  const activeSectionId = useSectionScrollSpy(sectionIds);
+
+  const handleSectionNavClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string
+  ) => {
+    event.preventDefault();
+    const element = document.getElementById(sectionId);
+    if (!element) return;
+
+    const top = element.getBoundingClientRect().top + window.scrollY - 140;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
 
   useEffect(() => {
     const fetchCase = async () => {
@@ -84,7 +181,6 @@ export default function CaseClient() {
   const podcastUrl = getCasePodcastUrl(data);
   const showPodcast = hasMediaLink(podcastUrl);
   const podcastSpeakers = getCasePodcastSpeakers(data);
-  const sectionNavItems = toSectionNavItems(data.sections);
 
   return (
     <>
@@ -185,7 +281,15 @@ export default function CaseClient() {
               {sectionNavItems.length > 0 && (
                 <nav className={styles.navigation}>
                   {sectionNavItems.map((item) => (
-                    <a key={item.id} href={`#${item.id}`} className={styles.navLink}>
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      className={cn(
+                        styles.navLink,
+                        activeSectionId === item.id && styles.navLinkActive
+                      )}
+                      onClick={(event) => handleSectionNavClick(event, item.id)}
+                    >
                       <span className={styles.navTitle}>{item.label}</span>
                       <span className={styles.navTime}>{item.time}</span>
                     </a>
@@ -249,12 +353,13 @@ export default function CaseClient() {
                 </section>
               )}
 
-              {data.content && (
-                <div
-                  className={styles.richContent}
-                  dangerouslySetInnerHTML={{ __html: decodeHtmlEntities(data.content) }}
+              <div className={styles.caseContent}>
+                <CaseContentSections
+                  sections={data.sections}
+                  content={data.content}
+                  contentBlocks={data.contentBlocks}
                 />
-              )}
+              </div>
             </div>
           </div>
         </div>

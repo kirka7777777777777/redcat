@@ -66,10 +66,16 @@ export async function getCaseBySlug(slug: string): Promise<Case | null> {
       return null;
     }
 
+    const needsPodcastDetails =
+      Boolean(targetCase.podcastUrl) && targetCase.podcastParticipants.length === 0;
+    const needsSections =
+      Boolean(targetCase.content) &&
+      targetCase.contentBlocks.length === 0 &&
+      targetCase.sections.length === 0;
+
     const needsFullCase =
       targetCase.id &&
-      (!targetCase.podcastUrl ||
-        (Boolean(targetCase.podcastUrl) && targetCase.podcastParticipants.length === 0));
+      (!targetCase.podcastUrl || needsPodcastDetails || needsSections);
 
     if (needsFullCase) {
       const fullCase = await getCaseById(targetCase.id);

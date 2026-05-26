@@ -44,6 +44,12 @@ export interface ApiCaseSection {
   reading_time: number;
 }
 
+export interface ApiCaseContentBlock {
+  slug: string;
+  title: string;
+  raw_content: string;
+}
+
 export interface ApiCase {
   id: number;
   meta_title: string | null;
@@ -53,7 +59,7 @@ export interface ApiCase {
   slug: string;
   business_status_id: number | null;
   status_published: "published" | "draft" | "archived";
-  content: string;
+  content: string | ApiCaseContentBlock[] | null;
   implementation_date: string | null;
   video_url: string | null;
   // API contract uses podcat_url (typo); podcast_url supported when backend adds it
@@ -100,6 +106,13 @@ export interface CaseSection {
   id: number;
   name: string;
   readingTime: number;
+  anchorId?: string;
+}
+
+export interface CaseContentBlock {
+  slug: string;
+  title: string;
+  rawContent: string;
 }
 
 export interface Case {
@@ -107,7 +120,8 @@ export interface Case {
   slug: string;
   name: string;
   shortDescription: string;
-  content: string;
+  content: string | null;
+  contentBlocks: CaseContentBlock[];
   metaTitle: string | null;
   metaDescription: string | null;
   status: "published" | "draft" | "archived";
