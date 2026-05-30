@@ -8,6 +8,7 @@ export interface GetCasesParams {
   tags?: number[];
   businessStatus?: number;
   status?: "published" | "draft" | "archived";
+  slug?: string;
 }
 
 function buildCasesQuery(params?: GetCasesParams): Record<string, unknown> | undefined {
@@ -23,6 +24,9 @@ function buildCasesQuery(params?: GetCasesParams): Record<string, unknown> | und
   }
   if (params.status) {
     query.status = params.status;
+  }
+  if (params.slug) {
+    query.slug = params.slug;
   }
 
   return Object.keys(query).length > 0 ? query : undefined;
@@ -55,23 +59,37 @@ export async function getCaseById(id: number | string): Promise<Case | null> {
   }
 }
 
-// List response may omit podcast fields; refetch by id when needed
+function needsFullCaseDetails(caseItem: Case): boolean {
+  const needsPodcastDetails =
+    Boolean(caseItem.podcastUrl) && caseItem.podcastParticipants.length === 0;
+  const needsSections =
+    Boolean(caseItem.content) &&
+    caseItem.contentBlocks.length === 0 &&
+    caseItem.sections.length === 0;
+
+  return Boolean(
+    caseItem.id && (!caseItem.podcastUrl || needsPodcastDetails || needsSections)
+  );
+}
+
+// Prefer GET /cmsCases?slug=…; refetch by id only when list payload is incomplete
 export async function getCaseBySlug(slug: string): Promise<Case | null> {
   try {
-    const allCases = await getCases();
-    const targetCase = allCases.find((c) => c.slug === slug);
+    const casesBySlug = await getCases({ slug, status: "published" });
+    let targetCase: Case | null =
+      casesBySlug.find((c) => c.slug === slug) ?? casesBySlug[0] ?? null;
+
+    if (!targetCase) {
+      const allCases = await getCases({ status: "published" });
+      targetCase = allCases.find((c) => c.slug === slug) ?? null;
+    }
 
     if (!targetCase) {
       console.warn(`Кейс со slug "${slug}" не найден`);
       return null;
     }
 
-    const needsFullCase =
-      targetCase.id &&
-      (!targetCase.podcastUrl ||
-        (Boolean(targetCase.podcastUrl) && targetCase.podcastParticipants.length === 0));
-
-    if (needsFullCase) {
+    if (needsFullCaseDetails(targetCase)) {
       const fullCase = await getCaseById(targetCase.id);
       return fullCase ?? targetCase;
     }

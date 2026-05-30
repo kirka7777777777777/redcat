@@ -6,6 +6,7 @@ export { ModalPortal } from "./ModalPortal";
 export { NotificationsPortal } from "./NotificationsPortal";
 export { Modal } from "./Modal";
 export { AboutCard } from "./AboutCard";
+export { SafeHtml } from "./SafeHtml";
 export { Toast } from "./Toast";
 export { ToastContainer } from "./Toast/ToastContainer";
 export { useToast } from "./Toast/useToast";
