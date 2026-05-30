@@ -65,9 +65,14 @@
 
 .headerGrid {
   display: grid;
-  grid-template-columns: 1fr 550px;
+  grid-template-columns: 1fr minmax(280px, 550px);
   gap: space(20);
   align-items: start;
+
+  @media (max-width: 1440px) {
+    grid-template-columns: 1fr minmax(240px, 400px);
+    gap: space(12);
+  }
 
   @include below-desktop {
     grid-template-columns: 1fr;
@@ -403,15 +408,16 @@
 .sectionTitle {
   font-family: var(--font-manrope);
   font-weight: 500;
-  font-size: fluid(8px, 16px);
-  line-height: 1.5;
+  font-size: clamp(18px, 2vw, 28px);
+  line-height: 1.35;
   letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin: space(10) 0 space(10) 0;
+  margin: space(10) 0;
   text-align: center;
+  text-wrap: balance;
 
   @include phone-only {
-    font-size: fluid(22px, 26px);
+    font-size: fluid(20px, 24px);
     margin-bottom: space(8);
   }
 }
@@ -557,11 +563,12 @@
   justify-content: center;
   gap: 2px;
   width: 132px;
-  height: 80px;
+  min-height: 80px;
+  height: auto;
 
   @include phone-only {
     width: 104px;
-    height: 60px;
+    min-height: 60px;
     gap: 1px;
   }
 }
@@ -669,12 +676,17 @@
   }
 }
 
+.podcastAudio {
+  display: none;
+}
+
 .waveform {
   flex: 1;
   min-width: 0;
   display: flex;
   align-items: center;
   gap: 2px;
+  min-height: 48px;
   height: 60px;
   overflow: hidden;
   cursor: pointer;
@@ -1226,7 +1238,7 @@
 
 .bottomNavSpacer {
   display: none;
-  height: 100px;
+  min-height: 100px;
 
   @include below-desktop {
     display: block;

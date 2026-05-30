@@ -13,7 +13,7 @@ const VARIANTS = ["light", "red", "dark", "light"] as const;
 
 const INITIAL_OFFSETS = [200, -200, 100, -80];
 const TARGET_OFFSETS = [20, 60, 22, 62];
-const BREAKPOINT = 1200;
+const PARALLAX_BREAKPOINT = 1440;
 
 const calculateScrollProgress = (element: HTMLElement, windowHeight: number): number => {
   const rect = element.getBoundingClientRect();
@@ -82,11 +82,11 @@ export const PracticeCards = ({ items }: PracticeCardsProps) => {
 
   useEffect(() => {
     const handleResize = () => {
-      setIsTabletOrMobile(window.innerWidth <= BREAKPOINT);
+      setIsTabletOrMobile(window.innerWidth <= PARALLAX_BREAKPOINT);
     };
 
     const handleScroll = () => {
-      if (!sectionRef.current || window.innerWidth <= BREAKPOINT) return;
+      if (!sectionRef.current || window.innerWidth <= PARALLAX_BREAKPOINT) return;
       const progress = calculateScrollProgress(sectionRef.current, window.innerHeight);
       setScrollProgress(progress);
     };

@@ -12,6 +12,7 @@ import {
   type ContentSection,
   type SharePlatform,
 } from "@/shared/lib";
+import { useToast } from "@/shared/ui";
 
 const ArrowLeftIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -59,14 +60,18 @@ type ServiceSidebarProps = {
 };
 
 export const ServiceSidebar = ({ sections = [] }: ServiceSidebarProps) => {
+  const toast = useToast();
+
   const handleBack = () => window.history.back();
 
   const handleShare = (platform: SharePlatform) => {
     const url = window.location.href;
 
     if (platform === "copy") {
-      navigator.clipboard.writeText(url);
-      alert("Ссылка скопирована!");
+      navigator.clipboard
+        .writeText(url)
+        .then(() => toast.success("Ссылка скопирована"))
+        .catch(() => toast.error("Не удалось скопировать ссылку"));
       return;
     }
 

@@ -2,7 +2,8 @@
   width: 100%;
   background-color: var(--bg-primary);
   padding: 100px 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
 .container {
@@ -25,6 +26,11 @@
   text-align: center;
   margin-bottom: 40px;
   white-space: nowrap;
+
+  @media (max-width: 1440px) {
+    font-size: clamp(36px, 3.2vw, 46px);
+    white-space: normal;
+  }
 
   @media (max-width: 1200px) {
     font-size: 46px;
@@ -85,6 +91,11 @@
       transform: translateY(-4px);
       box-shadow: var(--shadow-lg);
     }
+  }
+
+  @media (max-width: 1440px) {
+    transform: none !important;
+    min-height: auto;
   }
 
   @media (max-width: 1200px) {
@@ -153,6 +164,11 @@
   .red &,
   .dark & {
     color: white;
+  }
+
+  @media (max-width: 1440px) {
+    font-size: clamp(16px, 1.4vw, 20px);
+    line-height: 1.45;
   }
 
   @media (max-width: 1024px) {

@@ -220,6 +220,18 @@
   color: #fff;
 }
 
+@media (max-width: 1440px) {
+  .root {
+    max-width: calc(100% - 96px);
+    padding: 0 48px;
+    margin-top: 96px;
+  }
+
+  .title {
+    font-size: clamp(14px, 1.2vw, 16px);
+  }
+}
+
 @media (max-width: 1200px) {
   .root {
     max-width: calc(100% - 64px);

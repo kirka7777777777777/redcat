@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import classNames from "classnames";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,7 +15,7 @@ import {
   type Case,
   type CaseServiceLineItem,
 } from "@/entities/cases";
-import { CameraIcon, MicrophoneIcon } from "@/shared/ui";
+import { CameraIcon, MicrophoneIcon, useToast } from "@/shared/ui";
 import { CaseLineMarquee } from "@/widgets/case-line-marquee";
 
 type CaseCardSize = "small" | "large";
@@ -80,10 +80,14 @@ const sortCases = (cases: Case[], sortBy?: "new" | null) => {
   return cases;
 };
 
+const EMPTY_FILTER_TOAST = "Кейсов с такими тегами или статусами нет";
+
 export function CasesGrid({ className, filters, limit = DEFAULT_LIMIT }: CasesGridProps) {
   const [items, setItems] = useState<CaseCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const toast = useToast();
+  const lastNotifiedFiltersKey = useRef<string | null>(null);
 
   const fetchData = useCallback(async () => {
     try {
@@ -113,8 +117,25 @@ export function CasesGrid({ className, filters, limit = DEFAULT_LIMIT }: CasesGr
     fetchData();
   }, [fetchData]);
 
+  const hasActiveFilters = Boolean(
+    filters?.tags?.length || filters?.businessStatus !== undefined || filters?.sortBy
+  );
+
+  useEffect(() => {
+    if (loading || error) return;
+
+    const filtersKey = JSON.stringify(filters ?? {});
+    if (lastNotifiedFiltersKey.current === filtersKey) return;
+    lastNotifiedFiltersKey.current = filtersKey;
+
+    if (items.length === 0 && hasActiveFilters) {
+      toast.info(EMPTY_FILTER_TOAST);
+    }
+  }, [loading, error, items.length, hasActiveFilters, filters, toast]);
+
   if (loading) return <div className={styles.statusMessage}>Загрузка кейсов...</div>;
   if (error) return <div className={styles.statusMessage}>{error}</div>;
+  if (items.length === 0) return null;
 
   return (
     <section className={classNames(styles.root, className)}>

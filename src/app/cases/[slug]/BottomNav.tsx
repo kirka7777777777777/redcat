@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useCallback, useState, useEffect, useRef, useMemo } from "react";
 import { toSectionNavItems, type ContentSection } from "@/shared/lib";
+import { useToast } from "@/shared/ui";
 import styles from "./CaseDetail.module.scss";
 
 type BottomNavProps = {
@@ -14,8 +15,8 @@ export const BottomNav = ({ sections = [] }: BottomNavProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const [showShareMenu, setShowShareMenu] = useState(false);
-  const [showCopiedToast, setShowCopiedToast] = useState(false);
   const isScrolling = useRef(false);
+  const toast = useToast();
 
   const navItems = useMemo(() => toSectionNavItems(sections), [sections]);
 
@@ -113,17 +114,17 @@ export const BottomNav = ({ sections = [] }: BottomNavProps) => {
     setShowShareMenu(false);
   };
 
-  const copyLink = async () => {
+  const copyLink = useCallback(async () => {
     const url = getCurrentUrl();
     try {
       await navigator.clipboard.writeText(url);
-      setShowCopiedToast(true);
-      setTimeout(() => setShowCopiedToast(false), 2000);
+      toast.success("Ссылка скопирована");
     } catch (err) {
-      console.error('Failed to copy:', err);
+      console.error("Failed to copy:", err);
+      toast.error("Не удалось скопировать ссылку");
     }
     setShowShareMenu(false);
-  };
+  }, [toast]);
 
   if (navItems.length === 0) {
     return null;
@@ -194,17 +195,6 @@ export const BottomNav = ({ sections = [] }: BottomNavProps) => {
         </div>
       )}
 
-      {showCopiedToast && (
-        <div className={styles.copiedToast}>
-          <span className={styles.copiedToastIcon}>
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="10" cy="10" r="9" stroke="#0F8000" strokeWidth="2" fill="#D8FBD3"/>
-              <path d="M6 10L9 13L14 7" stroke="#0F8000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </span>
-          <span>Ссылка скопирована</span>
-        </div>
-      )}
     </>
   );
 };
