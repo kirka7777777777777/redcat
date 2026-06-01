@@ -8,34 +8,27 @@ import { submitDiscussForm } from "@/features/discuss-form";
 import { useToast } from "@/shared/ui";
 import styles from "./DiscussForm.module.scss";
 
-const DEFAULT_HEADING = (
-  <>
-    Готовы создать продукт,
-    <br />
-    который останется?
-  </>
-);
+const DEFAULT_HEADING = "Готовы создать продукт, который останется?";
 
 const DEFAULT_SUBHEADING = (
   <>
-    Расскажите о вашей задаче — даже если она кажется
+    Расскажите о вашей задаче — даже если она кажется нетипичной.
     <br />
-    нетипичной. Мы ответим в течение 24 часов.
+    Мы ответим в течение 24 часов.
   </>
 );
 
-const DEFAULT_SUBMIT_TEXT = "Отправить запрос";
+const DEFAULT_SUBMIT_TEXT = "ОТПРАВИТЬ ЗАПРОС";
 
 const BUDGET_OPTIONS = [
-  { id: "budget-1", value: "до 5 млн", label: "До 5 млн" },
-  { id: "budget-2", value: "5-10 млн", label: "5-10 млн" },
-  { id: "budget-3", value: "10-25 млн", label: "10-25 млн" },
-  { id: "budget-4", value: "более 25 млн", label: "Более 25 млн" },
+  { id: "budget-1", value: "до 5 млн", label: "ДО 5 МЛН" },
+  { id: "budget-2", value: "5-10 млн", label: "5–10 МЛН" },
+  { id: "budget-3", value: "10-25 млн", label: "10–25 МЛН" },
 ] as const;
 
 interface DiscussFormProps {
-  heading?: string;
-  subheading?: string;
+  heading?: string | React.ReactNode;
+  subheading?: string | React.ReactNode;
   submitButtonText?: string;
 }
 
@@ -77,28 +70,32 @@ export const DiscussForm = ({
 
         <div className={styles.rightSection}>
           <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+            {/* Поле ВАШЕ ИМЯ */}
             <FormGroup error={errors.name}>
               <Input
                 id="name"
                 type="text"
-                placeholder="Ваше имя"
+                placeholder="ВАШЕ ИМЯ"
                 {...register("name")}
               />
             </FormGroup>
 
+            {/* Поле EMAIL / TELEGRAM */}
             <FormGroup error={errors.contact}>
               <Input
                 id="contact"
                 type="text"
-                placeholder="Email / Telegram"
+                placeholder="EMAIL / TELEGRAM"
                 {...register("contact")}
               />
             </FormGroup>
 
+            {/* Поле КРАТКОЕ ОПИСАНИЕ ЗАДАЧИ */}
             <FormGroup error={errors.description}>
               <Textarea
                 id="description"
-                placeholder="Краткое описание задачи"
+                placeholder="КРАТКОЕ ОПИСАНИЕ ЗАДАЧИ"
+                rows={3}
                 {...register("description")}
               />
             </FormGroup>
@@ -116,7 +113,7 @@ export const DiscussForm = ({
               className={styles.submitButton}
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Отправка..." : submitButtonText || DEFAULT_SUBMIT_TEXT}
+              {isSubmitting ? "ОТПРАВКА..." : submitButtonText || DEFAULT_SUBMIT_TEXT}
             </button>
           </form>
         </div>
@@ -157,7 +154,7 @@ type BudgetFieldProps = {
 
 const BudgetField = ({ register, error, options }: BudgetFieldProps) => (
   <div className={styles.budgetSection}>
-    <span className={styles.budgetLabel}>Бюджет</span>
+    <span className={styles.budgetLabel}>БЮДЖЕТ</span>
     <div className={styles.budgetOptions}>
       {options.map((option) => (
         <div key={option.id} className={styles.budgetOption}>
@@ -179,15 +176,12 @@ const ConsentField = ({ register, error }: ConsentFieldProps) => (
   <div className={styles.consentWrapper}>
     <div className={styles.consentCheckbox}>
       <input type="checkbox" id="consent" {...register("consent")} />
-      <label htmlFor="consent">
+      <label htmlFor="consent" className={styles.consentLabel}>
         Нажимая на кнопку "отправить", даю{" "}
-        <Link href="/offer" target="_blank" rel="noopener noreferrer">
-          согласие на обработку
-        </Link>{" "}
-        персональных
+        <span className={styles.underlined}>согласие на обработку</span> персональных
         <br />
         данных на условиях{" "}
-        <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer">
+        <Link href="/privacy-policy" target="_blank" rel="noopener noreferrer" className={styles.consentLink}>
           политики конфиденциальности
         </Link>
       </label>

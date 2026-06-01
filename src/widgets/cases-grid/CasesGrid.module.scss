@@ -263,3 +263,26 @@
     grid-column: span 1;
   }
 }
+// Добавить в конец файла
+.loader {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--neutral-light, #e5e5e5);
+  border-top-color: var(--accent-primary, #e92d0a);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.resetHint {
+  margin-top: 12px;
+  font-size: 14px;
+  opacity: 0.7;
+}

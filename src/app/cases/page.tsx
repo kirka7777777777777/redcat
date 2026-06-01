@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import { Header, Footer, CasesGrid, DiscussForm } from "@/widgets";
 import { CasesText } from "@/features/cases-text";
@@ -18,8 +19,7 @@ export default function CasesPage() {
       <main className={styles.casesMain}>
         <CasesText />
         <CasesFilter onFilterChange={setFilters} />
-        <CasesGrid filters={filters} />
-
+        <CasesGrid filters={filters} /> {/* ← Убедитесь, что filters передается */}
         <div id="discuss-form" className={styles.discussAnchor}>
           <DiscussForm />
         </div>

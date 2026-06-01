@@ -16,7 +16,7 @@
   max-width: 2200px;
   min-height: 653px;
   display: flex;
-  gap: 60px;
+  gap: 140px;
   padding: 60px 80px;
   background: var(--bg-primary);
   margin: 0 auto;
@@ -50,7 +50,7 @@
 }
 
 .rightSection {
-  width: 1000px;
+  width: 950px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -59,7 +59,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 16px;
   height: 100%;
 }
 
@@ -71,9 +71,9 @@
 
 .input {
   width: 100%;
-  padding: 18px 24px;
+  padding: 22px 24px;
   border: 1px solid var(--surface-card);
-  border-radius: 12px;
+  border-radius: 8px;
   font-family: var(--font-inter);
   font-size: 18px;
   color: var(--text-primary);
@@ -101,6 +101,7 @@
   max-height: 200px;
   overflow-y: auto;
   resize: none;
+  margin-bottom: 15px;
 }
 
 .budgetSection {
@@ -112,7 +113,7 @@
 .budgetLabel {
   font-family: var(--font-inter);
   font-weight: 500;
-  font-size: 16px;
+  font-size: 22px;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--text-primary);
@@ -138,12 +139,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 18px 16px;
+    padding: 25px 16px;
     border: 1px solid var(--surface-card);
-    border-radius: 12px;
+    border-radius: 8px;
     font-family: var(--font-inter);
     font-weight: 500;
-    font-size: 14px;
+    font-size: 18px;
     letter-spacing: -0.02em;
     text-transform: uppercase;
     color: var(--text-primary);
@@ -166,31 +167,77 @@
   }
 }
 
-.consentWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
 .consentCheckbox {
   display: flex;
   gap: 12px;
   align-items: flex-start;
 
   input[type="checkbox"] {
-    width: 20px;
-    height: 20px;
+    width: 40px;
+    height: 40px;
     margin-top: 2px;
-    accent-color: var(--accent-primary);
     cursor: pointer;
     flex-shrink: 0;
+    border-radius: 8px;
+    background-color: var(--surface-card);
+    border: none;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+
+    // Галочка при checked
+    &:checked {
+      background-color: var(--accent-primary);
+
+      &::after {
+        content: "✓";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        font-size: 20px;
+        font-weight: bold;
+      }
+    }
+
+    &:focus {
+      outline: none;
+    }
   }
 
-  label {
+  // Стиль для всего текста
+  .consentLabel {
     font-family: var(--font-inter);
-    font-size: 14px;
-    line-height: 1.5;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 150%;
+    letter-spacing: 0%;
     color: var(--text-secondary);
+  }
+
+  // Подчеркнутый текст (согласие на обработку)
+  .underlined {
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-decoration-offset: 0%;
+    text-decoration-thickness: 0%;
+    text-decoration-skip-ink: auto;
+    color: var(--text-primary);
+  }
+
+  // Ссылка (политики конфиденциальности)
+  .consentLink {
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-decoration-offset: 0%;
+    text-decoration-thickness: 0%;
+    text-decoration-skip-ink: auto;
+
+    &:hover {
+      opacity: 0.7;
+    }
   }
 }
 
@@ -214,6 +261,13 @@
   &:hover {
     background: var(--accent-dark);
   }
+}
+
+.errorMessage {
+  font-family: var(--font-inter);
+  font-size: 12px;
+  color: var(--accent-primary);
+  margin-top: 4px;
 }
 
 @media (max-width: 1440px) {
@@ -250,14 +304,14 @@
 @media (max-width: 1200px) and (min-width: 640px) {
   .budgetOptions {
     display: flex !important;
-    flex-direction: row !important; 
+    flex-direction: row !important;
     gap: 12px;
   }
 
   .budgetOption {
     flex: 1;
     label {
-      padding: 18px 8px; 
+      padding: 18px 8px;
       font-size: 13px;
     }
   }
@@ -286,7 +340,7 @@
   }
 
   .budgetOptions {
-    flex-direction: row; 
+    flex-direction: row;
     gap: 8px;
     flex-wrap: wrap;
   }
@@ -303,5 +357,9 @@
   .submitButton {
     height: 80px;
     font-size: 18px;
+  }
+
+  .consentLabel {
+    font-size: 13px !important;
   }
 }

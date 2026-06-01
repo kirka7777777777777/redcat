@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import classNames from "classnames";
 import styles from "./CasesFilter.module.scss";
-import { getCasesFilters, type FilterTag, type FilterBusinessStatus } from "@/entities/cases";
+import { getCasesFilters } from "@/entities/cases";
+import { useToast } from "@/shared/ui";
+import { useCachedQuery } from "@/shared/lib/useCachedQuery";
 
 interface CasesFilterProps {
   onFilterChange?: (filters: {
@@ -14,64 +16,72 @@ interface CasesFilterProps {
 }
 
 export function CasesFilter({ onFilterChange }: CasesFilterProps) {
-  const [filtersData, setFiltersData] = useState<{
-    tags: FilterTag[];
-    businessStatuses: FilterBusinessStatus[];
-  } | null>(null);
   const [selectedTag, setSelectedTag] = useState<number | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<number | null>(null);
   const [sortBy, setSortBy] = useState<"new" | null>(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const isInitialMount = useRef(true);
+  const toast = useToast();
+  const hasShownError = useRef(false);
 
+  // Используем кешированный запрос
+  const { data: filtersData, loading, error } = useCachedQuery(
+    "cases-filters",
+    getCasesFilters,
+    { ttl: 10 * 60 * 1000 } // 10 минут кеш
+  );
+
+  // Показываем ошибку только один раз
   useEffect(() => {
-    const fetchFilters = async () => {
-      try {
-        const data = await getCasesFilters();
-        setFiltersData({
-          tags: data.tags,
-          businessStatuses: data.business_statuses,
-        });
-      } catch (error) {
-        console.error("Ошибка при загрузке фильтров:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+    if (error && !hasShownError.current) {
+      hasShownError.current = true;
+      toast.error("Не удалось загрузить фильтры");
+    }
+  }, [error, toast]);
 
-    fetchFilters();
-  }, []);
+  // Объединяем все фильтры в один объект
+  const updateFilters = useCallback(() => {
+    const filters: {
+      tags?: number[];
+      businessStatus?: number;
+      sortBy?: "new" | null;
+    } = {};
+
+    if (selectedTag !== null) {
+      filters.tags = [selectedTag];
+    }
+    if (selectedStatus !== null) {
+      filters.businessStatus = selectedStatus;
+    }
+    if (sortBy !== null) {
+      filters.sortBy = sortBy;
+    }
+
+    onFilterChange?.(filters);
+  }, [selectedTag, selectedStatus, sortBy, onFilterChange]);
+
+  // Отправляем фильтры при изменении любого параметра (кроме первого монтирования)
+  useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
+    updateFilters();
+  }, [selectedTag, selectedStatus, sortBy, updateFilters]);
 
   const selectSort = (value: "new" | null) => {
-    setSortBy(value);
+    setSortBy(prev => prev === value ? null : value);
     setIsOpen(false);
-    onFilterChange?.({
-      sortBy: value || undefined,
-      tags: selectedTag ? [selectedTag] : undefined,
-      businessStatus: selectedStatus || undefined,
-    });
   };
 
-  const selectStatus = (statusId: number | null) => {
-    const newStatus = selectedStatus === statusId ? null : statusId;
-    setSelectedStatus(newStatus);
+  const selectStatus = (statusId: number) => {
+    setSelectedStatus(prev => prev === statusId ? null : statusId);
     setIsOpen(false);
-    onFilterChange?.({
-      sortBy: sortBy || undefined,
-      tags: selectedTag ? [selectedTag] : undefined,
-      businessStatus: newStatus || undefined,
-    });
   };
 
-  const selectTag = (tagId: number | null) => {
-    const newTag = selectedTag === tagId ? null : tagId;
-    setSelectedTag(newTag);
+  const selectTag = (tagId: number) => {
+    setSelectedTag(prev => prev === tagId ? null : tagId);
     setIsOpen(false);
-    onFilterChange?.({
-      sortBy: sortBy || undefined,
-      tags: newTag ? [newTag] : undefined,
-      businessStatus: selectedStatus || undefined,
-    });
   };
 
   const clearFilters = () => {
@@ -86,16 +96,18 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
     return <div className={styles.loading}>Загрузка фильтров...</div>;
   }
 
+  const tags = filtersData?.tags || [];
+  const statuses = filtersData?.business_statuses || [];
   const hasActiveFilters = selectedTag !== null || selectedStatus !== null || sortBy !== null;
 
   const getCurrentFilterText = () => {
     if (sortBy === "new") return "Новые";
-    if (selectedStatus) {
-      const status = filtersData?.businessStatuses.find((s) => s.id === selectedStatus);
+    if (selectedStatus !== null) {
+      const status = statuses.find((s) => s.id === selectedStatus);
       if (status) return status.name;
     }
-    if (selectedTag) {
-      const tag = filtersData?.tags.find((t) => t.id === selectedTag);
+    if (selectedTag !== null) {
+      const tag = tags.find((t) => t.id === selectedTag);
       if (tag) return tag.name;
     }
     return "Все кейсы";
@@ -154,10 +166,10 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
                   </button>
                 </div>
 
-                {filtersData?.businessStatuses && filtersData.businessStatuses.length > 0 && (
+                {statuses.length > 0 && (
                   <div className={styles.dropdownSection}>
                     <div className={styles.dropdownSectionTitle}>Статус</div>
-                    {filtersData.businessStatuses.map((status) => (
+                    {statuses.map((status) => (
                       <button
                         key={status.id}
                         type="button"
@@ -172,10 +184,10 @@ export function CasesFilter({ onFilterChange }: CasesFilterProps) {
                   </div>
                 )}
 
-                {filtersData?.tags && filtersData.tags.length > 0 && (
+                {tags.length > 0 && (
                   <div className={styles.dropdownSection}>
                     <div className={styles.dropdownSectionTitle}>Теги</div>
-                    {filtersData.tags.map((tag) => (
+                    {tags.map((tag) => (
                       <button
                         key={tag.id}
                         type="button"

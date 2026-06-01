@@ -87,12 +87,16 @@ export function CasesGrid({ className, filters, limit = DEFAULT_LIMIT }: CasesGr
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const toast = useToast();
-  const lastNotifiedFiltersKey = useRef<string | null>(null);
+  const prevFiltersKey = useRef<string | null>(null);
+  const hasShownToastForCurrentFilters = useRef(false);
 
   const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
+
+      // Сбрасываем флаг toast при новом запросе
+      hasShownToastForCurrentFilters.current = false;
 
       const cases = await getCases({
         status: "published",
@@ -121,21 +125,57 @@ export function CasesGrid({ className, filters, limit = DEFAULT_LIMIT }: CasesGr
     filters?.tags?.length || filters?.businessStatus !== undefined || filters?.sortBy
   );
 
+  // Показываем toast только один раз для текущих фильтров
   useEffect(() => {
+    // Не показываем во время загрузки или при ошибке
     if (loading || error) return;
 
-    const filtersKey = JSON.stringify(filters ?? {});
-    if (lastNotifiedFiltersKey.current === filtersKey) return;
-    lastNotifiedFiltersKey.current = filtersKey;
+    // Не показываем если нет активных фильтров
+    if (!hasActiveFilters) return;
 
-    if (items.length === 0 && hasActiveFilters) {
+    // Получаем ключ текущих фильтров
+    const currentFiltersKey = JSON.stringify(filters ?? {});
+
+    // Если фильтры изменились, сбрасываем флаг
+    if (prevFiltersKey.current !== currentFiltersKey) {
+      hasShownToastForCurrentFilters.current = false;
+      prevFiltersKey.current = currentFiltersKey;
+    }
+
+    // Показываем toast только если нет результатов и ещё не показывали
+    if (items.length === 0 && !hasShownToastForCurrentFilters.current) {
+      hasShownToastForCurrentFilters.current = true;
       toast.info(EMPTY_FILTER_TOAST);
     }
   }, [loading, error, items.length, hasActiveFilters, filters, toast]);
 
-  if (loading) return <div className={styles.statusMessage}>Загрузка кейсов...</div>;
-  if (error) return <div className={styles.statusMessage}>{error}</div>;
-  if (items.length === 0) return null;
+  if (loading) {
+    return (
+      <div className={styles.statusMessage}>
+        <div className={styles.loader}>Загрузка кейсов...</div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return <div className={styles.statusMessage}>{error}</div>;
+  }
+
+  if (items.length === 0) {
+    if (hasActiveFilters) {
+      return (
+        <div className={styles.statusMessage}>
+          <p>Кейсов с выбранными параметрами не найдено</p>
+          <p className={styles.resetHint}>Попробуйте изменить фильтры</p>
+        </div>
+      );
+    }
+    return (
+      <div className={styles.statusMessage}>
+        <p>Кейсы пока не добавлены</p>
+      </div>
+    );
+  }
 
   return (
     <section className={classNames(styles.root, className)}>
@@ -165,7 +205,7 @@ const CaseCardPreview = ({ item }: { item: CaseCard }) => (
       styles.preview,
       item.size === "small" ? styles.previewSmall : styles.previewLarge,
       item.shorterPreview &&
-        (item.size === "small" ? styles.previewSmallShorter : styles.previewLargeShorter)
+      (item.size === "small" ? styles.previewSmallShorter : styles.previewLargeShorter)
     )}
   >
     <Image src={item.imageSrc} alt={item.title} fill className={styles.previewImage} unoptimized />
